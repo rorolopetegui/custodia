@@ -116,6 +116,39 @@ export interface Pagina<T> {
   total: number
 }
 
+export type TipoUsuario = 'admin' | 'oficial'
+
+export interface UsuarioResumen {
+  ci: string
+  nombre: string
+  apellido: string
+  grado: string | null
+}
+
+export interface Usuario extends UsuarioResumen {
+  id: number
+  tipo: TipoUsuario
+  departamento: Departamento | null
+  dependencia: string | null
+  telefono: string | null
+  email: string | null
+  activo: boolean
+  debe_cambiar_password: boolean
+  creado_en: string
+}
+
+/** Datos editables de un usuario (alta y edición). */
+export interface UsuarioDatos {
+  tipo: TipoUsuario
+  nombre: string
+  apellido: string
+  grado: string | null
+  departamento_id: number | null
+  dependencia: string | null
+  telefono: string | null
+  email: string | null
+}
+
 export interface Evento {
   id: number
   tipo: TipoEvento
@@ -123,6 +156,7 @@ export interface Evento {
   detalle: string | null
   nro_referencia: string
   departamento: Departamento
+  usuario: UsuarioResumen | null
 }
 
 export interface ResumenAdmin {

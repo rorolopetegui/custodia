@@ -4,14 +4,17 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from custodia.config import Settings, normalizar_url_db
 from custodia.db import crear_engine
 from custodia.main import create_app
-from custodia.models import Base
+from custodia.models import Base, TipoUsuario, Usuario
+from custodia.seguridad import PASSWORD_INICIAL, hashear_password
 
-ADMIN_TOKEN = "clave-de-prueba"
+ADMIN_CI = "11111111"
+PASSWORD = "una-clave-segura"
 FIRMA = (
     "data:image/png;base64,"
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
@@ -19,21 +22,48 @@ FIRMA = (
 
 
 @pytest.fixture
-def client(tmp_path: Path) -> Iterator[TestClient]:
+def app(tmp_path: Path) -> Iterator[FastAPI]:
     """Usa SQLite temporal, o el Postgres de TEST_DATABASE_URL si está definido."""
     url = os.environ.get("TEST_DATABASE_URL")
-    settings = Settings(
-        database_url=normalizar_url_db(url) if url else f"sqlite:///{tmp_path / 'test.db'}",
-        admin_token=ADMIN_TOKEN,
-    )
-    yield TestClient(create_app(settings))
+    settings = Settings(database_url=normalizar_url_db(url) if url else f"sqlite:///{tmp_path / 'test.db'}")
+    yield create_app(settings)
     if url:
         Base.metadata.drop_all(crear_engine(settings.database_url))
 
 
+def crear_usuario(
+    app: FastAPI,
+    ci: str,
+    tipo: TipoUsuario = TipoUsuario.OFICIAL,
+    password: str = PASSWORD_INICIAL,
+    debe_cambiar_password: bool = True,
+) -> None:
+    with app.state.sessionmaker() as session:
+        session.add(
+            Usuario(
+                ci=ci,
+                password_hash=hashear_password(password),
+                tipo=tipo,
+                nombre="Nombre",
+                apellido="Apellido",
+                debe_cambiar_password=debe_cambiar_password,
+            )
+        )
+        session.commit()
+
+
+def login(app: FastAPI, ci: str, password: str) -> TestClient:
+    cliente = TestClient(app)
+    respuesta = cliente.post("/api/auth/login", json={"ci": ci, "password": password})
+    assert respuesta.status_code == 200, respuesta.text
+    return cliente
+
+
 @pytest.fixture
-def admin_headers() -> dict[str, str]:
-    return {"Authorization": f"Bearer {ADMIN_TOKEN}"}
+def client(app: FastAPI) -> TestClient:
+    """Cliente con sesión de un administrador que ya cambió la contraseña."""
+    crear_usuario(app, ADMIN_CI, TipoUsuario.ADMIN, PASSWORD, debe_cambiar_password=False)
+    return login(app, ADMIN_CI, PASSWORD)
 
 
 @pytest.fixture

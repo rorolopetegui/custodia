@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from .config import Settings
 from .db import crear_engine, crear_sessionmaker, inicializar
 from .errors import registrar_manejadores
-from .routers import admin, cadenas, departamentos
+from .routers import admin, auth, cadenas, departamentos, usuarios
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -25,9 +25,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.sessionmaker = crear_sessionmaker(engine)
 
     registrar_manejadores(app)
+    app.include_router(auth.router)
     app.include_router(departamentos.router)
     app.include_router(cadenas.router)
     app.include_router(admin.router)
+    app.include_router(usuarios.router)
 
     @app.get("/api/salud", tags=["sistema"])
     def salud() -> dict[str, str]:

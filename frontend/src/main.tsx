@@ -5,7 +5,8 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 
 import { Layout } from '@/components/Layout'
 import { Cargando } from '@/components/ui'
-import { ApiError } from '@/lib/api'
+import { RequiereSesion } from '@/features/sesion/RequiereSesion'
+import { ApiError, configurarAlPerderSesion } from '@/lib/api'
 import { CadenaPage } from '@/pages/CadenaPage'
 import { CadenasPage } from '@/pages/CadenasPage'
 import { NoEncontradoPage } from '@/pages/NoEncontradoPage'
@@ -28,9 +29,19 @@ const queryClient = new QueryClient({
   },
 })
 
+// Si la sesión vence o se cierra en otro lado, se descarta lo cacheado y vuelve el ingreso.
+configurarAlPerderSesion(() => {
+  queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'yo' })
+  queryClient.setQueryData(['yo'], null)
+})
+
 const router = createBrowserRouter([
   {
-    element: <Layout />,
+    element: (
+      <RequiereSesion>
+        <Layout />
+      </RequiereSesion>
+    ),
     children: [
       { path: '/', element: <CadenasPage /> },
       { path: '/cadenas/:ref', element: <CadenaPage /> },

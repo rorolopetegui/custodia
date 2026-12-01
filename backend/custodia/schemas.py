@@ -14,7 +14,8 @@ from pydantic import (
     model_validator,
 )
 
-from .models import EstadoCadena, RolEscena, TipoEvento
+from .models import EstadoCadena, RolEscena, TipoEvento, TipoUsuario
+from .seguridad import PASSWORD_INICIAL
 
 FIRMA_PREFIJO = "data:image/png;base64,"
 FIRMA_MAX_CARACTERES = 400_000
@@ -34,6 +35,27 @@ def _normalizar_ci(valor: object) -> object:
         if not re.fullmatch(r"\d{6,8}", valor):
             raise ValueError("La cédula debe tener entre 6 y 8 dígitos")
     return valor
+
+
+def _ci_obligatoria(valor: object) -> object:
+    valor = _normalizar_ci(valor)
+    if valor is None:
+        raise ValueError("Campo obligatorio")
+    return valor
+
+
+def _validar_telefono(valor: str | None) -> str | None:
+    if valor is not None and not re.fullmatch(r"\+?[\d\s\-()]{6,20}", valor):
+        raise ValueError("Teléfono inválido")
+    return valor
+
+
+def _validar_email(valor: str | None) -> str | None:
+    if valor is None:
+        return None
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", valor):
+        raise ValueError("Email inválido")
+    return valor.lower()
 
 
 def _validar_sgsp(valor: str | None) -> str | None:
@@ -70,10 +92,16 @@ Texto120 = _texto(120)
 Texto200 = _texto(200)
 Texto2000 = _texto(2000)
 Texto4000 = _texto(4000)
+Texto20 = _texto(20)
+Obligatorio60 = _texto_obligatorio(60)
 Obligatorio120 = _texto_obligatorio(120)
 Obligatorio2000 = _texto_obligatorio(2000)
 
 Ci = Annotated[str | None, BeforeValidator(_normalizar_ci), Field(default=None)]
+CiObligatoria = Annotated[str, BeforeValidator(_ci_obligatoria)]
+Telefono = Annotated[Texto20, AfterValidator(_validar_telefono)]
+Email = Annotated[Texto120, AfterValidator(_validar_email)]
+Password = Annotated[str, StringConstraints(min_length=1, max_length=128)]
 NroSgsp = Annotated[
     str | None, BeforeValidator(_vacio_a_none), AfterValidator(_validar_sgsp), Field(default=None)
 ]
@@ -155,6 +183,45 @@ class TraspasoEntrada(_Entrada):
         return self
 
 
+class LoginEntrada(_Entrada):
+    ci: CiObligatoria
+    password: Password
+
+
+class CambioPasswordEntrada(_Entrada):
+    actual: Password
+    nueva: Annotated[str, StringConstraints(min_length=8, max_length=128)]
+
+    @model_validator(mode="after")
+    def _nueva_distinta(self) -> Self:
+        if self.nueva == PASSWORD_INICIAL:
+            raise ValueError("La nueva contraseña no puede ser la contraseña inicial")
+        if self.nueva == self.actual:
+            raise ValueError("La nueva contraseña tiene que ser distinta de la actual")
+        return self
+
+
+class UsuarioDatos(_Entrada):
+    """Datos editables de un oficial."""
+
+    tipo: TipoUsuario = TipoUsuario.OFICIAL
+    nombre: Obligatorio60
+    apellido: Obligatorio60
+    grado: Texto40
+    departamento_id: int | None = None
+    dependencia: Texto120
+    telefono: Telefono
+    email: Email
+
+
+class UsuarioCrear(UsuarioDatos):
+    ci: CiObligatoria
+
+
+class UsuarioEditar(UsuarioDatos):
+    activo: bool = True
+
+
 # ---------- Salida ----------
 
 
@@ -234,6 +301,25 @@ class Pagina[T](BaseModel):
     total: int
 
 
+class UsuarioResumen(_Salida):
+    ci: str
+    nombre: str
+    apellido: str
+    grado: str | None
+
+
+class UsuarioSalida(UsuarioResumen):
+    id: int
+    tipo: TipoUsuario
+    departamento: DepartamentoSalida | None
+    dependencia: str | None
+    telefono: str | None
+    email: str | None
+    activo: bool
+    debe_cambiar_password: bool
+    creado_en: datetime
+
+
 class EventoSalida(_Salida):
     id: int
     tipo: TipoEvento
@@ -241,6 +327,7 @@ class EventoSalida(_Salida):
     detalle: str | None
     nro_referencia: str
     departamento: DepartamentoSalida
+    usuario: UsuarioResumen | None
 
 
 class Totales(BaseModel):

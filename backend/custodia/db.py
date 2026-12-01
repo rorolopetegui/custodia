@@ -1,7 +1,7 @@
 """Conexión a la base de datos e inicialización (tablas y datos fijos)."""
 
-from sqlalchemy import Engine, create_engine, event, select
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy import Engine, create_engine, event, inspect, select, text
+from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import NullPool
 
@@ -31,6 +31,7 @@ def crear_engine(url: str) -> Engine:
 def inicializar(engine: Engine) -> None:
     """Crea las tablas que falten y carga departamentos y contadores. Es idempotente."""
     Base.metadata.create_all(engine)
+    _migrar(engine)
     with Session(engine) as session:
         existentes = set(session.scalars(select(Departamento.letra)))
         session.add_all(
@@ -45,6 +46,20 @@ def inicializar(engine: Engine) -> None:
         except IntegrityError:
             # Otra instancia los cargó al mismo tiempo (arranques en frío simultáneos).
             session.rollback()
+
+
+def _migrar(engine: Engine) -> None:
+    """Columnas agregadas después del primer despliegue (create_all no altera tablas existentes)."""
+    columnas = {c["name"] for c in inspect(engine).get_columns("evento")}
+    if "usuario_id" not in columnas:
+        try:
+            with engine.begin() as conexion:
+                conexion.execute(
+                    text("ALTER TABLE evento ADD COLUMN usuario_id INTEGER REFERENCES usuario(id)")
+                )
+        except DBAPIError:
+            # Otra instancia la agregó al mismo tiempo.
+            pass
 
 
 def crear_sessionmaker(engine: Engine) -> sessionmaker[Session]:

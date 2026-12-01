@@ -9,10 +9,18 @@ from fastapi.responses import JSONResponse
 from .services import ErrorCampo, ReglaDeNegocioError
 
 
-class CierreInvalidoError(Exception):
-    def __init__(self, errores: list[ErrorCampo]) -> None:
-        super().__init__("No se puede cerrar la cadena")
+class CamposInvalidosError(Exception):
+    """Error de negocio asociado a campos concretos del formulario."""
+
+    def __init__(self, detalle: str, errores: list[ErrorCampo], status_code: int = 422) -> None:
+        super().__init__(detalle)
         self.errores = errores
+        self.status_code = status_code
+
+
+class CierreInvalidoError(CamposInvalidosError):
+    def __init__(self, errores: list[ErrorCampo]) -> None:
+        super().__init__("No se puede cerrar la cadena", errores)
 
 
 def _mensaje(error: dict[str, Any]) -> str:
@@ -56,10 +64,10 @@ def registrar_manejadores(app: FastAPI) -> None:
         errores = [{"campo": _campo(e["loc"]), "mensaje": _mensaje(e)} for e in exc.errors()]
         return JSONResponse(status_code=422, content={"detail": "Datos inválidos", "errores": errores})
 
-    @app.exception_handler(CierreInvalidoError)
-    async def _cierre(_: Request, exc: CierreInvalidoError) -> JSONResponse:
+    @app.exception_handler(CamposInvalidosError)
+    async def _campos(_: Request, exc: CamposInvalidosError) -> JSONResponse:
         errores = [{"campo": e.campo, "mensaje": e.mensaje} for e in exc.errores]
-        return JSONResponse(status_code=422, content={"detail": str(exc), "errores": errores})
+        return JSONResponse(status_code=exc.status_code, content={"detail": str(exc), "errores": errores})
 
     @app.exception_handler(ReglaDeNegocioError)
     async def _regla(_: Request, exc: ReglaDeNegocioError) -> JSONResponse:

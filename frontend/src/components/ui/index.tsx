@@ -183,7 +183,7 @@ export function Insignia({
   return (
     <span
       className={clsx(
-        'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset',
+        'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset',
         color === 'gris' && 'bg-slate-50 text-slate-700 ring-slate-200',
         color === 'azul' && 'bg-brand-50 text-brand-700 ring-brand-200',
         color === 'verde' && 'bg-emerald-50 text-emerald-700 ring-emerald-200',

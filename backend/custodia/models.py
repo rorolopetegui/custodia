@@ -83,12 +83,46 @@ class TipoEvento(enum.StrEnum):
     TRASPASO_RECHAZADO = "traspaso_rechazado"
 
 
+class TipoUsuario(enum.StrEnum):
+    ADMIN = "admin"
+    OFICIAL = "oficial"
+
+
 class Departamento(Base):
     __tablename__ = "departamento"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     nombre: Mapped[str] = mapped_column(String(40), unique=True)
     letra: Mapped[str] = mapped_column(String(1), unique=True)
+
+
+class Usuario(Base):
+    """Oficial que usa el sistema. Se identifica con su cédula."""
+
+    __tablename__ = "usuario"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ci: Mapped[str] = mapped_column(String(8), unique=True, index=True)
+    password_hash: Mapped[str] = mapped_column(String(160))
+    tipo: Mapped[TipoUsuario] = mapped_column(_enum(TipoUsuario), default=TipoUsuario.OFICIAL)
+    nombre: Mapped[str] = mapped_column(String(60))
+    apellido: Mapped[str] = mapped_column(String(60))
+    grado: Mapped[str | None] = mapped_column(String(40))
+    departamento_id: Mapped[int | None] = mapped_column(ForeignKey("departamento.id"))
+    dependencia: Mapped[str | None] = mapped_column(String(120))
+    telefono: Mapped[str | None] = mapped_column(String(20))
+    email: Mapped[str | None] = mapped_column(String(120))
+    activo: Mapped[bool] = mapped_column(Boolean, default=True)
+    debe_cambiar_password: Mapped[bool] = mapped_column(Boolean, default=True)
+    # Se incrementa al cambiar o resetear la contraseña y al salir: invalida las sesiones anteriores.
+    version_sesion: Mapped[int] = mapped_column(Integer, default=0)
+    creado_en: Mapped[datetime] = mapped_column(FechaHoraUTC(), default=ahora_utc)
+
+    departamento: Mapped[Departamento | None] = relationship(lazy="joined")
+
+    @property
+    def nombre_completo(self) -> str:
+        return f"{self.nombre} {self.apellido}"
 
 
 class Contador(Base):
@@ -226,11 +260,13 @@ class Evento(Base):
     tipo: Mapped[TipoEvento] = mapped_column(_enum(TipoEvento), index=True)
     cadena_id: Mapped[int] = mapped_column(ForeignKey("cadena.id", ondelete="CASCADE"), index=True)
     departamento_id: Mapped[int] = mapped_column(ForeignKey("departamento.id"), index=True)
+    usuario_id: Mapped[int | None] = mapped_column(ForeignKey("usuario.id"))
     detalle: Mapped[str | None] = mapped_column(String(300))
     ocurrido_en: Mapped[datetime] = mapped_column(FechaHoraUTC(), default=ahora_utc, index=True)
 
     cadena: Mapped[Cadena] = relationship(lazy="joined", innerjoin=True)
     departamento: Mapped[Departamento] = relationship(lazy="joined", innerjoin=True)
+    usuario: Mapped[Usuario | None] = relationship(lazy="joined")
 
     @property
     def nro_referencia(self) -> str:

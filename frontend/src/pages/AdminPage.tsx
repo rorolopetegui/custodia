@@ -1,76 +1,24 @@
+import { useIsFetching, useQueryClient } from '@tanstack/react-query'
+import { clsx } from 'clsx'
 import {
   ArrowRightLeft,
   Ban,
   FileStack,
-  KeyRound,
+  LayoutDashboard,
   Lock,
-  LogOut,
   Package,
   PenLine,
   RefreshCw,
+  Users,
 } from 'lucide-react'
-import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { useQueryClient } from '@tanstack/react-query'
+import { useState, type ReactNode } from 'react'
 
-import { Alerta, Boton, Campo, Cargando, Input } from '@/components/ui'
+import { Alerta, Boton, Cargando } from '@/components/ui'
+import { GestionUsuarios } from '@/features/admin/GestionUsuarios'
 import { GraficoActividad, GraficoDepartamentos } from '@/features/admin/graficos'
 import { RegistroEventos } from '@/features/admin/RegistroEventos'
-import { api, ApiError } from '@/lib/api'
-import { tokenAdmin } from '@/lib/almacenamiento'
+import { useUsuario } from '@/features/sesion/contexto'
 import { useResumenAdmin } from '@/lib/consultas'
-
-function AccesoAdmin({ onIngresar }: { onIngresar: (token: string) => void }) {
-  const [clave, setClave] = useState('')
-  const [error, setError] = useState<string | null>(null)
-  const [verificando, setVerificando] = useState(false)
-
-  const ingresar = async (e: FormEvent) => {
-    e.preventDefault()
-    setVerificando(true)
-    setError(null)
-    try {
-      await api.admin.verificar(clave)
-      tokenAdmin.guardar(clave)
-      onIngresar(clave)
-    } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Error inesperado')
-    } finally {
-      setVerificando(false)
-    }
-  }
-
-  return (
-    <div className="mx-auto max-w-sm py-10">
-      <div className="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-        <div className="mb-5 grid size-11 place-items-center rounded-full bg-brand-50 text-brand-700">
-          <KeyRound className="size-5" aria-hidden />
-        </div>
-        <h1 className="text-xl font-bold text-slate-900">Panel de administración</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Ingresá la clave de administrador para ver métricas y eventos.
-        </p>
-        <form onSubmit={ingresar} className="mt-6 space-y-4">
-          <Campo etiqueta="Clave" error={error ?? undefined}>
-            {(a) => (
-              <Input
-                {...a}
-                type="password"
-                value={clave}
-                onChange={(e) => setClave(e.target.value)}
-                autoComplete="current-password"
-                autoFocus
-                required
-              />
-            )}
-          </Campo>
-          <Boton type="submit" className="w-full" cargando={verificando} disabled={!clave}>
-            Ingresar
-          </Boton>
-        </form>
-      </div>
-    </div>
-  )
-}
 
 function Indicador({
   etiqueta,
@@ -97,43 +45,11 @@ function Indicador({
   )
 }
 
-function Tablero({ token, onSalir }: { token: string; onSalir: () => void }) {
-  const queryClient = useQueryClient()
-  const { data, isPending, isError, error, isFetching } = useResumenAdmin(token)
-
-  // Si la clave guardada dejó de ser válida, vuelve a pedirla.
-  const claveInvalida = isError && error instanceof ApiError && error.status === 401
-  useEffect(() => {
-    if (claveInvalida) onSalir()
-  }, [claveInvalida, onSalir])
+function Tablero() {
+  const { data, isPending, isError, error } = useResumenAdmin()
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Administración</h1>
-          <p className="mt-1 text-sm text-slate-500">Estado del sistema a nivel nacional.</p>
-        </div>
-        <div className="flex gap-2">
-          <Boton
-            variante="secundario"
-            icono={
-              <RefreshCw className={isFetching ? 'size-4 animate-spin' : 'size-4'} aria-hidden />
-            }
-            onClick={() => void queryClient.invalidateQueries({ queryKey: ['admin'] })}
-          >
-            Actualizar
-          </Boton>
-          <Boton
-            variante="fantasma"
-            icono={<LogOut className="size-4" aria-hidden />}
-            onClick={onSalir}
-          >
-            Salir
-          </Boton>
-        </div>
-      </div>
-
       {isPending ? (
         <Cargando texto="Cargando métricas…" />
       ) : isError ? (
@@ -188,20 +104,82 @@ function Tablero({ token, onSalir }: { token: string; onSalir: () => void }) {
         </>
       )}
 
-      <RegistroEventos token={token} />
+      <RegistroEventos />
     </div>
   )
 }
 
+type Pestaña = 'tablero' | 'usuarios'
+
+const PESTAÑAS: { id: Pestaña; etiqueta: string; icono: ReactNode }[] = [
+  { id: 'tablero', etiqueta: 'Tablero', icono: <LayoutDashboard className="size-4" aria-hidden /> },
+  { id: 'usuarios', etiqueta: 'Usuarios', icono: <Users className="size-4" aria-hidden /> },
+]
+
 export function AdminPage() {
+  const usuario = useUsuario()
   const queryClient = useQueryClient()
-  const [token, setToken] = useState<string | null>(() => tokenAdmin.leer())
+  const [pestaña, setPestaña] = useState<Pestaña>('tablero')
+  const actualizando = useIsFetching({ queryKey: ['admin'] }) > 0
 
-  const salir = useCallback(() => {
-    tokenAdmin.guardar(null)
-    queryClient.removeQueries({ queryKey: ['admin'] })
-    setToken(null)
-  }, [queryClient])
+  if (usuario.tipo !== 'admin') {
+    return (
+      <Alerta tipo="aviso" titulo="Sin acceso">
+        Solo los administradores pueden ver esta sección.
+      </Alerta>
+    )
+  }
 
-  return token ? <Tablero token={token} onSalir={salir} /> : <AccesoAdmin onIngresar={setToken} />
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Administración</h1>
+          <p className="mt-1 text-sm text-slate-500">
+            Estado del sistema a nivel nacional y gestión de usuarios.
+          </p>
+        </div>
+        <Boton
+          variante="secundario"
+          icono={
+            <RefreshCw className={actualizando ? 'size-4 animate-spin' : 'size-4'} aria-hidden />
+          }
+          onClick={() => void queryClient.invalidateQueries({ queryKey: ['admin'] })}
+        >
+          Actualizar
+        </Boton>
+      </div>
+
+      <div
+        role="tablist"
+        aria-label="Secciones de administración"
+        className="flex gap-1 border-b border-slate-200"
+      >
+        {PESTAÑAS.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            role="tab"
+            id={`pestana-${p.id}`}
+            aria-selected={pestaña === p.id}
+            aria-controls={`panel-${p.id}`}
+            onClick={() => setPestaña(p.id)}
+            className={clsx(
+              '-mb-px inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium transition-colors',
+              pestaña === p.id
+                ? 'border-brand-700 text-brand-800'
+                : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800',
+            )}
+          >
+            {p.icono}
+            {p.etiqueta}
+          </button>
+        ))}
+      </div>
+
+      <div role="tabpanel" id={`panel-${pestaña}`} aria-labelledby={`pestana-${pestaña}`}>
+        {pestaña === 'tablero' ? <Tablero /> : <GestionUsuarios />}
+      </div>
+    </div>
+  )
 }

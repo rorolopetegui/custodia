@@ -2,7 +2,7 @@
 
 Prototipo funcional (MVP) que digitaliza el **Registro de Cadena de Custodia de Evidencias Físicas** de Policía Científica (Ministerio del Interior, Uruguay). Proyecto de fin de carrera.
 
-> **Prototipo académico.** No tiene usuarios ni control de acceso en la parte operativa: usar solo datos ficticios.
+> **Prototipo académico.** Usar solo datos ficticios.
 
 ## Qué hace
 
@@ -11,7 +11,9 @@ Prototipo funcional (MVP) que digitaliza el **Registro de Cadena de Custodia de 
 - **Cierre del registro** con validaciones (Nº SGSP obligatorio, al menos una evidencia, firmas). Una vez cerrado, el registro no se puede modificar.
 - **Continuidad:** cada traspaso registra quién entrega, quién recibe, las dos firmas y si la evidencia se aceptó o se rechazó (con motivo). Los traspasos solo se agregan; nunca se editan ni se borran.
 - **PDF imprimible** (A4) con el diseño del formulario oficial y sus hojas de continuidad.
-- **Panel de administración** protegido con clave: indicadores, actividad diaria, cadenas por departamento y registro de eventos (auditoría) con filtros.
+- **Ingreso con cédula y contraseña.** Los usuarios nuevos entran con `cambiame123` y tienen que cambiarla en el primer ingreso.
+- **Dos tipos de usuario:** oficial (registra cadenas y traspasos) y administrador (además ve el panel y gestiona usuarios: alta, edición, baja lógica y reseteo de contraseña).
+- **Panel de administración:** indicadores, actividad diaria, cadenas por departamento y registro de eventos (auditoría, con el usuario que hizo cada acción).
 
 ## Arquitectura
 
@@ -35,7 +37,8 @@ Prototipo funcional (MVP) que digitaliza el **Registro de Cadena de Custodia de 
 
 - **Correlativo nacional atómico:** una fila contador que se incrementa con `UPDATE … RETURNING` dentro de la misma transacción que crea la cadena. Postgres bloquea la fila hasta el commit, así que no hay números repetidos, y si la transacción falla no quedan huecos. Probado con 100 altas concurrentes.
 - **Inmutabilidad:** la API rechaza (409) cualquier modificación a una cadena cerrada. Los traspasos no tienen endpoints de edición ni de borrado.
-- **Auditoría:** cada acción (alta, guardado, cierre, traspaso aceptado o rechazado) inserta una fila en `evento`. El panel de administración lee de ahí.
+- **Auditoría:** cada acción (alta, guardado, cierre, traspaso aceptado o rechazado) inserta una fila en `evento` con el usuario que la hizo. El panel de administración lee de ahí.
+- **Sesiones:** contraseñas con scrypt (biblioteca estándar de Python). La sesión es un token firmado con HMAC (`SECRET_KEY`) en una cookie `httpOnly`, `SameSite=Lax` y `Secure` en Vercel; dura 12 horas. Cambiar o resetear la contraseña, desactivar al usuario o salir invalida los tokens anteriores.
 - **Errores uniformes y en español:** `{"detail": "...", "errores": [{"campo": "nro_sgsp", "mensaje": "..."}]}`. El frontend marca cada campo con su error.
 - **Fechas:** se guardan en UTC y se muestran en hora de Uruguay (`America/Montevideo`).
 - **Firmas:** PNG en base64, validadas por tipo y tamaño en el servidor.
@@ -50,11 +53,12 @@ Requisitos: Python 3.12+, Node 22+ y [uv](https://docs.astral.sh/uv/) (opcional,
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements-dev.txt
 cd backend
-ADMIN_TOKEN=admin ../.venv/bin/uvicorn asgi:app --reload --port 8000
+../.venv/bin/uvicorn asgi:app --reload --port 8000
 # Sin DATABASE_URL usa SQLite en backend/custodia.db. Documentación interactiva: http://localhost:8000/api/docs
 
-# 2. Datos de demostración (opcional, en otra terminal, desde backend/)
-../.venv/bin/python -m custodia.demo
+# 2. Primer administrador y datos de demostración (en otra terminal, desde backend/)
+../.venv/bin/python -m custodia.crear_admin --ci 12345678 --nombre Ana --apellido Pérez
+../.venv/bin/python -m custodia.demo   # opcional
 
 # 3. Frontend (en otra terminal)
 cd frontend
@@ -82,14 +86,19 @@ La integración continua (`.github/workflows/ci.yml`) corre lint, formato, tests
 
 1. Subir el repositorio a GitHub e importarlo en [Vercel](https://vercel.com/new). La configuración ya está en `vercel.json` (no hay que tocar las opciones de build).
 2. En el proyecto de Vercel: **Storage → Create Database → Neon (Postgres)**. Esto crea la variable `DATABASE_URL` automáticamente.
-3. En **Settings → Environment Variables**, agregar `ADMIN_TOKEN` con una clave larga y aleatoria (por ejemplo `openssl rand -hex 24`).
+3. En **Settings → Environment Variables**, agregar `SECRET_KEY` con un valor largo y aleatorio (por ejemplo `openssl rand -hex 32`). Firma las sesiones: sin ella la API no arranca en Vercel.
 4. Volver a desplegar. Las tablas y los departamentos se crean solos en el primer arranque.
-5. (Opcional) Cargar datos de demo apuntando a la base de Neon: `DATABASE_URL=<url de Neon> ../.venv/bin/python -m custodia.demo`, desde `backend/`.
+5. Crear el primer administrador apuntando a la base de Neon, desde `backend/`: `DATABASE_URL=<url de Neon> ../.venv/bin/python -m custodia.crear_admin --ci <cédula> --nombre <nombre> --apellido <apellido>`. Los demás usuarios se crean desde la app.
+6. (Opcional) Cargar datos de demo apuntando a la base de Neon: `DATABASE_URL=<url de Neon> ../.venv/bin/python -m custodia.demo`, desde `backend/`.
 
 ## API
 
 | Método | Ruta | Descripción |
 |---|---|---|
+| `POST` | `/api/auth/login` | Ingreso con cédula y contraseña (abre la sesión) |
+| `POST` | `/api/auth/logout` | Cierra la sesión |
+| `GET` | `/api/auth/yo` | Usuario de la sesión |
+| `POST` | `/api/auth/cambiar-password` | Cambio de contraseña (obligatorio en el primer ingreso) |
 | `GET` | `/api/departamentos` | Departamentos y sus letras |
 | `GET` | `/api/cadenas?q=&estado=&departamento_id=&limit=&offset=` | Listado paginado con búsqueda |
 | `POST` | `/api/cadenas` | Crea un borrador y asigna el Nº de Referencia |
@@ -97,13 +106,16 @@ La integración continua (`.github/workflows/ci.yml`) corre lint, formato, tests
 | `PUT` | `/api/cadenas/{nro_referencia}` | Guarda el borrador (solo en estado borrador) |
 | `POST` | `/api/cadenas/{nro_referencia}/cerrar` | Cierra el registro de escena (valida lo obligatorio) |
 | `POST` | `/api/cadenas/{nro_referencia}/traspasos` | Registra un traspaso (solo con la cadena cerrada) |
-| `GET` | `/api/admin/resumen` | Métricas (requiere `Authorization: Bearer <ADMIN_TOKEN>`) |
-| `GET` | `/api/admin/eventos?tipo=&departamento_id=&nro_referencia=` | Registro de eventos (requiere clave) |
+| `GET` | `/api/admin/resumen` | Métricas (admin) |
+| `GET` | `/api/admin/eventos?tipo=&departamento_id=&nro_referencia=` | Registro de eventos (admin) |
+| `GET` `POST` | `/api/admin/usuarios` | Listado y alta de usuarios (admin) |
+| `PUT` | `/api/admin/usuarios/{id}` | Edición, cambio de tipo y baja lógica (admin) |
+| `POST` | `/api/admin/usuarios/{id}/resetear-password` | Vuelve a la contraseña inicial (admin) |
 
 ## Limitaciones conocidas (fuera del MVP)
 
-- No hay usuarios ni login en la parte operativa: cualquiera con la URL puede ver y cargar cadenas.
-- El panel de administración usa una única clave compartida, sin límite de intentos.
+- El ingreso no tiene límite de intentos ni recuperación de contraseña por email (la resetea un administrador).
+- Todos los usuarios ven las cadenas de todos los departamentos (decisión del MVP).
 - Sin modo offline: en la escena hace falta conexión.
 - El criterio para dar una cadena por "finalizada" queda para más adelante.
 - No hay migraciones de esquema (Alembic): las tablas se crean al arrancar. Antes de un uso real habría que incorporarlas.

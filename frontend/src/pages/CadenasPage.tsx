@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { EstadoInsignia } from '@/components/EstadoInsignia'
 import { Paginador } from '@/components/Paginador'
 import { Alerta, Boton, Cargando, Input, Select, Vacio } from '@/components/ui'
+import { useUsuario } from '@/features/sesion/contexto'
 import { useDepartamentoActual } from '@/lib/almacenamiento'
 import { useCadenas, useCrearCadena, useDepartamentos } from '@/lib/consultas'
 import { formatearFecha, formatearHora, formatearRelativo } from '@/lib/formato'
@@ -15,7 +16,8 @@ const LIMITE = 20
 
 export function CadenasPage() {
   const navigate = useNavigate()
-  const [departamentoActual] = useDepartamentoActual()
+  const usuario = useUsuario()
+  const [departamentoActual] = useDepartamentoActual(usuario)
   const { data: departamentos } = useDepartamentos()
   const crear = useCrearCadena()
 

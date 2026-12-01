@@ -1,10 +1,10 @@
-"""Panel de administración: métricas y registro de eventos. Requiere ADMIN_TOKEN."""
+"""Panel de administración: métricas y registro de eventos. Solo usuarios admin."""
 
 from collections import Counter
 from datetime import datetime, timedelta
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query, Response, status
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy import func, select
 
 from ..config import ZONA_HORARIA
@@ -15,12 +15,6 @@ from ..schemas import EventoSalida, Pagina, ResumenAdmin
 router = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Depends(requerir_admin)])
 
 DIAS_ACTIVIDAD = 30
-
-
-@router.get("/sesion", status_code=status.HTTP_204_NO_CONTENT)
-def verificar_sesion() -> Response:
-    """Permite al frontend comprobar que la clave es correcta."""
-    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.get("/resumen", response_model=ResumenAdmin)

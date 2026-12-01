@@ -12,10 +12,11 @@ import { useBlocker } from 'react-router-dom'
 import { CampoFirma } from '@/components/CampoFirma'
 import { Alerta, Boton, Campo, Input, Seccion, Select, Textarea, Vacio } from '@/components/ui'
 import { Dialogo } from '@/components/ui/Dialogo'
+import { useUsuario } from '@/features/sesion/contexto'
 import { ApiError } from '@/lib/api'
 import { useCerrarCadena, useGuardarBorrador } from '@/lib/consultas'
 import { etiquetaRol, formatearHora, GRADOS, ROLES } from '@/lib/formato'
-import type { CadenaBorrador, CadenaDetalle, ErrorCampo, RolEscena } from '@/lib/types'
+import type { CadenaBorrador, CadenaDetalle, ErrorCampo, RolEscena, Usuario } from '@/lib/types'
 
 import { EncabezadoCadena } from './EncabezadoCadena'
 
@@ -46,7 +47,25 @@ interface FormularioCadena {
 
 const PATRON_CI = { value: /^[\d.\-\s]{6,11}$/, message: 'Cédula inválida (6 a 8 dígitos)' }
 
-function aFormulario(c: CadenaDetalle): FormularioCadena {
+/** En una cadena recién creada, el funcionario de custodia arranca siendo quien la registra. */
+function custodioInicial(c: CadenaDetalle, usuario: Usuario) {
+  if (c.custodio_nombre || c.custodio_ci) {
+    return {
+      custodio_grado: c.custodio_grado ?? '',
+      custodio_nombre: c.custodio_nombre ?? '',
+      custodio_ci: c.custodio_ci ?? '',
+      custodio_aclaracion: c.custodio_aclaracion ?? '',
+    }
+  }
+  return {
+    custodio_grado: usuario.grado && GRADOS.includes(usuario.grado) ? usuario.grado : '',
+    custodio_nombre: `${usuario.nombre} ${usuario.apellido}`,
+    custodio_ci: usuario.ci,
+    custodio_aclaracion: `${usuario.nombre[0] ?? ''}. ${usuario.apellido}`,
+  }
+}
+
+function aFormulario(c: CadenaDetalle, usuario: Usuario): FormularioCadena {
   return {
     nro_caso: c.nro_caso ?? '',
     nro_sgsp: c.nro_sgsp ?? '',
@@ -57,10 +76,7 @@ function aFormulario(c: CadenaDetalle): FormularioCadena {
     victima_nombre: c.victima_nombre ?? '',
     victima_ci: c.victima_ci ?? '',
     observaciones: c.observaciones ?? '',
-    custodio_grado: c.custodio_grado ?? '',
-    custodio_nombre: c.custodio_nombre ?? '',
-    custodio_ci: c.custodio_ci ?? '',
-    custodio_aclaracion: c.custodio_aclaracion ?? '',
+    ...custodioInicial(c, usuario),
     custodio_firma: c.custodio_firma,
     participantes: c.participantes.map((p) => ({
       rol: p.rol,
@@ -86,6 +102,7 @@ function aplicarErrores(errores: ErrorCampo[], setError: UseFormSetError<Formula
 }
 
 export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
+  const usuario = useUsuario()
   const guardar = useGuardarBorrador(cadena.nro_referencia)
   const cerrar = useCerrarCadena(cadena.nro_referencia)
   const [confirmarCierre, setConfirmarCierre] = useState(false)
@@ -103,7 +120,7 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
     setError,
     clearErrors,
     formState: { errors, isDirty },
-  } = useForm<FormularioCadena>({ defaultValues: aFormulario(cadena) })
+  } = useForm<FormularioCadena>({ defaultValues: aFormulario(cadena, usuario) })
 
   const participantes = useFieldArray({ control, name: 'participantes' })
   const evidencias = useFieldArray({ control, name: 'evidencias' })
@@ -143,7 +160,7 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
     setErroresServidor(null)
     try {
       const actualizada = await guardar.mutateAsync(aBorrador(valores))
-      reset(aFormulario(actualizada))
+      reset(aFormulario(actualizada, usuario))
       setGuardadoOk(true)
       return true
     } catch (error) {

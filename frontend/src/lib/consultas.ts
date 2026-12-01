@@ -1,14 +1,70 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
-import { api, type FiltrosCadenas, type FiltrosEventos } from './api'
-import type { CadenaBorrador, CadenaDetalle, TraspasoEntrada } from './types'
+import {
+  api,
+  ApiError,
+  type FiltrosCadenas,
+  type FiltrosEventos,
+  type FiltrosUsuarios,
+} from './api'
+import type { CadenaBorrador, CadenaDetalle, TraspasoEntrada, Usuario, UsuarioDatos } from './types'
 
 export const claves = {
+  yo: ['yo'] as const,
+  usuarios: (filtros: FiltrosUsuarios) => ['admin', 'usuarios', filtros] as const,
   departamentos: ['departamentos'] as const,
   cadenas: (filtros: FiltrosCadenas) => ['cadenas', filtros] as const,
   cadena: (ref: string) => ['cadena', ref] as const,
   resumenAdmin: ['admin', 'resumen'] as const,
   eventos: (filtros: FiltrosEventos) => ['admin', 'eventos', filtros] as const,
+}
+
+/** Usuario con sesión iniciada, o null si no hay sesión. */
+export function useYo() {
+  return useQuery({
+    queryKey: claves.yo,
+    queryFn: async (): Promise<Usuario | null> => {
+      try {
+        return await api.auth.yo()
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 401) return null
+        throw error
+      }
+    },
+    staleTime: Infinity,
+  })
+}
+
+/** Al entrar o salir se descarta todo lo cacheado del usuario anterior. */
+function useCambiarSesion() {
+  const queryClient = useQueryClient()
+  return (usuario: Usuario | null) => {
+    queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'yo' })
+    queryClient.setQueryData(claves.yo, usuario)
+  }
+}
+
+export function useLogin() {
+  const cambiarSesion = useCambiarSesion()
+  return useMutation({
+    mutationFn: ({ ci, password }: { ci: string; password: string }) =>
+      api.auth.login(ci, password),
+    onSuccess: cambiarSesion,
+  })
+}
+
+export function useLogout() {
+  const cambiarSesion = useCambiarSesion()
+  return useMutation({ mutationFn: api.auth.logout, onSettled: () => cambiarSesion(null) })
+}
+
+export function useCambiarPassword() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ actual, nueva }: { actual: string; nueva: string }) =>
+      api.auth.cambiarPassword(actual, nueva),
+    onSuccess: (usuario) => queryClient.setQueryData(claves.yo, usuario),
+  })
 }
 
 export function useDepartamentos() {
@@ -63,14 +119,51 @@ export function useRegistrarTraspaso(ref: string) {
   })
 }
 
-export function useResumenAdmin(token: string) {
-  return useQuery({ queryKey: claves.resumenAdmin, queryFn: () => api.admin.resumen(token) })
+export function useResumenAdmin() {
+  return useQuery({ queryKey: claves.resumenAdmin, queryFn: api.admin.resumen })
 }
 
-export function useEventos(token: string, filtros: FiltrosEventos) {
+export function useEventos(filtros: FiltrosEventos) {
   return useQuery({
     queryKey: claves.eventos(filtros),
-    queryFn: () => api.admin.eventos(token, filtros),
+    queryFn: () => api.admin.eventos(filtros),
     placeholderData: keepPreviousData,
   })
+}
+
+export function useUsuarios(filtros: FiltrosUsuarios) {
+  return useQuery({
+    queryKey: claves.usuarios(filtros),
+    queryFn: () => api.admin.usuarios(filtros),
+    placeholderData: keepPreviousData,
+  })
+}
+
+/** Tras cambiar un usuario: refresca el listado y, si es el propio, la sesión. */
+function useAlCambiarUsuario() {
+  const queryClient = useQueryClient()
+  return (usuario: Usuario) => {
+    void queryClient.invalidateQueries({ queryKey: ['admin', 'usuarios'] })
+    const yo = queryClient.getQueryData<Usuario | null>(claves.yo)
+    if (yo?.id === usuario.id) queryClient.setQueryData(claves.yo, usuario)
+  }
+}
+
+export function useCrearUsuario() {
+  return useMutation({
+    mutationFn: (datos: UsuarioDatos & { ci: string }) => api.admin.crearUsuario(datos),
+    onSuccess: useAlCambiarUsuario(),
+  })
+}
+
+export function useEditarUsuario() {
+  return useMutation({
+    mutationFn: ({ id, datos }: { id: number; datos: UsuarioDatos & { activo: boolean } }) =>
+      api.admin.editarUsuario(id, datos),
+    onSuccess: useAlCambiarUsuario(),
+  })
+}
+
+export function useResetearPassword() {
+  return useMutation({ mutationFn: api.admin.resetearPassword, onSuccess: useAlCambiarUsuario() })
 }

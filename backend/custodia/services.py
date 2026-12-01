@@ -18,6 +18,7 @@ from .models import (
     Participante,
     TipoEvento,
     Traspaso,
+    Usuario,
     ahora_utc,
 )
 from .schemas import CadenaBorrador, TraspasoEntrada
@@ -55,18 +56,25 @@ def _siguiente_correlativo(session: Session) -> int:
     ).scalar_one()
 
 
-def _registrar_evento(session: Session, cadena: Cadena, tipo: TipoEvento, detalle: str | None = None) -> None:
+def _registrar_evento(
+    session: Session,
+    cadena: Cadena,
+    tipo: TipoEvento,
+    usuario: Usuario | None,
+    detalle: str | None = None,
+) -> None:
     session.add(
         Evento(
             tipo=tipo,
             cadena=cadena,
             departamento_id=cadena.departamento_id,
+            usuario=usuario,
             detalle=detalle,
         )
     )
 
 
-def crear_cadena(session: Session, departamento: Departamento) -> Cadena:
+def crear_cadena(session: Session, departamento: Departamento, usuario: Usuario | None = None) -> Cadena:
     correlativo = _siguiente_correlativo(session)
     ahora = datetime.now(ZONA_HORARIA)
     cadena = Cadena(
@@ -79,11 +87,15 @@ def crear_cadena(session: Session, departamento: Departamento) -> Cadena:
     )
     session.add(cadena)
     session.flush()
-    _registrar_evento(session, cadena, TipoEvento.CADENA_CREADA, f"Departamento {departamento.nombre}")
+    _registrar_evento(
+        session, cadena, TipoEvento.CADENA_CREADA, usuario, f"Departamento {departamento.nombre}"
+    )
     return cadena
 
 
-def guardar_borrador(session: Session, cadena: Cadena, datos: CadenaBorrador) -> None:
+def guardar_borrador(
+    session: Session, cadena: Cadena, datos: CadenaBorrador, usuario: Usuario | None = None
+) -> None:
     if cadena.estado is not EstadoCadena.BORRADOR:
         raise ReglaDeNegocioError("La cadena está cerrada y ya no se puede modificar")
 
@@ -95,7 +107,7 @@ def guardar_borrador(session: Session, cadena: Cadena, datos: CadenaBorrador) ->
     ]
     cadena.evidencias = [Evidencia(orden=i, **e.model_dump()) for i, e in enumerate(datos.evidencias)]
     cadena.actualizado_en = ahora_utc()
-    _registrar_evento(session, cadena, TipoEvento.BORRADOR_GUARDADO)
+    _registrar_evento(session, cadena, TipoEvento.BORRADOR_GUARDADO, usuario)
 
 
 def errores_de_cierre(cadena: Cadena) -> list[ErrorCampo]:
@@ -121,7 +133,7 @@ def errores_de_cierre(cadena: Cadena) -> list[ErrorCampo]:
     return errores
 
 
-def cerrar_cadena(session: Session, cadena: Cadena) -> list[ErrorCampo]:
+def cerrar_cadena(session: Session, cadena: Cadena, usuario: Usuario | None = None) -> list[ErrorCampo]:
     """Cierra el registro de escena. Devuelve los errores si no se puede cerrar."""
     if cadena.estado is not EstadoCadena.BORRADOR:
         raise ReglaDeNegocioError("La cadena ya está cerrada")
@@ -130,11 +142,13 @@ def cerrar_cadena(session: Session, cadena: Cadena) -> list[ErrorCampo]:
         return errores
     cadena.estado = EstadoCadena.CERRADA
     cadena.cerrado_en = ahora_utc()
-    _registrar_evento(session, cadena, TipoEvento.CADENA_CERRADA, f"Nº SGSP {cadena.nro_sgsp}")
+    _registrar_evento(session, cadena, TipoEvento.CADENA_CERRADA, usuario, f"Nº SGSP {cadena.nro_sgsp}")
     return []
 
 
-def registrar_traspaso(session: Session, cadena: Cadena, datos: TraspasoEntrada) -> Traspaso:
+def registrar_traspaso(
+    session: Session, cadena: Cadena, datos: TraspasoEntrada, usuario: Usuario | None = None
+) -> Traspaso:
     if cadena.estado is not EstadoCadena.CERRADA:
         raise ReglaDeNegocioError("Hay que cerrar el registro de escena antes de registrar traspasos")
     traspaso = Traspaso(orden=len(cadena.traspasos) + 1, **datos.model_dump())
@@ -153,5 +167,5 @@ def registrar_traspaso(session: Session, cadena: Cadena, datos: TraspasoEntrada)
             TipoEvento.TRASPASO_RECHAZADO,
             f"{recibe} ({datos.recibe_dependencia}) rechazó la entrega de {entrega}",
         )
-    _registrar_evento(session, cadena, tipo, detalle[:300])
+    _registrar_evento(session, cadena, tipo, usuario, detalle[:300])
     return traspaso

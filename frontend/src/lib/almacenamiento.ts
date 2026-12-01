@@ -38,33 +38,17 @@ export function usePreferencia(clave: string): [string | null, (valor: string | 
   return [valor, actualizar]
 }
 
-const CLAVE_DEPARTAMENTO = 'custodia.departamento'
-
-/** Departamento donde trabaja quien usa este dispositivo (define la letra de las cadenas nuevas). */
-export function useDepartamentoActual(): [number | null, (id: number) => void] {
-  const [valor, actualizar] = usePreferencia(CLAVE_DEPARTAMENTO)
-  const id = valor ? Number(valor) : null
+/**
+ * Departamento donde trabaja el usuario en este dispositivo (define la letra de las cadenas
+ * nuevas). Arranca en el departamento asignado al usuario y se puede cambiar.
+ */
+export function useDepartamentoActual(usuario: {
+  ci: string
+  departamento: { id: number } | null
+}): [number | null, (id: number) => void] {
+  const [valor, actualizar] = usePreferencia(`custodia.departamento.${usuario.ci}`)
+  const elegido = valor ? Number(valor) : null
   const setId = useCallback((nuevo: number) => actualizar(String(nuevo)), [actualizar])
-  return [Number.isInteger(id) ? id : null, setId]
-}
-
-// La clave de administrador se guarda solo durante la sesión del navegador.
-const CLAVE_ADMIN = 'custodia.admin'
-
-export const tokenAdmin = {
-  leer: (): string | null => {
-    try {
-      return window.sessionStorage.getItem(CLAVE_ADMIN)
-    } catch {
-      return null
-    }
-  },
-  guardar: (token: string | null) => {
-    try {
-      if (token) window.sessionStorage.setItem(CLAVE_ADMIN, token)
-      else window.sessionStorage.removeItem(CLAVE_ADMIN)
-    } catch {
-      // Sin persistencia: habrá que volver a ingresar la clave al recargar.
-    }
-  },
+  const id = Number.isInteger(elegido) ? elegido : (usuario.departamento?.id ?? null)
+  return [id, setId]
 }

@@ -7,6 +7,7 @@ import {
   Lock,
   Save,
   Search,
+  UserRound,
   type LucideIcon,
 } from 'lucide-react'
 import { useState } from 'react'
@@ -15,7 +16,7 @@ import { Link } from 'react-router-dom'
 import { Paginador } from '@/components/Paginador'
 import { Alerta, Cargando, Input, Select, Vacio } from '@/components/ui'
 import { useDepartamentos, useEventos } from '@/lib/consultas'
-import { EVENTOS, formatearRelativo } from '@/lib/formato'
+import { EVENTOS, formatearCi, formatearRelativo } from '@/lib/formato'
 import type { Evento, TipoEvento } from '@/lib/types'
 import { useDebounce } from '@/lib/useDebounce'
 
@@ -55,7 +56,7 @@ function agruparPorDia(eventos: Evento[]): [string, Evento[]][] {
   return [...grupos]
 }
 
-export function RegistroEventos({ token }: { token: string }) {
+export function RegistroEventos() {
   const { data: departamentos } = useDepartamentos()
   const [tipo, setTipo] = useState<TipoEvento | ''>('')
   const [departamentoId, setDepartamentoId] = useState<number | ''>('')
@@ -63,7 +64,7 @@ export function RegistroEventos({ token }: { token: string }) {
   const [desde, setDesde] = useState(0)
   const nroReferencia = useDebounce(referencia.trim())
 
-  const { data, isPending, isError, error, isFetching } = useEventos(token, {
+  const { data, isPending, isError, error, isFetching } = useEventos({
     tipo,
     departamento_id: departamentoId,
     nro_referencia: nroReferencia,
@@ -192,6 +193,15 @@ export function RegistroEventos({ token }: { token: string }) {
                           {evento.detalle && <span>{evento.detalle} · </span>}
                           <span className="text-slate-500">{evento.departamento.nombre}</span>
                         </p>
+                        {evento.usuario && (
+                          <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
+                            <UserRound className="size-3.5" aria-hidden />
+                            {[evento.usuario.grado, evento.usuario.nombre, evento.usuario.apellido]
+                              .filter(Boolean)
+                              .join(' ')}
+                            <span className="font-mono">· CI {formatearCi(evento.usuario.ci)}</span>
+                          </p>
+                        )}
                       </div>
                     </li>
                   )

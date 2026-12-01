@@ -1,4 +1,4 @@
-import type { EstadoCadena, RolEscena, TipoEvento } from './types'
+import type { EstadoCadena, RolEscena, TipoEvento, TipoUsuario } from './types'
 
 const ZONA = 'America/Montevideo'
 
@@ -109,3 +109,18 @@ export const nombreCompleto = (
   grado: string | null | undefined,
   nombre: string | null | undefined,
 ) => [grado, nombre].filter(Boolean).join(' ')
+
+/** Cédula con puntos y guion: "46249759" -> "4.624.975-9". */
+export function formatearCi(ci: string): string {
+  if (!/^\d{6,8}$/.test(ci)) return ci
+  const cuerpo = ci.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+  return `${cuerpo}-${ci.slice(-1)}`
+}
+
+export const TIPOS_USUARIO: Record<TipoUsuario, string> = {
+  admin: 'Administrador',
+  oficial: 'Oficial',
+}
+
+/** Valor por defecto de la contraseña de usuarios nuevos o reseteados (ver backend). */
+export const PASSWORD_INICIAL = 'cambiame123'

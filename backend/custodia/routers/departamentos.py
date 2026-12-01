@@ -1,11 +1,13 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from sqlalchemy import select
 
-from ..deps import SesionDep
+from ..deps import SesionDep, usuario_actual
 from ..models import Departamento
 from ..schemas import DepartamentoSalida
 
-router = APIRouter(prefix="/api/departamentos", tags=["departamentos"])
+router = APIRouter(
+    prefix="/api/departamentos", tags=["departamentos"], dependencies=[Depends(usuario_actual)]
+)
 
 
 @router.get("", response_model=list[DepartamentoSalida])

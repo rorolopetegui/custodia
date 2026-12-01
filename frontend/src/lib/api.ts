@@ -10,6 +10,8 @@ import type {
   ResumenAdmin,
   TipoEvento,
   TraspasoEntrada,
+  Usuario,
+  UsuarioDatos,
 } from './types'
 
 export class ApiError extends Error {
@@ -26,9 +28,16 @@ export class ApiError extends Error {
 
 type Params = Record<string, string | number | undefined | null>
 
+let alPerderSesion: (() => void) | null = null
+
+/** Se llama cuando la API responde 401 (sesión vencida o cerrada en otro lado). */
+export function configurarAlPerderSesion(callback: () => void) {
+  alPerderSesion = callback
+}
+
 async function request<T>(
   path: string,
-  options: { method?: string; body?: unknown; params?: Params; token?: string } = {},
+  options: { method?: string; body?: unknown; params?: Params } = {},
 ): Promise<T> {
   const url = new URL(path, window.location.origin)
   for (const [clave, valor] of Object.entries(options.params ?? {})) {
@@ -38,7 +47,6 @@ async function request<T>(
 
   const headers: Record<string, string> = { Accept: 'application/json' }
   if (options.body !== undefined) headers['Content-Type'] = 'application/json'
-  if (options.token) headers.Authorization = `Bearer ${options.token}`
 
   let respuesta: Response
   try {
@@ -46,11 +54,13 @@ async function request<T>(
       method: options.method ?? 'GET',
       headers,
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      credentials: 'same-origin',
     })
   } catch {
     throw new ApiError(0, 'No se pudo conectar con el servidor. Revisá la conexión.')
   }
 
+  if (respuesta.status === 401 && !path.startsWith('/api/auth/')) alPerderSesion?.()
   if (respuesta.status === 204) return undefined as T
   const datos: unknown = await respuesta.json().catch(() => null)
   if (!respuesta.ok) {
@@ -78,7 +88,22 @@ export interface FiltrosEventos {
   offset?: number
 }
 
+export interface FiltrosUsuarios {
+  q?: string
+  limit?: number
+  offset?: number
+}
+
 export const api = {
+  auth: {
+    yo: () => request<Usuario>('/api/auth/yo'),
+    login: (ci: string, password: string) =>
+      request<Usuario>('/api/auth/login', { method: 'POST', body: { ci, password } }),
+    logout: () => request<void>('/api/auth/logout', { method: 'POST' }),
+    cambiarPassword: (actual: string, nueva: string) =>
+      request<Usuario>('/api/auth/cambiar-password', { method: 'POST', body: { actual, nueva } }),
+  },
+
   departamentos: () => request<Departamento[]>('/api/departamentos'),
 
   cadenas: (filtros: FiltrosCadenas) =>
@@ -100,9 +125,16 @@ export const api = {
     }),
 
   admin: {
-    verificar: (token: string) => request<void>('/api/admin/sesion', { token }),
-    resumen: (token: string) => request<ResumenAdmin>('/api/admin/resumen', { token }),
-    eventos: (token: string, filtros: FiltrosEventos) =>
-      request<Pagina<Evento>>('/api/admin/eventos', { token, params: { ...filtros } }),
+    resumen: () => request<ResumenAdmin>('/api/admin/resumen'),
+    eventos: (filtros: FiltrosEventos) =>
+      request<Pagina<Evento>>('/api/admin/eventos', { params: { ...filtros } }),
+    usuarios: (filtros: FiltrosUsuarios) =>
+      request<Pagina<Usuario>>('/api/admin/usuarios', { params: { ...filtros } }),
+    crearUsuario: (datos: UsuarioDatos & { ci: string }) =>
+      request<Usuario>('/api/admin/usuarios', { method: 'POST', body: datos }),
+    editarUsuario: (id: number, datos: UsuarioDatos & { activo: boolean }) =>
+      request<Usuario>(`/api/admin/usuarios/${id}`, { method: 'PUT', body: datos }),
+    resetearPassword: (id: number) =>
+      request<Usuario>(`/api/admin/usuarios/${id}/resetear-password`, { method: 'POST' }),
   },
 }

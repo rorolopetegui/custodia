@@ -1,11 +1,11 @@
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Path, Query, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response, status
 from sqlalchemy import Select, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload, undefer
 
-from ..deps import SesionDep
+from ..deps import HabilitadoDep, SesionDep, usuario_habilitado
 from ..errors import CierreInvalidoError
 from ..models import Cadena, Departamento, EstadoCadena, Participante, Traspaso
 from ..schemas import (
@@ -18,7 +18,7 @@ from ..schemas import (
 )
 from ..services import cerrar_cadena, crear_cadena, guardar_borrador, registrar_traspaso
 
-router = APIRouter(prefix="/api/cadenas", tags=["cadenas"])
+router = APIRouter(prefix="/api/cadenas", tags=["cadenas"], dependencies=[Depends(usuario_habilitado)])
 
 NroReferencia = Annotated[
     str, Path(pattern=r"^[A-Za-z]\d{8}$", description="Letra del departamento + 8 dígitos. Ej.: B00000042")
@@ -86,11 +86,11 @@ def listar_cadenas(
 
 
 @router.post("", response_model=CadenaDetalle, status_code=status.HTTP_201_CREATED)
-def crear(datos: CadenaCrear, session: SesionDep, response: Response) -> Cadena:
+def crear(datos: CadenaCrear, session: SesionDep, usuario: HabilitadoDep, response: Response) -> Cadena:
     departamento = session.get(Departamento, datos.departamento_id)
     if departamento is None:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Departamento inexistente")
-    cadena = crear_cadena(session, departamento)
+    cadena = crear_cadena(session, departamento, usuario)
     session.commit()
     response.headers["Location"] = f"/api/cadenas/{cadena.nro_referencia}"
     return _obtener(session, cadena.nro_referencia)
@@ -102,17 +102,19 @@ def obtener(nro_referencia: NroReferencia, session: SesionDep) -> Cadena:
 
 
 @router.put("/{nro_referencia}", response_model=CadenaDetalle)
-def actualizar_borrador(nro_referencia: NroReferencia, datos: CadenaBorrador, session: SesionDep) -> Cadena:
+def actualizar_borrador(
+    nro_referencia: NroReferencia, datos: CadenaBorrador, session: SesionDep, usuario: HabilitadoDep
+) -> Cadena:
     cadena = _obtener(session, nro_referencia)
-    guardar_borrador(session, cadena, datos)
+    guardar_borrador(session, cadena, datos, usuario)
     session.commit()
     return _obtener(session, nro_referencia)
 
 
 @router.post("/{nro_referencia}/cerrar", response_model=CadenaDetalle)
-def cerrar(nro_referencia: NroReferencia, session: SesionDep) -> Cadena:
+def cerrar(nro_referencia: NroReferencia, session: SesionDep, usuario: HabilitadoDep) -> Cadena:
     cadena = _obtener(session, nro_referencia)
-    errores = cerrar_cadena(session, cadena)
+    errores = cerrar_cadena(session, cadena, usuario)
     if errores:
         raise CierreInvalidoError(errores)
     session.commit()
@@ -120,9 +122,11 @@ def cerrar(nro_referencia: NroReferencia, session: SesionDep) -> Cadena:
 
 
 @router.post("/{nro_referencia}/traspasos", response_model=CadenaDetalle, status_code=status.HTTP_201_CREATED)
-def agregar_traspaso(nro_referencia: NroReferencia, datos: TraspasoEntrada, session: SesionDep) -> Cadena:
+def agregar_traspaso(
+    nro_referencia: NroReferencia, datos: TraspasoEntrada, session: SesionDep, usuario: HabilitadoDep
+) -> Cadena:
     cadena = _obtener(session, nro_referencia)
-    registrar_traspaso(session, cadena, datos)
+    registrar_traspaso(session, cadena, datos, usuario)
     try:
         session.commit()
     except IntegrityError as exc:
