@@ -1,0 +1,109 @@
+# Cadena de Custodia Digital
+
+Prototipo funcional (MVP) que digitaliza el **Registro de Cadena de Custodia de Evidencias Físicas** de Policía Científica (Ministerio del Interior, Uruguay). Proyecto de fin de carrera.
+
+> **Prototipo académico.** No tiene usuarios ni control de acceso en la parte operativa: usar solo datos ficticios.
+
+## Qué hace
+
+- **Registro de escena** llenable en tablet, PC o celular: datos del hecho, participantes por rol con firma manuscrita, evidencias, observaciones y funcionario de custodia.
+- **Nº de Referencia** autogenerado, único a nivel país: letra del departamento + 8 dígitos de un correlativo nacional (`B00000042`).
+- **Cierre del registro** con validaciones (Nº SGSP obligatorio, al menos una evidencia, firmas). Una vez cerrado, el registro no se puede modificar.
+- **Continuidad:** cada traspaso registra quién entrega, quién recibe, las dos firmas y si la evidencia se aceptó o se rechazó (con motivo). Los traspasos solo se agregan; nunca se editan ni se borran.
+- **PDF imprimible** (A4) con el diseño del formulario oficial y sus hojas de continuidad.
+- **Panel de administración** protegido con clave: indicadores, actividad diaria, cadenas por departamento y registro de eventos (auditoría) con filtros.
+
+## Arquitectura
+
+```
+┌──────────────────────────┐        ┌──────────────────────────────┐        ┌──────────────┐
+│ Frontend (Vercel, CDN)   │  /api  │ API Python (Vercel Function) │  SQL   │ Postgres     │
+│ React + TS + Tailwind    │ ─────▶ │ FastAPI + SQLAlchemy 2       │ ─────▶ │ (Neon, free) │
+│ jsPDF (PDF en navegador) │        │ Pydantic 2 (validación)      │        │              │
+└──────────────────────────┘        └──────────────────────────────┘        └──────────────┘
+```
+
+| Carpeta | Contenido |
+|---|---|
+| `frontend/` | SPA en React 19 + TypeScript, Vite, Tailwind CSS 4, TanStack Query, React Hook Form, `signature_pad`, jsPDF |
+| `backend/custodia/` | API FastAPI: modelos, esquemas, reglas de negocio, routers, datos de demo |
+| `backend/tests/` | Tests de la API (pytest), corren contra SQLite o Postgres |
+| `api/index.py` | Punto de entrada de la función Python en Vercel |
+| `vercel.json` | Build del frontend, rewrites (`/api/*` → función Python, resto → SPA) y cabeceras de seguridad |
+
+### Decisiones de diseño
+
+- **Correlativo nacional atómico:** una fila contador que se incrementa con `UPDATE … RETURNING` dentro de la misma transacción que crea la cadena. Postgres bloquea la fila hasta el commit, así que no hay números repetidos, y si la transacción falla no quedan huecos. Probado con 100 altas concurrentes.
+- **Inmutabilidad:** la API rechaza (409) cualquier modificación a una cadena cerrada. Los traspasos no tienen endpoints de edición ni de borrado.
+- **Auditoría:** cada acción (alta, guardado, cierre, traspaso aceptado o rechazado) inserta una fila en `evento`. El panel de administración lee de ahí.
+- **Errores uniformes y en español:** `{"detail": "...", "errores": [{"campo": "nro_sgsp", "mensaje": "..."}]}`. El frontend marca cada campo con su error.
+- **Fechas:** se guardan en UTC y se muestran en hora de Uruguay (`America/Montevideo`).
+- **Firmas:** PNG en base64, validadas por tipo y tamaño en el servidor.
+- **Serverless:** sin pool de conexiones propio (`NullPool`) y con `prepare_threshold=None`, compatible con el pooler de Neon.
+
+## Desarrollo local
+
+Requisitos: Python 3.12+, Node 22+ y [uv](https://docs.astral.sh/uv/) (opcional, también funciona con `pip`).
+
+```bash
+# 1. Backend
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements-dev.txt
+cd backend
+ADMIN_TOKEN=admin ../.venv/bin/uvicorn asgi:app --reload --port 8000
+# Sin DATABASE_URL usa SQLite en backend/custodia.db. Documentación interactiva: http://localhost:8000/api/docs
+
+# 2. Datos de demostración (opcional, en otra terminal, desde backend/)
+../.venv/bin/python -m custodia.demo
+
+# 3. Frontend (en otra terminal)
+cd frontend
+npm install
+npm run dev   # http://localhost:5173 (redirige /api al backend)
+```
+
+### Calidad
+
+```bash
+cd backend && ../.venv/bin/ruff check . && ../.venv/bin/ruff format --check . && ../.venv/bin/pytest
+cd frontend && npm run lint && npm run build
+```
+
+Para correr los tests contra Postgres:
+
+```bash
+docker run -d --rm --name custodia-pg -e POSTGRES_PASSWORD=test -p 54329:5432 postgres:17-alpine
+cd backend && TEST_DATABASE_URL=postgres://postgres:test@localhost:54329/postgres ../.venv/bin/pytest
+```
+
+La integración continua (`.github/workflows/ci.yml`) corre lint, formato, tests (SQLite y Postgres) y el build del frontend en cada push.
+
+## Despliegue gratuito (Vercel + Neon)
+
+1. Subir el repositorio a GitHub e importarlo en [Vercel](https://vercel.com/new). La configuración ya está en `vercel.json` (no hay que tocar las opciones de build).
+2. En el proyecto de Vercel: **Storage → Create Database → Neon (Postgres)**. Esto crea la variable `DATABASE_URL` automáticamente.
+3. En **Settings → Environment Variables**, agregar `ADMIN_TOKEN` con una clave larga y aleatoria (por ejemplo `openssl rand -hex 24`).
+4. Volver a desplegar. Las tablas y los departamentos se crean solos en el primer arranque.
+5. (Opcional) Cargar datos de demo apuntando a la base de Neon: `DATABASE_URL=<url de Neon> ../.venv/bin/python -m custodia.demo`, desde `backend/`.
+
+## API
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| `GET` | `/api/departamentos` | Departamentos y sus letras |
+| `GET` | `/api/cadenas?q=&estado=&departamento_id=&limit=&offset=` | Listado paginado con búsqueda |
+| `POST` | `/api/cadenas` | Crea un borrador y asigna el Nº de Referencia |
+| `GET` | `/api/cadenas/{nro_referencia}` | Detalle completo |
+| `PUT` | `/api/cadenas/{nro_referencia}` | Guarda el borrador (solo en estado borrador) |
+| `POST` | `/api/cadenas/{nro_referencia}/cerrar` | Cierra el registro de escena (valida lo obligatorio) |
+| `POST` | `/api/cadenas/{nro_referencia}/traspasos` | Registra un traspaso (solo con la cadena cerrada) |
+| `GET` | `/api/admin/resumen` | Métricas (requiere `Authorization: Bearer <ADMIN_TOKEN>`) |
+| `GET` | `/api/admin/eventos?tipo=&departamento_id=&nro_referencia=` | Registro de eventos (requiere clave) |
+
+## Limitaciones conocidas (fuera del MVP)
+
+- No hay usuarios ni login en la parte operativa: cualquiera con la URL puede ver y cargar cadenas.
+- El panel de administración usa una única clave compartida, sin límite de intentos.
+- Sin modo offline: en la escena hace falta conexión.
+- El criterio para dar una cadena por "finalizada" queda para más adelante.
+- No hay migraciones de esquema (Alembic): las tablas se crean al arrancar. Antes de un uso real habría que incorporarlas.

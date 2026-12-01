@@ -1,0 +1,157 @@
+"""Reglas de negocio de la cadena de custodia."""
+
+from dataclasses import dataclass
+from datetime import datetime
+
+from sqlalchemy import update
+from sqlalchemy.orm import Session
+
+from .config import ZONA_HORARIA
+from .db import CONTADOR_REFERENCIA
+from .models import (
+    Cadena,
+    Contador,
+    Departamento,
+    EstadoCadena,
+    Evento,
+    Evidencia,
+    Participante,
+    TipoEvento,
+    Traspaso,
+    ahora_utc,
+)
+from .schemas import CadenaBorrador, TraspasoEntrada
+
+CORRELATIVO_MAXIMO = 99_999_999
+
+
+class ReglaDeNegocioError(Exception):
+    """La operación no está permitida en el estado actual de la cadena."""
+
+
+@dataclass(frozen=True)
+class ErrorCampo:
+    campo: str
+    mensaje: str
+
+
+def formatear_referencia(letra: str, correlativo: int) -> str:
+    """Letra del departamento + 8 dígitos. Ej.: ("B", 42) -> "B00000042"."""
+    if not 1 <= correlativo <= CORRELATIVO_MAXIMO:
+        raise ValueError(f"Correlativo fuera de rango: {correlativo}")
+    return f"{letra}{correlativo:08d}"
+
+
+def _siguiente_correlativo(session: Session) -> int:
+    # UPDATE ... RETURNING es atómico: Postgres bloquea la fila hasta el commit, así que
+    # dos altas simultáneas nunca obtienen el mismo número. Si la transacción falla,
+    # el incremento se revierte y no quedan huecos.
+    return session.execute(
+        update(Contador)
+        .where(Contador.nombre == CONTADOR_REFERENCIA)
+        .values(valor=Contador.valor + 1)
+        .returning(Contador.valor)
+        .execution_options(synchronize_session=False)
+    ).scalar_one()
+
+
+def _registrar_evento(session: Session, cadena: Cadena, tipo: TipoEvento, detalle: str | None = None) -> None:
+    session.add(
+        Evento(
+            tipo=tipo,
+            cadena=cadena,
+            departamento_id=cadena.departamento_id,
+            detalle=detalle,
+        )
+    )
+
+
+def crear_cadena(session: Session, departamento: Departamento) -> Cadena:
+    correlativo = _siguiente_correlativo(session)
+    ahora = datetime.now(ZONA_HORARIA)
+    cadena = Cadena(
+        correlativo=correlativo,
+        nro_referencia=formatear_referencia(departamento.letra, correlativo),
+        departamento=departamento,
+        estado=EstadoCadena.BORRADOR,
+        fecha=ahora.date(),
+        hora=ahora.time().replace(second=0, microsecond=0),
+    )
+    session.add(cadena)
+    session.flush()
+    _registrar_evento(session, cadena, TipoEvento.CADENA_CREADA, f"Departamento {departamento.nombre}")
+    return cadena
+
+
+def guardar_borrador(session: Session, cadena: Cadena, datos: CadenaBorrador) -> None:
+    if cadena.estado is not EstadoCadena.BORRADOR:
+        raise ReglaDeNegocioError("La cadena está cerrada y ya no se puede modificar")
+
+    campos = datos.model_dump(exclude={"participantes", "evidencias"})
+    for nombre, valor in campos.items():
+        setattr(cadena, nombre, valor)
+    cadena.participantes = [
+        Participante(orden=i, **p.model_dump()) for i, p in enumerate(datos.participantes)
+    ]
+    cadena.evidencias = [Evidencia(orden=i, **e.model_dump()) for i, e in enumerate(datos.evidencias)]
+    cadena.actualizado_en = ahora_utc()
+    _registrar_evento(session, cadena, TipoEvento.BORRADOR_GUARDADO)
+
+
+def errores_de_cierre(cadena: Cadena) -> list[ErrorCampo]:
+    """Qué falta para poder cerrar el registro de escena. Lista vacía = se puede cerrar."""
+    errores: list[ErrorCampo] = []
+
+    def exigir(campo: str, valor: object, mensaje: str) -> None:
+        if not valor:
+            errores.append(ErrorCampo(campo, mensaje))
+
+    exigir("nro_sgsp", cadena.nro_sgsp, "Falta el Nº SGSP")
+    exigir("nro_caso", cadena.nro_caso, "Falta el Nº de caso")
+    exigir("direccion", cadena.direccion, "Falta la dirección del hecho")
+    exigir("custodio_nombre", cadena.custodio_nombre, "Falta el funcionario de custodia de la escena")
+    exigir("custodio_ci", cadena.custodio_ci, "Falta la cédula del funcionario de custodia")
+    exigir("custodio_firma", cadena.custodio_firma, "Falta la firma del funcionario de custodia")
+    exigir("evidencias", cadena.evidencias, "Hay que registrar al menos una evidencia")
+    for i, participante in enumerate(cadena.participantes):
+        campo = f"participantes.{i}"
+        exigir(f"{campo}.nombre", participante.nombre, f"Participante {i + 1}: falta el nombre")
+        exigir(f"{campo}.ci", participante.ci, f"Participante {i + 1}: falta la cédula")
+        exigir(f"{campo}.firma", participante.firma, f"Participante {i + 1}: falta la firma")
+    return errores
+
+
+def cerrar_cadena(session: Session, cadena: Cadena) -> list[ErrorCampo]:
+    """Cierra el registro de escena. Devuelve los errores si no se puede cerrar."""
+    if cadena.estado is not EstadoCadena.BORRADOR:
+        raise ReglaDeNegocioError("La cadena ya está cerrada")
+    errores = errores_de_cierre(cadena)
+    if errores:
+        return errores
+    cadena.estado = EstadoCadena.CERRADA
+    cadena.cerrado_en = ahora_utc()
+    _registrar_evento(session, cadena, TipoEvento.CADENA_CERRADA, f"Nº SGSP {cadena.nro_sgsp}")
+    return []
+
+
+def registrar_traspaso(session: Session, cadena: Cadena, datos: TraspasoEntrada) -> Traspaso:
+    if cadena.estado is not EstadoCadena.CERRADA:
+        raise ReglaDeNegocioError("Hay que cerrar el registro de escena antes de registrar traspasos")
+    traspaso = Traspaso(orden=len(cadena.traspasos) + 1, **datos.model_dump())
+    cadena.traspasos.append(traspaso)
+    cadena.actualizado_en = ahora_utc()
+
+    entrega = " ".join(filter(None, [datos.entrega_grado, datos.entrega_nombre]))
+    recibe = " ".join(filter(None, [datos.recibe_grado, datos.recibe_nombre]))
+    if datos.aceptado:
+        tipo, detalle = (
+            TipoEvento.TRASPASO_ACEPTADO,
+            f"{entrega} entregó a {recibe} ({datos.recibe_dependencia})",
+        )
+    else:
+        tipo, detalle = (
+            TipoEvento.TRASPASO_RECHAZADO,
+            f"{recibe} ({datos.recibe_dependencia}) rechazó la entrega de {entrega}",
+        )
+    _registrar_evento(session, cadena, tipo, detalle[:300])
+    return traspaso

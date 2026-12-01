@@ -1,0 +1,111 @@
+import type { EstadoCadena, RolEscena, TipoEvento } from './types'
+
+const ZONA = 'America/Montevideo'
+
+export const ROLES: { valor: RolEscena; etiqueta: string; ayuda: string }[] = [
+  {
+    valor: 'fijacion',
+    etiqueta: 'Fijación',
+    ayuda: 'Encargado del equipo, se hace cargo de la escena',
+  },
+  { valor: 'fotografo', etiqueta: 'Fotógrafo', ayuda: 'Saca las fotos' },
+  { valor: 'planimetrico', etiqueta: 'Planimétrico', ayuda: 'Hace el croquis' },
+  { valor: 'coleccion', etiqueta: 'Colección', ayuda: 'Colecta el indicio' },
+  { valor: 'embalaje', etiqueta: 'Embalaje', ayuda: 'Guarda (embala) el indicio' },
+  {
+    valor: 'etiquetado',
+    etiqueta: 'Etiquetado',
+    ayuda: 'Identifica el indicio con nombre, letra y número',
+  },
+  {
+    valor: 'preservacion',
+    etiqueta: 'Preservación',
+    ayuda: 'Preserva la escena: el primero que llegó',
+  },
+]
+
+export const etiquetaRol = (rol: RolEscena) => ROLES.find((r) => r.valor === rol)?.etiqueta ?? rol
+
+export const GRADOS = [
+  'Agente',
+  'Cabo',
+  'Sargento',
+  'Suboficial Mayor',
+  'Oficial Ayudante',
+  'Oficial Principal',
+  'Subcomisario',
+  'Comisario',
+  'Comisario Mayor',
+  'Comisario General',
+]
+
+export const ESTADOS: Record<EstadoCadena, string> = {
+  borrador: 'Borrador',
+  cerrada: 'Cerrada',
+}
+
+export const EVENTOS: Record<TipoEvento, string> = {
+  cadena_creada: 'Cadena creada',
+  borrador_guardado: 'Borrador guardado',
+  cadena_cerrada: 'Registro de escena cerrado',
+  traspaso_aceptado: 'Traspaso aceptado',
+  traspaso_rechazado: 'Traspaso rechazado',
+}
+
+/** "2026-11-27" -> "27/11/2026" (sin pasar por Date, para no correr el día por zona horaria). */
+export function formatearFecha(fecha: string | null | undefined): string {
+  if (!fecha) return ''
+  const [anio, mes, dia] = fecha.split('-')
+  return `${dia}/${mes}/${anio}`
+}
+
+/** "21:30:00" -> "21:30" */
+export const formatearHora = (hora: string | null | undefined) => (hora ? hora.slice(0, 5) : '')
+
+export function formatearFechaHora(iso: string): string {
+  return new Intl.DateTimeFormat('es-UY', {
+    timeZone: ZONA,
+    dateStyle: 'short',
+    timeStyle: 'short',
+  }).format(new Date(iso))
+}
+
+export function formatearRelativo(iso: string): string {
+  const segundos = Math.round((new Date(iso).getTime() - Date.now()) / 1000)
+  const rtf = new Intl.RelativeTimeFormat('es', { numeric: 'auto' })
+  const unidades: [Intl.RelativeTimeFormatUnit, number][] = [
+    ['day', 86400],
+    ['hour', 3600],
+    ['minute', 60],
+  ]
+  for (const [unidad, tamaño] of unidades) {
+    if (Math.abs(segundos) >= tamaño) return rtf.format(Math.round(segundos / tamaño), unidad)
+  }
+  return 'recién'
+}
+
+/** Fecha y hora actuales en Uruguay, en el formato de los inputs date y time. */
+export function ahoraEnUruguay(): { fecha: string; hora: string } {
+  const partes = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone: ZONA,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    })
+      .formatToParts(new Date())
+      .map((p) => [p.type, p.value]),
+  )
+  return {
+    fecha: `${partes.year}-${partes.month}-${partes.day}`,
+    hora: `${partes.hour}:${partes.minute}`,
+  }
+}
+
+export const nombreCompleto = (
+  grado: string | null | undefined,
+  nombre: string | null | undefined,
+) => [grado, nombre].filter(Boolean).join(' ')

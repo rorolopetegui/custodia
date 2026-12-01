@@ -1,0 +1,190 @@
+from collections.abc import Callable
+
+import pytest
+from fastapi.testclient import TestClient
+
+from custodia.services import formatear_referencia
+
+from .conftest import borrador_completo, traspaso
+
+
+def crear(client: TestClient, departamento_id: int) -> dict:
+    respuesta = client.post("/api/cadenas", json={"departamento_id": departamento_id})
+    assert respuesta.status_code == 201, respuesta.text
+    return respuesta.json()
+
+
+def crear_cerrada(client: TestClient, departamento_id: int) -> str:
+    ref = crear(client, departamento_id)["nro_referencia"]
+    assert client.put(f"/api/cadenas/{ref}", json=borrador_completo()).status_code == 200
+    assert client.post(f"/api/cadenas/{ref}/cerrar").status_code == 200
+    return ref
+
+
+def test_formatear_referencia() -> None:
+    assert formatear_referencia("B", 42) == "B00000042"
+    with pytest.raises(ValueError):
+        formatear_referencia("B", 100_000_000)
+
+
+def test_departamentos_tienen_letras_unicas(client: TestClient) -> None:
+    departamentos = client.get("/api/departamentos").json()
+    assert len(departamentos) == 19
+    assert len({d["letra"] for d in departamentos}) == 19
+    assert {"nombre": "Maldonado", "letra": "B"}.items() <= next(
+        d for d in departamentos if d["nombre"] == "Maldonado"
+    ).items()
+
+
+def test_correlativo_es_nacional_y_la_letra_es_del_departamento(
+    client: TestClient, departamento_id: Callable[[str], int]
+) -> None:
+    primera = crear(client, departamento_id("Maldonado"))
+    segunda = crear(client, departamento_id("Montevideo"))
+    tercera = crear(client, departamento_id("Maldonado"))
+
+    assert [primera["nro_referencia"], segunda["nro_referencia"], tercera["nro_referencia"]] == [
+        "B00000001",
+        "S00000002",
+        "B00000003",
+    ]
+    assert primera["estado"] == "borrador"
+
+
+def test_crear_con_departamento_inexistente(client: TestClient) -> None:
+    assert client.post("/api/cadenas", json={"departamento_id": 999}).status_code == 422
+
+
+def test_obtener_cadena_inexistente_y_referencia_invalida(client: TestClient) -> None:
+    assert client.get("/api/cadenas/B99999999").status_code == 404
+    assert client.get("/api/cadenas/no-valida").status_code == 422
+
+
+def test_guardar_borrador_normaliza_datos(client: TestClient, departamento_id: Callable[[str], int]) -> None:
+    ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
+    respuesta = client.put(f"/api/cadenas/{ref.lower()}", json=borrador_completo(nro_caso="  ", nro_sgsp=""))
+
+    assert respuesta.status_code == 200, respuesta.text
+    cadena = respuesta.json()
+    assert cadena["victima_ci"] == "12345678"
+    assert cadena["nro_caso"] is None
+    assert cadena["nro_sgsp"] is None
+    assert cadena["participantes"][0]["firma"].startswith("data:image/png")
+    assert cadena["custodio_actual"] == "Ana Pérez"
+
+
+def test_errores_de_validacion_en_espanol(client: TestClient, departamento_id: Callable[[str], int]) -> None:
+    ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
+    respuesta = client.put(
+        f"/api/cadenas/{ref}",
+        json=borrador_completo(nro_sgsp="1234", evidencias=[{"cantidad": 0, "descripcion": ""}]),
+    )
+
+    assert respuesta.status_code == 422
+    errores = {e["campo"]: e["mensaje"] for e in respuesta.json()["errores"]}
+    assert errores["nro_sgsp"] == "El Nº SGSP debe tener exactamente 8 dígitos"
+    assert errores["evidencias.0.cantidad"] == "Debe ser mayor o igual a 1"
+    assert errores["evidencias.0.descripcion"] == "Campo obligatorio"
+
+
+def test_firma_debe_ser_png(client: TestClient, departamento_id: Callable[[str], int]) -> None:
+    ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
+    respuesta = client.put(f"/api/cadenas/{ref}", json=borrador_completo(custodio_firma="<script>"))
+    assert respuesta.status_code == 422
+
+
+def test_no_se_puede_cerrar_sin_sgsp_ni_evidencias(
+    client: TestClient, departamento_id: Callable[[str], int]
+) -> None:
+    ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
+    client.put(f"/api/cadenas/{ref}", json=borrador_completo(nro_sgsp=None, evidencias=[]))
+
+    respuesta = client.post(f"/api/cadenas/{ref}/cerrar")
+
+    assert respuesta.status_code == 422
+    campos = {e["campo"] for e in respuesta.json()["errores"]}
+    assert {"nro_sgsp", "evidencias"} <= campos
+    assert client.get(f"/api/cadenas/{ref}").json()["estado"] == "borrador"
+
+
+def test_participante_sin_firma_impide_el_cierre(
+    client: TestClient, departamento_id: Callable[[str], int]
+) -> None:
+    ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
+    participantes = [{"rol": "coleccion", "nombre": "Sin Firma", "ci": "1234567"}]
+    client.put(f"/api/cadenas/{ref}", json=borrador_completo(participantes=participantes))
+
+    respuesta = client.post(f"/api/cadenas/{ref}/cerrar")
+
+    assert respuesta.status_code == 422
+    assert [e["campo"] for e in respuesta.json()["errores"]] == ["participantes.0.firma"]
+
+
+def test_cadena_cerrada_es_inmutable(client: TestClient, departamento_id: Callable[[str], int]) -> None:
+    ref = crear_cerrada(client, departamento_id("Maldonado"))
+
+    cadena = client.get(f"/api/cadenas/{ref}").json()
+    assert cadena["estado"] == "cerrada"
+    assert cadena["cerrado_en"] is not None
+    assert client.put(f"/api/cadenas/{ref}", json=borrador_completo()).status_code == 409
+    assert client.post(f"/api/cadenas/{ref}/cerrar").status_code == 409
+
+
+def test_traspaso_requiere_cadena_cerrada(client: TestClient, departamento_id: Callable[[str], int]) -> None:
+    ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
+    respuesta = client.post(f"/api/cadenas/{ref}/traspasos", json=traspaso())
+    assert respuesta.status_code == 409
+
+
+def test_rechazo_exige_motivo(client: TestClient, departamento_id: Callable[[str], int]) -> None:
+    ref = crear_cerrada(client, departamento_id("Maldonado"))
+    respuesta = client.post(f"/api/cadenas/{ref}/traspasos", json=traspaso(aceptado=False))
+    assert respuesta.status_code == 422
+
+
+def test_traspasos_actualizan_custodio_y_paginas(
+    client: TestClient, departamento_id: Callable[[str], int]
+) -> None:
+    ref = crear_cerrada(client, departamento_id("Maldonado"))
+
+    client.post(f"/api/cadenas/{ref}/traspasos", json=traspaso())
+    client.post(
+        f"/api/cadenas/{ref}/traspasos",
+        json=traspaso(recibe_nombre="Laboratorio", aceptado=False, observaciones="Embalaje roto"),
+    )
+    client.post(f"/api/cadenas/{ref}/traspasos", json=traspaso(recibe_nombre="Juan Rodríguez"))
+    respuesta = client.post(f"/api/cadenas/{ref}/traspasos", json=traspaso(recibe_nombre="Perito Químico"))
+
+    assert respuesta.status_code == 201
+    cadena = respuesta.json()
+    assert [t["orden"] for t in cadena["traspasos"]] == [1, 2, 3, 4]
+    assert cadena["custodio_actual"] == "Perito Químico"
+    assert cadena["paginas_continuidad"] == 2
+
+
+def test_rechazo_no_cambia_el_custodio(client: TestClient, departamento_id: Callable[[str], int]) -> None:
+    ref = crear_cerrada(client, departamento_id("Maldonado"))
+    cadena = client.post(
+        f"/api/cadenas/{ref}/traspasos",
+        json=traspaso(aceptado=False, observaciones="Precinto violado"),
+    ).json()
+    assert cadena["custodio_actual"] == "Ana Pérez"
+
+
+def test_listado_con_busqueda_y_filtros(client: TestClient, departamento_id: Callable[[str], int]) -> None:
+    cerrada = crear_cerrada(client, departamento_id("Maldonado"))
+    borrador = crear(client, departamento_id("Rocha"))["nro_referencia"]
+
+    todas = client.get("/api/cadenas").json()
+    assert todas["total"] == 2
+    assert [c["nro_referencia"] for c in todas["items"]] == [borrador, cerrada]
+
+    assert client.get("/api/cadenas", params={"estado": "cerrada"}).json()["total"] == 1
+    assert (
+        client.get("/api/cadenas", params={"departamento_id": departamento_id("Rocha")}).json()["total"] == 1
+    )
+    assert (
+        client.get("/api/cadenas", params={"q": "12345678"}).json()["items"][0]["nro_referencia"] == cerrada
+    )
+    assert client.get("/api/cadenas", params={"q": "%"}).json()["total"] == 0
+    assert "custodio_firma" not in todas["items"][0]
