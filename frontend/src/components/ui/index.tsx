@@ -129,7 +129,7 @@ type SelectProps = SelectHTMLAttributes<HTMLSelectElement> & { error?: string }
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ({ error, className, ...props }, ref) => (
-    <select ref={ref} className={clsx(claseControl(error), 'pr-8', className)} {...props} />
+    <select ref={ref} className={clsx(claseControl(error), 'pr-10', className)} {...props} />
   ),
 )
 Select.displayName = 'Select'

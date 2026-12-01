@@ -1,4 +1,3 @@
-import { FlaskConical } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 /** Marco de las pantallas sin sesión (ingreso y cambio de contraseña). */
@@ -43,10 +42,6 @@ export function PantallaAcceso({
             <div className="mt-6">{children}</div>
           </div>
         </div>
-        <p className="mt-5 flex items-center justify-center gap-1.5 text-xs text-brand-200">
-          <FlaskConical className="size-3.5" aria-hidden />
-          Prototipo académico: usar solo datos ficticios.
-        </p>
       </main>
     </div>
   )

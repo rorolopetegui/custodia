@@ -25,6 +25,18 @@
     @apply bg-slate-50 font-sans text-slate-900 antialiased;
     font-feature-settings: 'cv11', 'ss01';
   }
+  /* Flecha propia en los desplegables: la nativa queda pegada al borde y cambia según el navegador. */
+  select:not([multiple]) {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2364748b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.125rem;
+    padding-right: 2.5rem;
+  }
+  select.select-claro {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23dbeafe' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand-500;
   }

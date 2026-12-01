@@ -1,12 +1,5 @@
 import { clsx } from 'clsx'
-import {
-  FlaskConical,
-  LayoutDashboard,
-  ListChecks,
-  LogOut,
-  MapPin,
-  ShieldCheck,
-} from 'lucide-react'
+import { LayoutDashboard, ListChecks, LogOut, MapPin, ShieldCheck } from 'lucide-react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 
 import { Boton } from '@/components/ui'
@@ -27,7 +20,7 @@ function SelectorDepartamento() {
       <select
         value={actual ?? ''}
         onChange={(e) => setActual(Number(e.target.value))}
-        className="max-w-52 rounded-md border-0 bg-brand-800 py-1.5 pr-8 pl-2 text-sm font-medium text-white ring-1 ring-brand-700 focus:ring-2 focus:ring-white focus:outline-none"
+        className="select-claro max-w-56 rounded-md border-0 bg-brand-800 py-1.5 pr-9 pl-3 text-sm font-medium text-white ring-1 ring-brand-700 focus:ring-2 focus:ring-white focus:outline-none"
       >
         <option value="" disabled>
           Elegí departamento
@@ -103,10 +96,6 @@ export function Layout() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <div className="bg-amber-100 px-4 py-1.5 text-center text-xs font-medium text-amber-900">
-        <FlaskConical className="mr-1 inline size-3.5 align-[-2px]" aria-hidden />
-        Prototipo académico: usar solo datos ficticios.
-      </div>
       <header className="shadow-sm">
         <div className="border-b border-slate-200 bg-white">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
