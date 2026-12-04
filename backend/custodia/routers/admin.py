@@ -125,8 +125,15 @@ def borrar_datos(session: SesionDep) -> dict[str, int]:
 
 
 @router.post("/datos-prueba/cargar", response_model=DatosPruebaSalida)
-def cargar_datos(session: SesionDep, usuario: AdminDep) -> dict[str, int]:
-    """Carga los casos de prueba. Solo con el sistema vacío."""
-    cadenas = cargar_casos(session, usuario)
+def cargar_datos(
+    session: SesionDep,
+    usuario: AdminDep,
+    indice: Annotated[int | None, Query(ge=0, description="Cargar solo este caso (en orden)")] = None,
+) -> dict[str, int]:
+    """Carga los casos de prueba con el sistema vacío: todos juntos o de a uno, con `indice`.
+
+    `cadenas` es el total de casos de prueba, para que el cliente sepa cuántos pedidos hacer.
+    """
+    total = cargar_casos(session, usuario, indice)
     session.commit()
-    return {"cadenas": cadenas}
+    return {"cadenas": total}

@@ -30,7 +30,8 @@ function Tarjeta({
 /** Herramientas del prototipo para demostraciones: vaciar el sistema o cargar casos de ejemplo. */
 export function DatosPrueba() {
   const borrar = useBorrarDatos()
-  const cargar = useCargarDatos()
+  const [avance, setAvance] = useState<{ cargadas: number; total: number } | null>(null)
+  const cargar = useCargarDatos((cargadas, total) => setAvance({ cargadas, total }))
   const [confirmar, setConfirmar] = useState<Accion | null>(null)
   const [resultado, setResultado] = useState<string | null>(null)
   const ocupado = borrar.isPending || cargar.isPending
@@ -38,6 +39,7 @@ export function DatosPrueba() {
 
   const ejecutar = async () => {
     setResultado(null)
+    setAvance(null)
     borrar.reset()
     cargar.reset()
     try {
@@ -45,11 +47,16 @@ export function DatosPrueba() {
         const { cadenas } = await borrar.mutateAsync()
         setResultado(`Se borraron ${cadenas} cadena(s). El sistema quedó vacío.`)
       } else {
+        // El diálogo se cierra enseguida: el avance se ve en la tarjeta.
+        setConfirmar(null)
         const { cadenas } = await cargar.mutateAsync()
         setResultado(`Se cargaron ${cadenas} cadenas de prueba.`)
       }
+    } catch {
+      // El error se muestra desde la mutación.
     } finally {
       setConfirmar(null)
+      setAvance(null)
     }
   }
 
@@ -74,8 +81,11 @@ export function DatosPrueba() {
               icono={<DatabaseZap className="size-4" aria-hidden />}
               onClick={() => setConfirmar('cargar')}
               disabled={ocupado}
+              cargando={cargar.isPending}
             >
-              Cargar datos de prueba
+              {cargar.isPending
+                ? `Cargando ${avance?.cargadas ?? 0} de ${avance?.total ?? '…'}…`
+                : 'Cargar datos de prueba'}
             </Boton>
           }
         >

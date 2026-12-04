@@ -178,6 +178,21 @@ export function useBorrarDatos() {
   return useMutation({ mutationFn: api.admin.borrarDatos, onSuccess: useAlCambiarDatos() })
 }
 
-export function useCargarDatos() {
-  return useMutation({ mutationFn: api.admin.cargarDatos, onSuccess: useAlCambiarDatos() })
+/**
+ * Carga los casos de prueba de a uno (pedidos cortos, para no pasar el tiempo máximo de la
+ * función) e informa el avance. Devuelve cuántas cadenas cargó.
+ */
+export function useCargarDatos(alAvanzar: (cargadas: number, total: number) => void) {
+  const alCambiar = useAlCambiarDatos()
+  return useMutation({
+    mutationFn: async () => {
+      let total = 1
+      for (let indice = 0; indice < total; indice++) {
+        total = (await api.admin.cargarCaso(indice)).cadenas
+        alAvanzar(indice + 1, total)
+      }
+      return { cadenas: total }
+    },
+    onSettled: alCambiar,
+  })
 }

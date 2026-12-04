@@ -39,3 +39,13 @@ def test_datos_de_prueba_solo_para_admin(app: FastAPI, client: TestClient) -> No
     oficial = login(app, "22222222", "otra-clave-segura")
     assert oficial.post("/api/admin/datos-prueba/borrar").status_code == 403
     assert oficial.post("/api/admin/datos-prueba/cargar").status_code == 403
+
+
+def test_carga_de_a_un_caso(client: TestClient) -> None:
+    assert client.post("/api/admin/datos-prueba/cargar", params={"indice": 1}).status_code == 409
+    for indice in range(8):
+        respuesta = client.post("/api/admin/datos-prueba/cargar", params={"indice": indice})
+        assert respuesta.json() == {"cadenas": 8}, respuesta.text
+    assert client.get("/api/cadenas").json()["total"] == 8
+    assert client.post("/api/admin/datos-prueba/cargar", params={"indice": 7}).status_code == 409
+    assert client.post("/api/admin/datos-prueba/cargar").status_code == 409
