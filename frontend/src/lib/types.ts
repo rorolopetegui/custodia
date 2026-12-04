@@ -5,6 +5,8 @@ export type EstadoCadena = 'borrador' | 'cerrada'
 export type RolEscena =
   'fijacion' | 'fotografo' | 'planimetrico' | 'coleccion' | 'embalaje' | 'etiquetado'
 
+export type RolPersona = 'victima' | 'indagado' | 'testigo' | 'denunciante'
+
 export type TipoEvento =
   | 'cadena_creada'
   | 'borrador_guardado'
@@ -24,6 +26,12 @@ export interface Participante {
   nombre: string | null
   ci: string | null
   firma: string | null
+}
+
+export interface Persona {
+  rol: RolPersona
+  nombre: string | null
+  ci: string | null
 }
 
 export interface Evidencia {
@@ -67,8 +75,6 @@ export interface CadenaResumen {
 
 export interface CadenaDetalle extends CadenaResumen {
   unidad_solicitante: string | null
-  victima_nombre: string | null
-  victima_ci: string | null
   observaciones: string | null
   custodio_grado: string | null
   custodio_nombre: string | null
@@ -76,6 +82,7 @@ export interface CadenaDetalle extends CadenaResumen {
   custodio_aclaracion: string | null
   custodio_firma: string | null
   participantes: Participante[]
+  personas: Persona[]
   evidencias: Evidencia[]
   traspasos: Traspaso[]
   paginas_continuidad: number
@@ -91,8 +98,6 @@ export type CadenaBorrador = Pick<
   | 'hora'
   | 'unidad_solicitante'
   | 'direccion'
-  | 'victima_nombre'
-  | 'victima_ci'
   | 'observaciones'
   | 'custodio_grado'
   | 'custodio_nombre'
@@ -100,6 +105,7 @@ export type CadenaBorrador = Pick<
   | 'custodio_aclaracion'
   | 'custodio_firma'
   | 'participantes'
+  | 'personas'
   | 'evidencias'
 >
 

@@ -32,6 +32,7 @@ def _consulta_detalle(nro_referencia: str) -> Select[tuple[Cadena]]:
         .options(
             undefer(Cadena.custodio_firma),
             selectinload(Cadena.participantes).undefer(Participante.firma),
+            selectinload(Cadena.personas),
             selectinload(Cadena.evidencias),
             selectinload(Cadena.traspasos).undefer(Traspaso.entrega_firma).undefer(Traspaso.recibe_firma),
         )

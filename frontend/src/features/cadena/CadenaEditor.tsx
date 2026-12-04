@@ -1,4 +1,4 @@
-import { CheckCircle2, Lock, Package, Plus, Save, Trash2, UserPlus } from 'lucide-react'
+import { CheckCircle2, Lock, Package, Plus, Save, Trash2, UserPlus, Users } from 'lucide-react'
 import { useEffect, useState, type BaseSyntheticEvent } from 'react'
 import {
   Controller,
@@ -15,8 +15,22 @@ import { Dialogo } from '@/components/ui/Dialogo'
 import { useUsuario } from '@/features/sesion/contexto'
 import { ApiError } from '@/lib/api'
 import { useCerrarCadena, useGuardarBorrador } from '@/lib/consultas'
-import { etiquetaRol, formatearHora, GRADOS, ROLES } from '@/lib/formato'
-import type { CadenaBorrador, CadenaDetalle, ErrorCampo, RolEscena, Usuario } from '@/lib/types'
+import {
+  etiquetaRol,
+  etiquetaRolPersona,
+  formatearHora,
+  GRADOS,
+  ROLES,
+  ROLES_PERSONA,
+} from '@/lib/formato'
+import type {
+  CadenaBorrador,
+  CadenaDetalle,
+  ErrorCampo,
+  RolEscena,
+  RolPersona,
+  Usuario,
+} from '@/lib/types'
 
 import { EncabezadoCadena } from './EncabezadoCadena'
 
@@ -27,8 +41,6 @@ interface FormularioCadena {
   hora: string
   unidad_solicitante: string
   direccion: string
-  victima_nombre: string
-  victima_ci: string
   observaciones: string
   custodio_grado: string
   custodio_nombre: string
@@ -42,6 +54,7 @@ interface FormularioCadena {
     ci: string
     firma: string | null
   }[]
+  personas: { rol: RolPersona; nombre: string; ci: string }[]
   evidencias: { cantidad: number; descripcion: string }[]
 }
 
@@ -91,12 +104,11 @@ function aFormulario(c: CadenaDetalle, usuario: Usuario): FormularioCadena {
     hora: formatearHora(c.hora),
     unidad_solicitante: c.unidad_solicitante ?? '',
     direccion: c.direccion ?? '',
-    victima_nombre: c.victima_nombre ?? '',
-    victima_ci: c.victima_ci ?? '',
     observaciones: c.observaciones ?? '',
     ...custodioInicial(c, usuario),
     custodio_firma: c.custodio_firma,
     participantes: participantesConTodasLasTareas(c.participantes),
+    personas: c.personas.map((p) => ({ rol: p.rol, nombre: p.nombre ?? '', ci: p.ci ?? '' })),
     evidencias: c.evidencias.map((e) => ({ cantidad: e.cantidad, descripcion: e.descripcion })),
   }
 }
@@ -135,6 +147,7 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
   } = useForm<FormularioCadena>({ defaultValues: aFormulario(cadena, usuario) })
 
   const participantes = useFieldArray({ control, name: 'participantes' })
+  const personas = useFieldArray({ control, name: 'personas' })
   const evidencias = useFieldArray({ control, name: 'evidencias' })
 
   const ocupado = guardar.isPending || cerrar.isPending
@@ -292,29 +305,72 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
           >
             {(a) => <Input {...a} {...register('direccion')} autoComplete="off" />}
           </Campo>
-          <Campo
-            etiqueta="Víctima: nombre completo"
-            ayuda="Dejar vacío si no hay víctima."
-            className="sm:col-span-1 lg:col-span-2"
-            error={errors.victima_nombre?.message}
-          >
-            {(a) => <Input {...a} {...register('victima_nombre')} autoComplete="off" />}
-          </Campo>
-          <Campo
-            etiqueta="Víctima: cédula"
-            error={errors.victima_ci?.message}
-            className="lg:col-span-2"
-          >
-            {(a) => (
-              <Input
-                {...a}
-                {...register('victima_ci', { pattern: PATRON_CI })}
-                inputMode="numeric"
-                autoComplete="off"
-              />
-            )}
-          </Campo>
         </div>
+      </Seccion>
+
+      <Seccion
+        titulo="Personas vinculadas al hecho"
+        descripcion="Víctima, indagado, testigo del evento o denunciante, con nombre completo y cédula. Dejar vacío si no hay."
+      >
+        <div className="mb-5 flex flex-wrap gap-2">
+          {ROLES_PERSONA.map((r) => (
+            <Boton
+              key={r.valor}
+              variante="secundario"
+              tamaño="sm"
+              icono={<UserPlus className="size-3.5" aria-hidden />}
+              onClick={() => personas.append({ rol: r.valor, nombre: '', ci: '' })}
+            >
+              {r.etiqueta}
+            </Boton>
+          ))}
+        </div>
+        {personas.fields.length === 0 ? (
+          <Vacio icono={<Users className="size-6" />} titulo="Sin personas vinculadas">
+            Agregá a cada persona con los botones de arriba, según su rol en el hecho.
+          </Vacio>
+        ) : (
+          <ol className="divide-y divide-slate-100">
+            {personas.fields.map((campo, i) => {
+              const err = errors.personas?.[i]
+              return (
+                <li
+                  key={campo.id}
+                  className="grid gap-3 py-4 first:pt-0 last:pb-0 sm:grid-cols-[9rem_1fr_12rem_auto] sm:items-start"
+                >
+                  <p className="text-sm font-semibold text-slate-900 sm:pt-8">
+                    {etiquetaRolPersona(campo.rol as RolPersona)}
+                  </p>
+                  <Campo etiqueta="Nombre completo" obligatorio error={err?.nombre?.message}>
+                    {(a) => (
+                      <Input {...a} {...register(`personas.${i}.nombre`)} autoComplete="off" />
+                    )}
+                  </Campo>
+                  <Campo etiqueta="Cédula" obligatorio error={err?.ci?.message}>
+                    {(a) => (
+                      <Input
+                        {...a}
+                        {...register(`personas.${i}.ci`, { pattern: PATRON_CI })}
+                        inputMode="numeric"
+                        autoComplete="off"
+                      />
+                    )}
+                  </Campo>
+                  <Boton
+                    variante="fantasma"
+                    tamaño="sm"
+                    className="sm:mt-7"
+                    icono={<Trash2 className="size-4" aria-hidden />}
+                    onClick={() => personas.remove(i)}
+                    aria-label={`Quitar ${etiquetaRolPersona(campo.rol as RolPersona)}`}
+                  >
+                    <span className="sm:sr-only">Quitar</span>
+                  </Boton>
+                </li>
+              )
+            })}
+          </ol>
+        )}
       </Seccion>
 
       <Seccion

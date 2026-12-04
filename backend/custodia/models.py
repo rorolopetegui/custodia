@@ -85,6 +85,23 @@ ETIQUETAS_ROL: dict[RolEscena, str] = {
 """Todas las tareas son obligatorias. La preservación la hace el funcionario de custodia de la escena."""
 
 
+class RolPersona(enum.StrEnum):
+    """Personas vinculadas al hecho (no son funcionarios)."""
+
+    VICTIMA = "victima"
+    INDAGADO = "indagado"
+    TESTIGO = "testigo"
+    DENUNCIANTE = "denunciante"
+
+
+ETIQUETAS_ROL_PERSONA: dict[RolPersona, str] = {
+    RolPersona.VICTIMA: "Víctima",
+    RolPersona.INDAGADO: "Indagado",
+    RolPersona.TESTIGO: "Testigo del evento",
+    RolPersona.DENUNCIANTE: "Denunciante",
+}
+
+
 class TipoEvento(enum.StrEnum):
     CADENA_CREADA = "cadena_creada"
     BORRADOR_GUARDADO = "borrador_guardado"
@@ -161,8 +178,6 @@ class Cadena(Base):
     hora: Mapped[time] = mapped_column(Time)
     unidad_solicitante: Mapped[str | None] = mapped_column(String(120))
     direccion: Mapped[str | None] = mapped_column(String(200))
-    victima_nombre: Mapped[str | None] = mapped_column(String(120))
-    victima_ci: Mapped[str | None] = mapped_column(String(8))
     observaciones: Mapped[str | None] = mapped_column(Text)
 
     custodio_grado: Mapped[str | None] = mapped_column(String(40))
@@ -178,6 +193,9 @@ class Cadena(Base):
     departamento: Mapped[Departamento] = relationship(lazy="joined")
     participantes: Mapped[list["Participante"]] = relationship(
         back_populates="cadena", cascade="all, delete-orphan", order_by="Participante.orden"
+    )
+    personas: Mapped[list["PersonaVinculada"]] = relationship(
+        back_populates="cadena", cascade="all, delete-orphan", order_by="PersonaVinculada.orden"
     )
     evidencias: Mapped[list["Evidencia"]] = relationship(
         back_populates="cadena", cascade="all, delete-orphan", order_by="Evidencia.orden"
@@ -216,6 +234,21 @@ class Participante(Base):
     firma: Mapped[str | None] = mapped_column(Text, deferred=True)
 
     cadena: Mapped[Cadena] = relationship(back_populates="participantes")
+
+
+class PersonaVinculada(Base):
+    """Víctima, indagado, testigo o denunciante del hecho."""
+
+    __tablename__ = "persona_vinculada"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    cadena_id: Mapped[int] = mapped_column(ForeignKey("cadena.id", ondelete="CASCADE"), index=True)
+    orden: Mapped[int] = mapped_column(Integer)
+    rol: Mapped[RolPersona] = mapped_column(_enum(RolPersona))
+    nombre: Mapped[str | None] = mapped_column(String(120))
+    ci: Mapped[str | None] = mapped_column(String(8))
+
+    cadena: Mapped[Cadena] = relationship(back_populates="personas")
 
 
 class Evidencia(Base):

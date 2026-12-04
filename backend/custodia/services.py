@@ -10,6 +10,7 @@ from .config import ZONA_HORARIA
 from .db import CONTADOR_REFERENCIA
 from .models import (
     ETIQUETAS_ROL,
+    ETIQUETAS_ROL_PERSONA,
     Cadena,
     Contador,
     Departamento,
@@ -17,6 +18,7 @@ from .models import (
     Evento,
     Evidencia,
     Participante,
+    PersonaVinculada,
     TipoEvento,
     Traspaso,
     Usuario,
@@ -100,12 +102,13 @@ def guardar_borrador(
     if cadena.estado is not EstadoCadena.BORRADOR:
         raise ReglaDeNegocioError("La cadena está cerrada y ya no se puede modificar")
 
-    campos = datos.model_dump(exclude={"participantes", "evidencias"})
+    campos = datos.model_dump(exclude={"participantes", "personas", "evidencias"})
     for nombre, valor in campos.items():
         setattr(cadena, nombre, valor)
     cadena.participantes = [
         Participante(orden=i, **p.model_dump()) for i, p in enumerate(datos.participantes)
     ]
+    cadena.personas = [PersonaVinculada(orden=i, **p.model_dump()) for i, p in enumerate(datos.personas)]
     cadena.evidencias = [Evidencia(orden=i, **e.model_dump()) for i, e in enumerate(datos.evidencias)]
     cadena.actualizado_en = ahora_utc()
     _registrar_evento(session, cadena, TipoEvento.BORRADOR_GUARDADO, usuario)
@@ -134,6 +137,11 @@ def errores_de_cierre(cadena: Cadena) -> list[ErrorCampo]:
         exigir(f"{campo}.nombre", participante.nombre, f"Participante {i + 1}: falta el nombre")
         exigir(f"{campo}.ci", participante.ci, f"Participante {i + 1}: falta la cédula")
         exigir(f"{campo}.firma", participante.firma, f"Participante {i + 1}: falta la firma")
+    for i, persona in enumerate(cadena.personas):
+        campo = f"personas.{i}"
+        etiqueta = ETIQUETAS_ROL_PERSONA[persona.rol]
+        exigir(f"{campo}.nombre", persona.nombre, f"{etiqueta}: falta el nombre completo")
+        exigir(f"{campo}.ci", persona.ci, f"{etiqueta}: falta la cédula")
     return errores
 
 

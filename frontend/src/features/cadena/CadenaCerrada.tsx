@@ -3,7 +3,13 @@ import { useEffect, useRef, useState } from 'react'
 
 import { Alerta, Boton, Dato, Seccion } from '@/components/ui'
 import { generarPdf } from '@/features/pdf/generarPdf'
-import { etiquetaRol, formatearFecha, formatearHora, nombreCompleto } from '@/lib/formato'
+import {
+  etiquetaRol,
+  etiquetaRolPersona,
+  formatearFecha,
+  formatearHora,
+  nombreCompleto,
+} from '@/lib/formato'
 import type { CadenaDetalle } from '@/lib/types'
 
 import { EncabezadoCadena } from './EncabezadoCadena'
@@ -86,11 +92,22 @@ export function CadenaCerrada({ cadena }: { cadena: CadenaDetalle }) {
               <div className="sm:col-span-2">
                 <Dato etiqueta="Dirección">{cadena.direccion}</Dato>
               </div>
-              <Dato etiqueta="Víctima">
-                {cadena.victima_nombre &&
-                  `${cadena.victima_nombre}${cadena.victima_ci ? ` · CI ${cadena.victima_ci}` : ''}`}
-              </Dato>
             </dl>
+          </Seccion>
+
+          <Seccion titulo="Personas vinculadas al hecho">
+            {cadena.personas.length === 0 ? (
+              <p className="text-sm text-slate-500">No se registraron personas vinculadas.</p>
+            ) : (
+              <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {cadena.personas.map((p, i) => (
+                  <Dato key={i} etiqueta={etiquetaRolPersona(p.rol)}>
+                    {p.nombre}
+                    {p.ci && <span className="block font-mono text-slate-500">CI {p.ci}</span>}
+                  </Dato>
+                ))}
+              </dl>
+            )}
           </Seccion>
 
           <Seccion titulo="Participantes en la escena">

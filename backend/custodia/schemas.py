@@ -14,7 +14,7 @@ from pydantic import (
     model_validator,
 )
 
-from .models import EstadoCadena, RolEscena, TipoEvento, TipoUsuario
+from .models import EstadoCadena, RolEscena, RolPersona, TipoEvento, TipoUsuario
 from .seguridad import PASSWORD_INICIAL
 
 FIRMA_PREFIJO = "data:image/png;base64,"
@@ -134,6 +134,12 @@ class ParticipanteEntrada(_Entrada):
     firma: Firma
 
 
+class PersonaEntrada(_Entrada):
+    rol: RolPersona
+    nombre: Texto120
+    ci: Ci
+
+
 class EvidenciaEntrada(_Entrada):
     cantidad: int = Field(ge=1, le=100_000)
     descripcion: Obligatorio2000
@@ -148,8 +154,6 @@ class CadenaBorrador(_Entrada):
     hora: time
     unidad_solicitante: Texto120
     direccion: Texto200
-    victima_nombre: Texto120
-    victima_ci: Ci
     observaciones: Texto4000
     custodio_grado: Texto40
     custodio_nombre: Texto120
@@ -157,6 +161,7 @@ class CadenaBorrador(_Entrada):
     custodio_aclaracion: Texto120
     custodio_firma: Firma
     participantes: list[ParticipanteEntrada] = Field(default_factory=list, max_length=30)
+    personas: list[PersonaEntrada] = Field(default_factory=list, max_length=30)
     evidencias: list[EvidenciaEntrada] = Field(default_factory=list, max_length=200)
 
 
@@ -239,6 +244,12 @@ class ParticipanteSalida(_Salida):
     firma: str | None
 
 
+class PersonaSalida(_Salida):
+    rol: RolPersona
+    nombre: str | None
+    ci: str | None
+
+
 class EvidenciaSalida(_Salida):
     cantidad: int
     descripcion: str
@@ -280,8 +291,6 @@ class CadenaResumen(_Salida):
 
 class CadenaDetalle(CadenaResumen):
     unidad_solicitante: str | None
-    victima_nombre: str | None
-    victima_ci: str | None
     observaciones: str | None
     custodio_grado: str | None
     custodio_nombre: str | None
@@ -289,6 +298,7 @@ class CadenaDetalle(CadenaResumen):
     custodio_aclaracion: str | None
     custodio_firma: str | None
     participantes: list[ParticipanteSalida]
+    personas: list[PersonaSalida]
     evidencias: list[EvidenciaSalida]
     traspasos: list[TraspasoSalida]
     paginas_continuidad: int

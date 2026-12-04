@@ -1,6 +1,7 @@
 import type { jsPDF as JsPdf } from 'jspdf'
 
 import {
+  describirPersona,
   etiquetaRol,
   formatearFecha,
   formatearFechaHora,
@@ -188,10 +189,20 @@ function paginaEscena(l: Lienzo, cadena: CadenaDetalle) {
   y += 8
   l.campo('DIRECCIÓN', cadena.direccion, MARGEN, y, UTIL, 22)
   y += 8
-  const victima = cadena.victima_nombre
-    ? `${cadena.victima_nombre}${cadena.victima_ci ? ` · CI ${cadena.victima_ci}` : ''}`
-    : ''
-  l.campo('VÍCTIMA', victima, MARGEN, y, UTIL, 22)
+  // Personas vinculadas: dos por renglón. Entran 4 (2 renglones); el resto se resume.
+  l.texto('PERSONAS VINCULADAS', MARGEN, y + 4.3, { tamaño: 7.5, negrita: true })
+  const xp = MARGEN + 33
+  const anchoP = (ANCHO - MARGEN - xp) / 2
+  const personas = cadena.personas.map(describirPersona)
+  if (personas.length > 4)
+    personas.splice(3, personas.length, `y ${personas.length - 3} persona(s) más`)
+  for (let i = 0; i < 4; i++) {
+    const px = xp + (i % 2) * anchoP
+    const py = y + Math.floor(i / 2) * 6.5
+    l.caja(px, py, anchoP, 6.5)
+    l.texto(personas[i], px + 1.5, py + 4.4, { ancho: anchoP - 3, tamaño: 7 })
+  }
+  y += 6.5
 
   // Participantes
   y += 10

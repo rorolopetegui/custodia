@@ -1,4 +1,4 @@
-import type { EstadoCadena, RolEscena, TipoEvento, TipoUsuario } from './types'
+import type { EstadoCadena, RolEscena, RolPersona, TipoEvento, TipoUsuario } from './types'
 
 const ZONA = 'America/Montevideo'
 
@@ -21,6 +21,24 @@ export const ROLES: { valor: RolEscena; etiqueta: string; ayuda: string }[] = [
 ]
 
 export const etiquetaRol = (rol: RolEscena) => ROLES.find((r) => r.valor === rol)?.etiqueta ?? rol
+
+/** Personas vinculadas al hecho (no son funcionarios). */
+export const ROLES_PERSONA: { valor: RolPersona; etiqueta: string }[] = [
+  { valor: 'victima', etiqueta: 'Víctima' },
+  { valor: 'indagado', etiqueta: 'Indagado' },
+  { valor: 'testigo', etiqueta: 'Testigo del evento' },
+  { valor: 'denunciante', etiqueta: 'Denunciante' },
+]
+
+export const etiquetaRolPersona = (rol: RolPersona) =>
+  ROLES_PERSONA.find((r) => r.valor === rol)?.etiqueta ?? rol
+
+/** "Víctima: Juan Pérez · CI 1234567" */
+export const describirPersona = (p: {
+  rol: RolPersona
+  nombre: string | null
+  ci: string | null
+}) => `${etiquetaRolPersona(p.rol)}: ${p.nombre ?? ''}${p.ci ? ` · CI ${p.ci}` : ''}`
 
 export const GRADOS = [
   'Agente',
