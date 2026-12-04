@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 
 from custodia.services import formatear_referencia
 
-from .conftest import borrador_completo, traspaso
+from .conftest import ROLES, borrador_completo, traspaso
 
 
 def crear(client: TestClient, departamento_id: int) -> dict:
@@ -111,13 +111,35 @@ def test_participante_sin_firma_impide_el_cierre(
     client: TestClient, departamento_id: Callable[[str], int]
 ) -> None:
     ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
-    participantes = [{"rol": "coleccion", "nombre": "Sin Firma", "ci": "1234567"}]
+    participantes = borrador_completo()["participantes"]
+    participantes[3] = {"rol": "coleccion", "nombre": "Sin Firma", "ci": "1234567"}
     client.put(f"/api/cadenas/{ref}", json=borrador_completo(participantes=participantes))
 
     respuesta = client.post(f"/api/cadenas/{ref}/cerrar")
 
     assert respuesta.status_code == 422
-    assert [e["campo"] for e in respuesta.json()["errores"]] == ["participantes.0.firma"]
+    assert [e["campo"] for e in respuesta.json()["errores"]] == ["participantes.3.firma"]
+
+
+def test_todas_las_tareas_son_obligatorias(client: TestClient, departamento_id: Callable[[str], int]) -> None:
+    ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
+    participantes = [p for p in borrador_completo()["participantes"] if p["rol"] != "planimetrico"]
+    client.put(f"/api/cadenas/{ref}", json=borrador_completo(participantes=participantes))
+
+    respuesta = client.post(f"/api/cadenas/{ref}/cerrar")
+
+    assert respuesta.status_code == 422
+    assert [(e["campo"], e["mensaje"]) for e in respuesta.json()["errores"]] == [
+        ("participantes", "Falta el participante de Planimétrico")
+    ]
+    assert len(ROLES) == 6
+
+
+def test_preservacion_ya_no_es_un_rol(client: TestClient, departamento_id: Callable[[str], int]) -> None:
+    ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
+    participantes = [{"rol": "preservacion", "nombre": "Primero en llegar", "ci": "1234567"}]
+    respuesta = client.put(f"/api/cadenas/{ref}", json=borrador_completo(participantes=participantes))
+    assert respuesta.status_code == 422
 
 
 def test_cadena_cerrada_es_inmutable(client: TestClient, departamento_id: Callable[[str], int]) -> None:

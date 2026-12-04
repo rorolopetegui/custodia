@@ -14,6 +14,7 @@ from custodia.models import Base, TipoUsuario, Usuario
 from custodia.seguridad import PASSWORD_INICIAL, hashear_password
 
 ADMIN_CI = "11111111"
+ROLES = ["fijacion", "fotografo", "planimetrico", "coleccion", "embalaje", "etiquetado"]
 PASSWORD = "una-clave-segura"
 FIRMA = (
     "data:image/png;base64,"
@@ -89,7 +90,8 @@ def borrador_completo(**cambios: Any) -> dict[str, Any]:
         "custodio_aclaracion": "A. Pérez",
         "custodio_firma": FIRMA,
         "participantes": [
-            {"rol": "fotografo", "grado": "Agente", "nombre": "Luis Gómez", "ci": "3456789", "firma": FIRMA}
+            {"rol": rol, "grado": "Agente", "nombre": "Luis Gómez", "ci": "3456789", "firma": FIRMA}
+            for rol in ROLES
         ],
         "evidencias": [{"cantidad": 1, "descripcion": "Arma blanca tipo cuchillo, mango negro"}],
     }

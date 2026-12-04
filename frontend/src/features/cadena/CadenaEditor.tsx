@@ -1,4 +1,4 @@
-import { CheckCircle2, Lock, Package, Plus, Save, Trash2, UserPlus, Users } from 'lucide-react'
+import { CheckCircle2, Lock, Package, Plus, Save, Trash2, UserPlus } from 'lucide-react'
 import { useEffect, useState, type BaseSyntheticEvent } from 'react'
 import {
   Controller,
@@ -65,6 +65,24 @@ function custodioInicial(c: CadenaDetalle, usuario: Usuario) {
   }
 }
 
+const participanteVacio = (rol: RolEscena) => ({ rol, grado: '', nombre: '', ci: '', firma: null })
+
+/** Todas las tareas son obligatorias: cada una arranca con su fila, aunque esté vacía. */
+function participantesConTodasLasTareas(participantes: CadenaDetalle['participantes']) {
+  const cargados = participantes.map((p) => ({
+    rol: p.rol,
+    grado: p.grado ?? '',
+    nombre: p.nombre ?? '',
+    ci: p.ci ?? '',
+    firma: p.firma,
+  }))
+  const faltantes = ROLES.filter((r) => !cargados.some((p) => p.rol === r.valor)).map((r) =>
+    participanteVacio(r.valor),
+  )
+  const orden = (rol: RolEscena) => ROLES.findIndex((r) => r.valor === rol)
+  return [...cargados, ...faltantes].sort((a, b) => orden(a.rol) - orden(b.rol))
+}
+
 function aFormulario(c: CadenaDetalle, usuario: Usuario): FormularioCadena {
   return {
     nro_caso: c.nro_caso ?? '',
@@ -78,13 +96,7 @@ function aFormulario(c: CadenaDetalle, usuario: Usuario): FormularioCadena {
     observaciones: c.observaciones ?? '',
     ...custodioInicial(c, usuario),
     custodio_firma: c.custodio_firma,
-    participantes: c.participantes.map((p) => ({
-      rol: p.rol,
-      grado: p.grado ?? '',
-      nombre: p.nombre ?? '',
-      ci: p.ci ?? '',
-      firma: p.firma,
-    })),
+    participantes: participantesConTodasLasTareas(c.participantes),
     evidencias: c.evidencias.map((e) => ({ cantidad: e.cantidad, descripcion: e.descripcion })),
   }
 }
@@ -193,8 +205,16 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
     () => setConfirmarCierre(false),
   )
 
-  const agregarParticipante = (rol: RolEscena) =>
-    participantes.append({ rol, grado: '', nombre: '', ci: '', firma: null })
+  // Una persona más para la tarea: se inserta después de la última fila de ese rol.
+  const agregarParticipante = (rol: RolEscena) => {
+    const ultimo = participantes.fields.findLastIndex((p) => p.rol === rol)
+    participantes.insert(
+      ultimo === -1 ? participantes.fields.length : ultimo + 1,
+      participanteVacio(rol),
+    )
+  }
+  const cantidadDelRol = (rol: RolEscena) =>
+    participantes.fields.filter((p) => p.rol === rol).length
 
   return (
     <form
@@ -299,8 +319,11 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
 
       <Seccion
         titulo="Participantes en la escena"
-        descripcion="Quién hizo cada tarea. Los roles que no aplican se dejan sin cargar."
+        descripcion="Quién hizo cada tarea. Todas son obligatorias. Si más de una persona hizo la misma tarea, sumala con los botones."
       >
+        {errors.participantes?.message && (
+          <p className="mb-3 text-sm text-red-600">{errors.participantes.message}</p>
+        )}
         <div className="mb-5 flex flex-wrap gap-2">
           {ROLES.map((r) => (
             <Boton
@@ -316,20 +339,16 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
           ))}
         </div>
 
-        {participantes.fields.length === 0 ? (
-          <Vacio icono={<Users className="size-6" />} titulo="Sin participantes">
-            Agregá a cada funcionario con los botones de arriba, según la tarea que realizó.
-          </Vacio>
-        ) : (
-          <ol className="space-y-4">
-            {participantes.fields.map((campo, i) => {
-              const err = errors.participantes?.[i]
-              return (
-                <li key={campo.id} className="rounded-lg bg-slate-50/60 p-4 ring-1 ring-slate-200">
-                  <div className="mb-4 flex items-center justify-between gap-3">
-                    <p className="text-sm font-semibold text-slate-900">
-                      {i + 1}. {etiquetaRol(campo.rol)}
-                    </p>
+        <ol className="space-y-4">
+          {participantes.fields.map((campo, i) => {
+            const err = errors.participantes?.[i]
+            return (
+              <li key={campo.id} className="rounded-lg bg-slate-50/60 p-4 ring-1 ring-slate-200">
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <p className="text-sm font-semibold text-slate-900">
+                    {etiquetaRol(campo.rol)} <span className="text-red-500">*</span>
+                  </p>
+                  {cantidadDelRol(campo.rol) > 1 && (
                     <Boton
                       variante="fantasma"
                       tamaño="sm"
@@ -338,68 +357,57 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
                     >
                       Quitar
                     </Boton>
-                  </div>
-                  <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <Campo etiqueta="Rol">
-                        {(a) => (
-                          <Select {...a} {...register(`participantes.${i}.rol`)}>
-                            {ROLES.map((r) => (
-                              <option key={r.valor} value={r.valor}>
-                                {r.etiqueta}
-                              </option>
-                            ))}
-                          </Select>
-                        )}
-                      </Campo>
-                      <Campo etiqueta="Grado">
-                        {(a) => (
-                          <Select {...a} {...register(`participantes.${i}.grado`)}>
-                            <option value="">Sin especificar</option>
-                            {GRADOS.map((g) => (
-                              <option key={g}>{g}</option>
-                            ))}
-                          </Select>
-                        )}
-                      </Campo>
-                      <Campo etiqueta="Nombre y apellido" obligatorio error={err?.nombre?.message}>
-                        {(a) => (
-                          <Input
-                            {...a}
-                            {...register(`participantes.${i}.nombre`)}
-                            autoComplete="off"
-                          />
-                        )}
-                      </Campo>
-                      <Campo etiqueta="Cédula" obligatorio error={err?.ci?.message}>
-                        {(a) => (
-                          <Input
-                            {...a}
-                            {...register(`participantes.${i}.ci`, { pattern: PATRON_CI })}
-                            inputMode="numeric"
-                            autoComplete="off"
-                          />
-                        )}
-                      </Campo>
-                    </div>
-                    <Controller
-                      control={control}
-                      name={`participantes.${i}.firma`}
-                      render={({ field }) => (
-                        <CampoFirma
-                          etiqueta="Firma *"
-                          valor={field.value}
-                          onChange={field.onChange}
-                          error={err?.firma?.message}
+                  )}
+                </div>
+                <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Campo etiqueta="Grado" className="sm:col-span-2">
+                      {(a) => (
+                        <Select {...a} {...register(`participantes.${i}.grado`)}>
+                          <option value="">Sin especificar</option>
+                          {GRADOS.map((g) => (
+                            <option key={g}>{g}</option>
+                          ))}
+                        </Select>
+                      )}
+                    </Campo>
+                    <Campo etiqueta="Nombre y apellido" obligatorio error={err?.nombre?.message}>
+                      {(a) => (
+                        <Input
+                          {...a}
+                          {...register(`participantes.${i}.nombre`)}
+                          autoComplete="off"
                         />
                       )}
-                    />
+                    </Campo>
+                    <Campo etiqueta="Cédula" obligatorio error={err?.ci?.message}>
+                      {(a) => (
+                        <Input
+                          {...a}
+                          {...register(`participantes.${i}.ci`, { pattern: PATRON_CI })}
+                          inputMode="numeric"
+                          autoComplete="off"
+                        />
+                      )}
+                    </Campo>
                   </div>
-                </li>
-              )
-            })}
-          </ol>
-        )}
+                  <Controller
+                    control={control}
+                    name={`participantes.${i}.firma`}
+                    render={({ field }) => (
+                      <CampoFirma
+                        etiqueta="Firma *"
+                        valor={field.value}
+                        onChange={field.onChange}
+                        error={err?.firma?.message}
+                      />
+                    )}
+                  />
+                </div>
+              </li>
+            )
+          })}
+        </ol>
       </Seccion>
 
       <Seccion

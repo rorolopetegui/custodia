@@ -60,6 +60,9 @@ def _migrar(engine: Engine) -> None:
         except DBAPIError:
             # Otra instancia la agregó al mismo tiempo.
             pass
+    # La preservación dejó de ser un rol de participante: la hace el funcionario de custodia.
+    with engine.begin() as conexion:
+        conexion.execute(text("DELETE FROM participante WHERE rol = 'preservacion'"))
 
 
 def crear_sessionmaker(engine: Engine) -> sessionmaker[Session]:
