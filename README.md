@@ -13,6 +13,7 @@ Prototipo funcional (MVP) que digitaliza el **Registro de Cadena de Custodia de 
 - **PDF imprimible** (A4) con el diseño del formulario oficial y sus hojas de continuidad.
 - **Ingreso con cédula y contraseña.** Los usuarios nuevos entran con `cambiame123` y tienen que cambiarla en el primer ingreso.
 - **Dos tipos de usuario:** oficial (registra cadenas y traspasos) y administrador (además ve el panel y gestiona usuarios: alta, edición, baja lógica y reseteo de contraseña).
+- **Datos de prueba:** desde Administración se puede vaciar el sistema o cargar 8 casos de ejemplo (`backend/custodia/datos_prueba.json`).
 - **Panel de administración:** indicadores, actividad diaria, cadenas por departamento y registro de eventos (auditoría, con el usuario que hizo cada acción).
 
 ## Arquitectura
@@ -112,6 +113,8 @@ La integración continua (`.github/workflows/ci.yml`) corre lint, formato, tests
 | `GET` `POST` | `/api/admin/usuarios` | Listado y alta de usuarios (admin) |
 | `PUT` | `/api/admin/usuarios/{id}` | Edición, cambio de tipo y baja lógica (admin) |
 | `POST` | `/api/admin/usuarios/{id}/resetear-password` | Vuelve a la contraseña inicial (admin) |
+| `POST` | `/api/admin/datos-prueba/borrar` | Borra cadenas y eventos, reinicia el Nº de Referencia; mantiene usuarios (admin) |
+| `POST` | `/api/admin/datos-prueba/cargar` | Carga los casos de `backend/custodia/datos_prueba.json` con el sistema vacío (admin) |
 
 ## Limitaciones conocidas (fuera del MVP)
 

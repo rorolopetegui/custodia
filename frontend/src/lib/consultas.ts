@@ -167,3 +167,17 @@ export function useEditarUsuario() {
 export function useResetearPassword() {
   return useMutation({ mutationFn: api.admin.resetearPassword, onSuccess: useAlCambiarUsuario() })
 }
+
+/** Borrar o cargar los datos de prueba cambia todo: se refrescan todas las consultas. */
+function useAlCambiarDatos() {
+  const queryClient = useQueryClient()
+  return () => void queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] !== 'yo' })
+}
+
+export function useBorrarDatos() {
+  return useMutation({ mutationFn: api.admin.borrarDatos, onSuccess: useAlCambiarDatos() })
+}
+
+export function useCargarDatos() {
+  return useMutation({ mutationFn: api.admin.cargarDatos, onSuccess: useAlCambiarDatos() })
+}

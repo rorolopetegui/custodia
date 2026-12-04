@@ -3,6 +3,7 @@ import { clsx } from 'clsx'
 import {
   ArrowRightLeft,
   Ban,
+  DatabaseZap,
   FileStack,
   LayoutDashboard,
   Lock,
@@ -14,6 +15,7 @@ import {
 import { useState, type ReactNode } from 'react'
 
 import { Alerta, Boton, Cargando } from '@/components/ui'
+import { DatosPrueba } from '@/features/admin/DatosPrueba'
 import { GestionUsuarios } from '@/features/admin/GestionUsuarios'
 import { GraficoActividad, GraficoDepartamentos } from '@/features/admin/graficos'
 import { RegistroEventos } from '@/features/admin/RegistroEventos'
@@ -109,11 +111,16 @@ function Tablero() {
   )
 }
 
-type Pestaña = 'tablero' | 'usuarios'
+type Pestaña = 'tablero' | 'usuarios' | 'datos'
 
 const PESTAÑAS: { id: Pestaña; etiqueta: string; icono: ReactNode }[] = [
   { id: 'tablero', etiqueta: 'Tablero', icono: <LayoutDashboard className="size-4" aria-hidden /> },
   { id: 'usuarios', etiqueta: 'Usuarios', icono: <Users className="size-4" aria-hidden /> },
+  {
+    id: 'datos',
+    etiqueta: 'Datos de prueba',
+    icono: <DatabaseZap className="size-4" aria-hidden />,
+  },
 ]
 
 export function AdminPage() {
@@ -178,7 +185,13 @@ export function AdminPage() {
       </div>
 
       <div role="tabpanel" id={`panel-${pestaña}`} aria-labelledby={`pestana-${pestaña}`}>
-        {pestaña === 'tablero' ? <Tablero /> : <GestionUsuarios />}
+        {pestaña === 'tablero' ? (
+          <Tablero />
+        ) : pestaña === 'usuarios' ? (
+          <GestionUsuarios />
+        ) : (
+          <DatosPrueba />
+        )}
       </div>
     </div>
   )

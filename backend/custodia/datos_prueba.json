@@ -1,0 +1,1094 @@
+[
+ {
+  "nro_referencia": "B00000001",
+  "departamento": "Maldonado",
+  "estado": "cerrada",
+  "creado_en": "2026-12-01T03:06:35.783570+00:00",
+  "cerrado_en": "2026-12-01T03:12:09.744028+00:00",
+  "borrador": {
+   "nro_caso": "2026-11902",
+   "nro_sgsp": "40926517",
+   "fecha": "2026-11-21",
+   "hora": "05:30:00",
+   "unidad_solicitante": "Cuartel de Bomberos de San Carlos / Seccional 4ª",
+   "direccion": "Camino Lussich km 4, San Carlos, Maldonado",
+   "observaciones": "Incendio de vehículo en descampado, con presunta intencionalidad. Bomberos extinguió el fuego antes del arribo. Se relevó el entorno en un radio de 50 m. DATOS FICTICIOS - EJEMPLO ACADÉMICO.",
+   "custodio_grado": "Oficial Ayudante",
+   "custodio_nombre": "Carolina Gadea",
+   "custodio_ci": "39027764",
+   "custodio_aclaracion": "C. Gadea",
+   "custodio_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADHUlEQVR42u3dy1UjMRAFUGdAHoRC/vnAlo2xjH6vpHvPmdUMTLdU9VRt83k8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgBAfn1/fz/5YHYDAcBbSAMHhLKQBNgdzy7+zcgAB4SykmfV0ZnWgsWHe/VgrSU84/7eWBD2mGCHNonB+VY/eH+Hahuj9v6w6LbU4MsCFNILZFM3EcB5Zv0KaI8J51v9tFxh1eHt/hKPDuUojIpzVJB4jF12HHSGlHoQ0108qmgE1CQUKUDOQWpPqkusLTzOQXJd2h+vDUDOoydSaVJdcX3CaQV26NjRCcLFpBkOD60MjuEYcygYHFJlmoPqBrCbRCKZoQ4NrRSO4XhzEahLFZYpGTcJ5J7+GMD3rJQS0JkZNCmiEnJDmlJq0kygmIS2c9RQCukZTawwB7R6cLsJZSCPYzustTaSIVoW0GpML7mfjhfuV6BpCTXj6MQCFhcOO3y5teq4f0urCQarHJod0SzhrxjunZ0FdZ/1v2ZMjpuiWG2jdVI149/TsZY96wXzyXhwzRf91I+9uqEYU0CPqCBPz9U+rs05bjSic1YanFD23MKQ1omIR0p5MTNGBQa0RFYqQtoZ6z+KYngUMess6WSD3b23qHj5qyoCkoNy3NeoM5hlBrabwOCt8rNPgcPa+DkJa6FirkGBu/Xv9Q3Qxt36MwBHSleu5J6SFM5GPghW/CF8z9a9dhc+/6hu51BMlQzqxWDVT3hQ9o4ZWvVyhnjBNT7oHu7s3pGfV0aw3/H5/PvXEMaGeeKjYpb0BPeuwH73PfrgRGnnxtG9n9u5t7xt3LT9KN/0lGLgqpDVRjb0d9bLFrv1WU3i5Y0AwW/m8vR39xp29h+CpQ3PWCemR+ySYITykNWhuSL/6Lj0rBoeHtIbPD2nhDAc+DgvnM0PaCsHhU7SGv+cgBgqFtMYHCAxp4QwQ+BgsnAECQ1o4A4SEtK8CACgW0lYJIDCkrQ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwBQ/8xpCCkHKit0AAAAASUVORK5CYII=",
+   "participantes": [
+    {
+     "rol": "fijacion",
+     "grado": "Oficial Ayudante",
+     "nombre": "Carolina Gadea",
+     "ci": "3902776",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADLklEQVR42u3dy1ErMRCGUWdAHoRC/vnAloULyh5p9Hf3OVWsLpeHHt+IAduPBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABTz8fn1/ezNyED9PW00moXZ5EK//WyEmsXZ5EK//Wy0Ck7mO+8D5Mb5v3+jwIS+MvFGDrLjfOVQRqE4X/0/QEac7eXGcTax0CPO9vKQQJtYqBlnkW4YZ5MKfeLswNUwziIN9jLhk2piocc+tpdNKhC+5+zlgImttGCA53vNXnbVNbEwaB87RTc7PQs09ImzvWxigfC9ZS83Oj2bWLhnT9nHrrzlFhOIs0g7PZtYGBHnk/1I/jrahPLEfW9PUI7927MhLfdy18l9NcpCjTjX/Sm85T5Ou/qufr6AVW9SgNsaOS0Zs3/Trr6rng7xyiQJNZXinLQu73yAzCuvCuP0fDDSu4Iq1IhzVlNG7cX0CX7nNdPuvpctGQjzPZEetfeSv9HUe8UiTcpemHb4G7fnKl2F034JINScXPvTDoBj41zpSpy4WEWaOw8jEzsjzog0cT8RdlhPV7+PkftKSDIXI7Mj3HX9rPrLLHFGpM3dsTf7QpyFwy0PDkbZWP89FqPHzEIRafbH2ciuG3NxRqTNi/kJjPTIQbE8XBzNhSi7SAo0Ii3OgEjzWpyNCCASxh0QC/zkAoi0OAPCgTEGBMT4AtSMSLXQiTOwNCQVXnps8sstAU7R8WFOD6BAAy2jUv3JgcQZaBmXK6+mnjaGVhPQJtDvBDct0k7PQLvIXAltSqTFGWgXmxWBFWhgZKB3B2fV50m5PWP1AC2is/pznAqlOAOtIr3jY5+4H+30DLSK9M6Qngq0lQIcDfSKEN1xyq12/xzgeFRP/PJRnAGRDorzHQEVaKBFpE89mKTLfW6ALbE9+Ui/3YG2GoD4SD+LVcqzznX5W2uAS5FOfUrQDo9WBNgS6bSv89THAIgJdfLX6PQMEBppcQYoHmlxBjgU6YovqwUwJtC/A1zp1cMBRkVanAGKhNoIAQSF2mgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAVz+fSDj+N40zJgAAAABJRU5ErkJggg=="
+    },
+    {
+     "rol": "fotografo",
+     "grado": "Cabo",
+     "nombre": "Ignacio Rodríguez",
+     "ci": "4455019",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADIklEQVR42u3dy3FjOQwFUGXgPByK88/HXnnjhfTkB5AAeE5V71z9IS8uSU17+vEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA1z4+v75/f1gN7mbo7w+rA0nDZfCIyE63g0HeaV/QQis3O7OS8evKPIqakVm58nWVDwd557gBZf7eR399xM/3TrFe+VpZZ/ygcu6eZ302nPEqXPHngC1DazW8mLJyEnE4RH8UIhk9s3vc/gntWeFenZOIXz/jPyRKSM9iPq6ofdwxN7yZf32ta7ZkfVa+3aKVf/ty3rGflfdeHvvk2yGb8Id26tUo510vrur7LYte8seWtKfJ/PBOeILKYZ0M6oZFBf1sQJX0rPB2P4TlsMZrWCcsCu7VhbYhc4qk+wtJBve+hnXBglL4z4bZGLc869uvnKNfw9Y/+WS7s1FK2g3PGs+af+Vc5ASNOkWVtAAr6FkvaNneXNKZ3wBhxRWHte53MbjzP7ey4skl7bbo9qyg5e5VPyjnzR95RP/81lqAHYi91sG3aDsADAkOxeK5U8yHfZyiKLDu/S4Fyvmwoj6hvIXZ2nu1MaqkpwTLkFh/5YzbtIJAWSln1pe3YcEh+f7s2HmETTE4KM0LBktBYy+UM0paIciRcoa5w2Vg7MmqUpY1FLTbmhwVLGU5w3C5PctR0WKWMxSfgh5Z0J3+jUWljNuPclbShcvZzuEWraCVtN8bzLtFGyolrZwxWMUL2g71Lemd+6ecUdBuzxQtaRlCSbs9c7GkV+6nckZBGy4K3qblh9GD5LCgc0kraNyiDRc3i1p+oFG4DZeS9vqCggH3V6KUtAMeioXct+DKWdSeyw9u0YFFrJzlLGrfZQiDk1TKBkvWorJmRTE4iplCJS1LGJqAYraqXMmN2zMEl7RSZsctWtYwOC8GQDGzo6TlDUPzpHwVM1VebVYOQ+MzZhZnTTlDQElbIVaVtNzBzRsOeLUBeLUBUKWkrQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADs9wMJcT8GJTZzGAAAAABJRU5ErkJggg=="
+    },
+    {
+     "rol": "planimetrico",
+     "grado": "Agente",
+     "nombre": "Micaela Fontes",
+     "ci": "5310662",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADGElEQVR42u3dQXKjMBAFUN8g98hRcv/7JNusMDIt0G+9V5XVODVIan0asJ3XCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADI8PX98/v/x4wAUaHVMcCOxiiogcjg6hBeZ8YopIHI4EoOr6OxCGggKrSOXpc+zjOvUx3A8uGcHtKjxy2kgahwTg3pHcYINA7nK7/fdZwCGojomhMDrGKcQhq4NZArQ6c6wKqOt3KcAhqYGmyz3io3IwivHv/qJyFAMN/2HubK2wjVP6uMERDOj32opOJB3GhnfOe4BTQwJdieOKbZY3jipCSkgeFwSjyu1Id4AhqI7eTedbPp3+uhiwaiA6L7ly4JaSD6EnuXb8RTkUBsMHT9nmUhDUR2z06YgDBgqasDMwK6Z4Q0oHvmk5C2TqB7RkgDumc+DWnrBrpnBDWge0ZIA7rnpkFtVrDxrRMLB7UZwaWzcEZII6AR0AhphLS1wfqiUNA9Y++hSLAmTsTt6lctCwSbFntv8XBW05uHQpeCUMxCums4q+tNi6RTQShie69DOI/+Ow3DodsfJlXA9l6HBunq63ioSCoX6EwIpxWEwrX/Uq/4zh67kF6wSKo73JHfTykIRUvyFd/IMc/ck+33UeUAR25BnPk/Pw32hJAWziTVwdU9NftquvXDyYpBvZukkQmd0XXrnNBFr5URdzSALfba1UFUdMYzJnfFxRHOpHXRM6+yK8J5tAHcKqSr7y1XT+pKC+SBCWkn7RnHVtHMVTeNLQtl5n2lbhtAOJPURc8OuNF3ZNk3F89sO3Yo290LI7pTPVuLd9WsfTMppHf+UMi2DyqI6aKv1uidNWvPFIZ0l49VVz4MFc6s1ESkBLPbGc5sZZ2/0CUhpCvfTWUlwkN6lw2geEkIaDWqYNp+h61wplMTYQZpHdKCmZSQVqdsEdDux5F0ladOEdSKHk0ErLcRzAopIW2WABYLaTMDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwOL+APmBF9L5dOUlAAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "coleccion",
+     "grado": "Sargento",
+     "nombre": "Hernán Bonilla",
+     "ci": "4120985",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADZklEQVR42u3dQVLcQBAEQH7AP3gK//8PXDkAuyuNNN3VmRG+mXB4arrUWnD47Q0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAcO8fn19//XI6AAXLWUkDFC5nJQ2wuZyP/h4Abi5nJQ1QuJx/+xonCE2G2+Dml7OSXjwsToa7y9nd65fhma93kicHxSGy4865d7nlbItePCgOkbtei927/HK2RR8o5yO/B1aWs5KeWdAyPnH5DQt33znDm1/OtuiFh6ykubOclfSMcpbxwieWkmbHnXHfMnKUcUBQuCs2rDnbs4yVNAF3xF3LLWcZe+LR/AHuvuXPuXyVNI3frty1/BmXcfPXHz+bPbOcLQQzFjD5Nh5KJd3jI4gr85B39tuxmW5U0v4p+p5zPPPz8b6RZJ5lPCDUZwdfSa8t5mcKe/dDUta55Szf4q8nR4ZeSb9ezleXuAFWzjIOC3nVq7bzP1ee1T9aknV2OSvogmGvGPzpg3tVeVb8vN8A55azfAsVxerhn1rS075paoBzy1nGm1+3r3xdnljQUz+DN8DZ90a+xUr6ij/TkCloet4b32soUtKGVznLeN8syhhPX+VsgJWzfMkPVzkb4BVvsDLGFq2cZayYFTT54SpnAzytnD2EbVjKWUErZhkjXOUs43vLWb4IVznL2NYsY2aFq5wNr2JW0AZYOctYObf6O7vtwlXOCloxyxjhKmfDq5ht0Qa4VUFLTEn7Pzht0cJVzvJVzLZoDLBL5xxfLWT3whZtgAsNp5RmvCVV/T8fzTEGWDmPzFcx26JpEqyBzM1YIduiaV7SLlhevorYDBG2YUkj43wVsjkiIFiXKu8hrJhrzPKjc5eNAV52meiRr0zrl7SMbNEGeVhJ25rrFrTvAxhgH20MztfQ9y1qp2SLVs7h+Rr6fiXtZGxZynlAvvKEkC3aUzwrX1lC0BZtoHNK2sMWgrZow5yTr3KGoC3aMOeUtHKGoC3aQGdk7CcBIGyLNtB9Cvq/fJQzBG7RBrpfSf/Mys/QQmhJG+jeJa2YIeg12Mca2SXthKB5SRvseQ9koOiG9Wj7cmoARV6DFTNA4ZJ2QgDFitqJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABz1Df9wgV5+WuePAAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "embalaje",
+     "grado": "Agente",
+     "nombre": "Josefina Arias",
+     "ci": "5498120",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAACx0lEQVR42u3d23XDIBBAQXeQPlJK+u9HacAfgGDZhZlz/Jf4geDaki378wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOr7+f17vl2MDECyMAs1QPIwizRAgji3/J3RAwiMc+//GEWAzWEWaYDkcf52PUYVIEmcRRogaZhFGmBBmGeHVKABBmMc8YaeSAN0xjgynCINCHPSM/589A4Q5sSnXws0IM6JAyjSwLVxrna/T98uZimI81P1vnvCBMRZpEPDLNAg0I/HkTPOZimIsz2BZHE2Q0GcnxMfU9U3OoUZ8OZaw6GFiDESZ+CKOPcEd/QizoA4Hx5qcQauDnRPpEevQ5wBcU4ce3EGpgXGSMSH+viP0XnWAeunQqgrfBtgyGCYIiDO1SJ93UCYJiDQ2UN9/UCYJiDOJA61kQFxJnGojQpvd0kFGhYuOCPCSJgjT+2Nui1bHZHmuDjPmEu7TyO21RFpSsa5N6pRTwZOI0akMR9eRHY0yrNuy7znmEXpicI8mPmqdOUr4dHrMNcQ6YmL2dapNQeijyW3Xq+5hQW68FWWLVRv20duT/MJu7gBC9aiOn/vyV4ZJIv0zN9As6UEesV8gysX7NuFMivUFuwdcQYLNziKvbutjkm2j6kZDxdGekUEq/wSsVfPQMgCzng44W2Eb460OMPFkY6OnjPLBBpE+uAffLwl0uIMh0e65SytigE4PdLiDBdF+sQ33E6OtEDD5ZE+8XGKM1A61A4HeCwAwibQAPXjJs6AQLvvAELXe58FGhBpcQYQ6JYwizMg0gnDLM6ASG8Ir69OBdgQaN9pDZAs0sIMkCzSwguw+FDEzDgbXYBNkRZmgISRFmaAjZFu/cUZcQbYFGlhBigWaSMFkCjURgUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABb4ByIm1u32+pY2AAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "etiquetado",
+     "grado": "Agente",
+     "nombre": "Thiago Méndez",
+     "ci": "5577301",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADMklEQVR42u3dbU7jMBSG0e6AfbAU9r8fEH8rtYpTO37vzTkSf0YMA/544mSgPB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwBlf3z+//29G4vXYGB9gW3ye34yNsQECA1Q9RJ98PUfGRaSBrXGuGKOzX9eR9xNp4PKQHQ1dtzifvTCJNLAtzhUjfeRznXnHINLA0ph9ejIdCV/KRWdmZAUa2B6ymY8Pkr6m6v82cPPTc3qkEwIp0EBUzEaiuzLSSYEWaaDsSW92pJPCKNBA+ZjN+jzSTq1O0UCLE96MmCUGUaCBVjHr9O1tAg20CMeMQBtrwOk56HNLf9Yr0ECbYJz98WoXRECgLwzau8+z0mtfCDTQJhSjL3JU6euxCoHyJ7mur0ttFQItTnGdfoOJQAPtAtHp10uJNNDi9OwiCQgDLpSAKFDv2xytHXB6dsEMjrM1hI3m9GztBMfZOqLc5kpevDaVQJ9d09YS7eJcacMh0qNrxXqiXJzf/bk4kx7p0bViXVF2MyWEUZxrX/RH79quvkBYW5Q+6VyxgP1nTv87s9G3K0/v1hilb0NXLOArNiz3ifSsuJs5ygV6dqTFWaRH3n/GYxWnaNrGeeYCFmHOrJGVcXaKpnScV/x9G4HZj0h27w/YvgA/fTxiA7Ai1El75G53MQQtvE+fD5poZkc6cZ90HG8rMTzOo5E2ydgvLoRMPPHO+rgmF5H2SIMNcT56xTXRCLTHGWyIs9siRNqpmQKDLs6IdOZJ2A+EhU+O0YH8O9GdcTZRmybF9oLekRbnwNt4YYb77v9Kp/tbPUYQZcg9rYpz8ER1/DeB8UcK4hw6WeIMYr16f+pA2GCZEHBXrQWBg2ZCwF3188c30gEhFWcQaT0QaCA80loQFFRxBpHWg0WTYjKAXb/FCBMCXLCf9SBoQkwGaIIehAfaKIIm6EHQhLhagiboQeCEmAzQBD0QaCCgCa/2utfdCYu0yQCRFuewSJsM0ASv8V5gMkwI6IIWhEbaCIEuaIHJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuKM/Jag9hGAL8jwAAAAASUVORK5CYII="
+    }
+   ],
+   "personas": [
+    {
+     "rol": "victima",
+     "nombre": "Natalia Vega",
+     "ci": "4770604"
+    },
+    {
+     "rol": "denunciante",
+     "nombre": "Natalia Vega",
+     "ci": "6465958"
+    }
+   ],
+   "evidencias": [
+    {
+     "cantidad": 1,
+     "descripcion": "Bidón plástico de 5 litros parcialmente derretido, con olor a combustible"
+    },
+    {
+     "cantidad": 3,
+     "descripcion": "Muestras de restos carbonizados del habitáculo, en latas metálicas selladas"
+    },
+    {
+     "cantidad": 2,
+     "descripcion": "Muestras de tierra del suelo bajo el vehículo, para detección de acelerantes"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Encendedor metálico hallado a 12 m del vehículo"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Chapa de matrícula delantera parcialmente quemada"
+    },
+    {
+     "cantidad": 4,
+     "descripcion": "Moldes de huellas de neumático de un segundo vehículo en el camino de acceso"
+    }
+   ]
+  },
+  "traspasos": [
+   {
+    "creado_en": "2026-12-01T03:12:13.147162+00:00",
+    "entrada": {
+     "tipo": "funcionarios",
+     "laboratorio": null,
+     "fecha": "2026-11-21",
+     "hora": "10:45:00",
+     "entrega_grado": "Oficial Ayudante",
+     "entrega_nombre": "Carolina Gadea",
+     "entrega_dependencia": "Policía Científica Maldonado",
+     "entrega_aclaracion": "C. Gadea",
+     "entrega_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADP0lEQVR42u3dUU7sMAwF0NkB+2Ap7H8/8M8I0SZxajvnSPw9CYjtW3dmXnm9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgDcfn1/ff305HYCE4SykYdGAOQkiwll/QcBwOSHu9M/VHnNysGjrMVBc6aO7/eb0YEE4GyxmwllIw+Lb0pkgd8Jn9dGKBcFpwsDWM7txO3F9dKennCyGamIQBDUz2/NILzltBHTQyycGTR+tvuirAIYqaPBUwvYsqGHTUGW9ONCjlkIaAS2kKdhH+gmENAnrJ6RBQJNoexbSIKQpEtD6CQ4ZdOrWTEj3XeLU1UDR4KKqp/qGs9oaeIqHnyHuH87qK6ApXCtD3Cec/wtuJ2bwKRh6hrhXOI/8OwS0GgloNoazkDZMNLmIRvWV10Rz1Mr5CwCK12blAHvzKl+NnL0tWm0EtCfsJa7PlfNXG1u0AWr6O9wNAH2c+wLq1AW0mjQJAm9e1bn4C2iBYIAa/C6jf3088nuZ9bhaq4OAVotmIT073ILB+Sgc6rA4pFduXnrZIqZ4qMGiW+CI22Ih7UyEAwYoIKR3bOzmG0XE2d8I6ejvo7ecg5DAACW+GOgtFBNnLqT1F7Zo4cHIOZ9y1npLQCOcy4b0KW/Iqr6QRjiXDemONdBfAhrh3C6oT34GCgp87G2s5xTYqM0uR27RWZ+m5elegtrdGUdfiTM+k9ajF3uFtXDGFh00TLsbVzALaeHM8Vv0zsdYzgSzLuoT1C4kCOmgwYlsZIOi/4UztojJn2fHk9MMipAWzhwZ0it+jpW/iyER0oKZUiEd9QmGqGAVzlQIaOHMUJPMfGV5aUI4kzmkhTOPhfSTn8Dw16MZ7Zlsd64w/TLGro07qvkNC09+pt7pk3YTf3oIDAs7t2j9RpmgPuVigS36iU0dUm0nMyGtQkT3qX6DgZB2QkSHqH4DSLpFC2iAhGEqnAEShrRwBhDQAEJaOAMkCmnhDNBkixbQAAlDWjgDJAxo4QyQMKT9D1WABCH9O4CFM0CigPZsF4BCIe2EABIGtVMBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACjpB059T5yvBXVtAAAAAElFTkSuQmCC",
+     "recibe_grado": "Cabo",
+     "recibe_nombre": "Andrea Pintos",
+     "recibe_dependencia": "Depósito de Evidencias Maldonado",
+     "recibe_aclaracion": "A. Pintos",
+     "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADSUlEQVR42u3dQVLrMBBF0eyAfbAU9r8fmDJIhViWxOvWOVWM/iDGlm/a/sR5PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAavn4/Pp+9mPPAC2C1i3OIg20Clq3OIs00CpoVX+XV//uyANlg1Yt0u9ur0gD5afNajG7sq0iDbQIWoWYXd1G96OBFtNmhUiPbJtAA9GB7hCzO9sm0kCLoKXG7O42iTRQftpMjNmM7XE/GhDowOlZpIEWcU6L9Ozt8GlDoPy0mRDpVa/vY+FAq2mzU6BfRVqsgZLT5s5t2RVLoQZaTZsjoUv/e2yRBsrF+d34XvmpdGtFpIHYOI9GeuT2QVoURRooFZDRyXj2lN3tDRBoGubKD9uvcN9XpIHhuPldRBoInDrtHYEGTJqOhf0PCHP+cbEnQJyF2RQN0wY861acTdEQGmdr14TmGHmDJjTM1pU4m6JNPYReebdeU7ued2G5nfVmauphJLizPtXrpBRoU/TgiXj1BBT4s25TVHpi5PadJ85Opl3Pvd75NEF6x1mkg26dkDtFX11HIn3uLY1Vx9GtDtOzKXrycR+Nr0ifdWWe/tptLm/ptRZSTkhHrt/AZ01M/MWcLOetg4SJxboT5+Nudey8xKXmiZZ0OWntZa2b9J6VXS93A22JnhHp5K/zcuQcg2drtM1/Lt+5B2mZ9jzhfh/b9K/zcuTs/3cj3f7dUJzPirSv8qLivm/3p5nHfw6ePyNtijtv/7p6KRJpcbYWTHIuwV25hC8gBwXT3Lpzq9LvYeUFLiR7BxPd/O2sdJ5pQWik7RVEY92biHv+gEAHT/gCDYh0aKCTI+1qGmgV6E6PUhBnoNWE1+lh9AINtIlIp6dFijPQJiSz4urpgYBIC3SJSR4Q6KigpXxBgpUFlA7aqtf2FWOASE96zZWBvvLEyVnfO2pFAWUDveNj2u8+bGnWs3RMz0BUpK+Gbvcza2ZEusNHzoGDIr0rfDtCffe2h4ekAf8SslVhrvw8anEG4sI04/K/YsS6vOEAB0Xa/hBnIPgS3z4RZwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACm+gFE6EUO4qirAAAAAABJRU5ErkJggg==",
+     "aceptado": true,
+     "observaciones": null
+    }
+   },
+   {
+    "creado_en": "2026-12-01T03:12:16.407712+00:00",
+    "entrada": {
+     "tipo": "laboratorio",
+     "laboratorio": "Laboratorio Químico",
+     "fecha": "2026-11-22",
+     "hora": "09:00:00",
+     "entrega_grado": "Cabo",
+     "entrega_nombre": "Andrea Pintos",
+     "entrega_dependencia": "Depósito de Evidencias Maldonado",
+     "entrega_aclaracion": "A. Pintos",
+     "entrega_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADJ0lEQVR42u3d3W3bQBCFUXXgPlyK++/HfhcMWyL3587OOUBeEgdmdslPQykJHw8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACDFx+fX9/MPqwIQGGeRBgiOs0gDhMT51V8DYFOcRRogOM6/fa2VA1gY6BlfD8CCOD//PisIMDnQq8IOwILIijRAYJwFGiA40CINHB24E45doIG4uFX9hxujj9cUDUTHuUqgZh2rQANRcf7r5zvF2RQNxMT56tecHGhTNBAdtuRIrzguUzQQHbbESK88HoEGlsftahB3x2r1sZiigfjJMyHSu46hSqQ9MQaaTc8pkU753pXCLNLQYHoeFcpXQpIamwofloo0NJ2e/4vC7Cinvf+dGuekOw9gU1hGh7fCBFj1w1KBhibT891In/Rit+vPdOX7izQ0mZ7fDfXJa/rqWwwJU7xIQ5Pp2bqufdtmxAufQINAC/XgWI+8KxFpEGexDv6w1HkBAs3goM/4vnYBNl/8VqN+rL14g+kZ5wdgekakwYUHzhMwPeNcAUxFOF/ABYcpGhBnnDdgEgKB5oDYVXwenR1EpGkV5+QAijMCjTiHP5fODuJFXrRa/CfsVdbBhYUXept2dKSvPt9t9zqIM53PJ08vf9R8T3b2iVn1uXRwwhTdoUnDF6jj1HBlHUa8x+1kpOsU3ekBxSI9YGJY9RQNJyHdp+h3HtLr+jhgQUYdtzhjis7pjOvkkAWZ+SihO2EVZ0zR9+7UXSvFI20DIfv6uDuYuMYLR9rGQWbgRt41inTBSNs0mH8tJ3zW4lqfcGtieoaakU78IFykJ9+mmJ4hd+Cq8DeUXPMXXk1Nz3DGtZz+t40MZjc31ybBGZFOP347GTpR2yCY/5ZHheO2izdibXMAQ1qjV2QbAxjUAiNtUwDD2oRQ2xDAFH1opG0GYGgLjbSNAAxugZG2CYDhLTDS4gxoRGikLT6gE4GRtujAzDt0LiymxQZEOmgxPbcPEOlikbZKwIiuWBmLCYR2xaoAhEbaigAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADDLD7NxIN6BGptOAAAAAElFTkSuQmCC",
+     "recibe_grado": "Oficial Ayudante",
+     "recibe_nombre": "Santiago Arrospide",
+     "recibe_dependencia": "Laboratorio Químico",
+     "recibe_aclaracion": "S. Arrospide",
+     "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADLElEQVR42u3d21EkMQxAUTIgD0Ih/3wgAJhHt21Zls6p2q+t2oW2fNvNY+bjAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJb4/Pr+efXHVQJIFmbBBjgozoINEBjmmTF3lQEmxHn16dtVB7gR1tWncqEGuBjR6FO6SANsjvM7sbYaAA8i2fVjABBnkQa4FkU3DABxFmmA0+Is0oBAHxA/gQbE2ccKkCt6bigAYifQ/FlLv6RE+gEVOpEWZ5HmgOEUOZHuHmdrTOrBFDeB7vrUKNKkiPO7fy9sIt0lztF7AoM5/I4kovb88zFlteLsNE3qwVwxlBUH3KbtsU4iTbrBnDmUlQfbhu1zEz1mjg1ln8EcjXT1k4dTVa8b6FGBNpQ91mfWl0pEAJ0K/sQNZo+1Gf1moxDgxinShjLox+Qe/T9dv6FiL1gPkWb7UPotLEGwFiI95TRnKOOvf+e1MIfWoX2kndxyDaVr///1UAVxTh3pyK+Berw2lB3Xwvy7QaaI9LsD2HFIxblfJBxUBDpNpO/8e91+/tZQ9rlp3nm5zG4/SWMCA+IxOmgdBlSce63Nlf3Q+WnS9C0+Tc8aLr9iTJX1cVCxH8Ii/egirng88ypqnL5OXg/F6XlLpKO+blb1heINZO1Ir3pFwWpzYz9sCLUFNIwVZ35HnKvPjv0QGGphE+fukfY0aU+03igGkYyRjjqwVHyiNGHutsc9JnPOk+Oup0lPlFhUm4mLkTZXTs8CLc4ki7T5cnq2QZIvrhe+QaSdng1mwgUWZ0Ta6dlQJlxkcUaknZ5JttDCjEg7PZNwscUZkRZnEi66OCPSAk2yRRdmTov07hm1VwzjtveRswKcEundT5pWpfkwijO8jvSuQ40VMYgh7yPnilMt1Kv3jlUwhFvfRw6qhNq7IZE+0OKMYOd4swJE+umQubKI9fM9keWbkhSPtAGD++9Fau+wJLAGDNacrmEo0oYMxoPtyjBtiJwAADyaATASaVcKIFGsXREAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAHX4BEg00eJtXYswAAAAASUVORK5CYII=",
+     "aceptado": true,
+     "observaciones": null
+    }
+   }
+  ]
+ },
+ {
+  "nro_referencia": "S00000002",
+  "departamento": "Montevideo",
+  "estado": "cerrada",
+  "creado_en": "2026-12-01T03:07:38.256567+00:00",
+  "cerrado_en": "2026-12-01T03:07:44.924392+00:00",
+  "borrador": {
+   "nro_caso": "2026-48213",
+   "nro_sgsp": "40871236",
+   "fecha": "2026-11-17",
+   "hora": "03:40:00",
+   "unidad_solicitante": "Seccional 9ª - Jefatura de Montevideo",
+   "direccion": "Av. 8 de Octubre 3456, apto. 2, Montevideo",
+   "observaciones": "Homicidio en vivienda. Escena preservada por personal de la Seccional 9ª con cinta perimetral hasta el arribo de Policía Científica. Se ingresó por la puerta principal siguiendo un único corredor de circulación. Iluminación artificial. DATOS FICTICIOS - EJEMPLO ACADÉMICO.",
+   "custodio_grado": "Oficial Principal",
+   "custodio_nombre": "Laura Castellanos",
+   "custodio_ci": "34567891",
+   "custodio_aclaracion": "L. Castellanos",
+   "custodio_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADHUlEQVR42u3dy1UjMRAFUGdAHoRC/vnAlo2xjH6vpHvPmdUMTLdU9VRt83k8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgBAfn1/fz/5YHYDAcBbSAMHhLKQBNgdzy7+zcgAB4SykmfV0ZnWgsWHe/VgrSU84/7eWBD2mGCHNonB+VY/eH+Hahuj9v6w6LbU4MsCFNILZFM3EcB5Zv0KaI8J51v9tFxh1eHt/hKPDuUojIpzVJB4jF12HHSGlHoQ0108qmgE1CQUKUDOQWpPqkusLTzOQXJd2h+vDUDOoydSaVJdcX3CaQV26NjRCcLFpBkOD60MjuEYcygYHFJlmoPqBrCbRCKZoQ4NrRSO4XhzEahLFZYpGTcJ5J7+GMD3rJQS0JkZNCmiEnJDmlJq0kygmIS2c9RQCukZTawwB7R6cLsJZSCPYzustTaSIVoW0GpML7mfjhfuV6BpCTXj6MQCFhcOO3y5teq4f0urCQarHJod0SzhrxjunZ0FdZ/1v2ZMjpuiWG2jdVI149/TsZY96wXzyXhwzRf91I+9uqEYU0CPqCBPz9U+rs05bjSic1YanFD23MKQ1omIR0p5MTNGBQa0RFYqQtoZ6z+KYngUMess6WSD3b23qHj5qyoCkoNy3NeoM5hlBrabwOCt8rNPgcPa+DkJa6FirkGBu/Xv9Q3Qxt36MwBHSleu5J6SFM5GPghW/CF8z9a9dhc+/6hu51BMlQzqxWDVT3hQ9o4ZWvVyhnjBNT7oHu7s3pGfV0aw3/H5/PvXEMaGeeKjYpb0BPeuwH73PfrgRGnnxtG9n9u5t7xt3LT9KN/0lGLgqpDVRjb0d9bLFrv1WU3i5Y0AwW/m8vR39xp29h+CpQ3PWCemR+ySYITykNWhuSL/6Lj0rBoeHtIbPD2nhDAc+DgvnM0PaCsHhU7SGv+cgBgqFtMYHCAxp4QwQ+BgsnAECQ1o4A4SEtK8CACgW0lYJIDCkrQ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwBQ/8xpCCkHKit0AAAAASUVORK5CYII=",
+   "participantes": [
+    {
+     "rol": "fijacion",
+     "grado": "Oficial Principal",
+     "nombre": "Laura Castellanos",
+     "ci": "3456789",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADaElEQVR42u3d0W3CUAwFUDboHh2F/fdp/5EQIYkTP99zpP5WxM++MRTK4wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQD8/v8+/1x9VoazBVAT2BfO7H9Xi9CZTHTgezmaMsiZTJfjuJQ1hTdnLGhoHts9OxbatwhrsY0NoGjgeznuDW6U12cdG0DQ1A6gywvnbl00IbLS7mzIxnNVTQFuKWK4x08JZPc2AeUPTNKuVkJ7/rNO8cftWqCLHBks9LSfdbgoIaYOsnrZnWzRCeo1NSz0FtC0ad/bGNRHSwtmsoXEaD7KQFtC2aIR04zp4h4f+NmeUNE5yA5157f5Dmu3ZFo2QbrzdCGkBbYtGSDcfYiEtnG3RalgWKA7cGThX4TL52a6QNsTOwNkKaQEtICYNi5Cefa5OSTgLiMUPXEgLaIRzZGFWuS4hPe9snaX+F9KDrkmTzgo/52hJVKRhA6JRBbTcQUA7B32qB52lghkMjZt7tgl/fN97fV7SC26qSQGtedcP6GnPSo9+MlZ/BzfVtGcBR79cYNIgrPx3hYRw3tJrwjm8qSZvLGcNkL70mI+G89a+2/I7CNlCp79d8MwfAe1xWxJs0R5zk6eXqw+IG0vvcP6mX6Vr4DY6vQEq/kAj5Dz2yl4RzBpr/PZcca0rDo3Xzy08LHpImmn2ZuOtn+aJhRtLM80eQgGtN1i0sTTT7Np5H7d6s2hjaaacG7Bae4wIaFu0xxZ7PeZJY2kmN+Dobc7NkPGNpZncgM2RetOwsbz5PWNAEz505OwZ1VjCOWNIUz4V6twZ01jCOWdYp5+xmyGjBkc4Zz5LUme1pnljCeecoU0657uv1UwJaOEsPHadc9o/vbr6es2VptJEQ864qvb+X/A9PW6ubNGaKDw80r7p5co6762jWgto4RwcHolfwXVVnX3lGW1CWhP1Do/XcxES9S/5CGdaBLQmmhMeqlZX572/R4VDm0k4Cw/nVltnleG2LVozznnJAxgc0KoK0CSkhTNAw4AWzgAXBPTRDzOoJECTLVo4AzTcooUzQMOQFs4ANwb0u/D1ujNAs5D24QaAhiEtnAEWCWnVAWgW0ioCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAf/C9uTdiqweCMAAAAASUVORK5CYII="
+    },
+    {
+     "rol": "fotografo",
+     "grado": "Cabo",
+     "nombre": "Matías Rivero",
+     "ci": "4123987",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADYElEQVR42u3d200cQRAF0MmAPAiF/PMBEQCj6WG2t+rWORJ/tmTqcbsby97jAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGCLj8+v798vlWjewL++VAiy9lp1AoJZUyF3t1UpKJw11Q2KvN1WrSbNW/n1qmhB6dH7u7+G4sF89vtVM+9lpK8zwllIB4azkO7b57shrpq9+/90oFM4mIV01u1p9batunnhLKSb3KYE9OwFdavO6v+uw51Ct2YhnR3Oq2Gt4nn91+PGt+anT2z6HJaCOvv27OIVGM6aOSegd77MqPV6Ut0XLU+3k5s+yySkM2/PftwRFs5O28zltMRmwCEcFJIaOLPvQjr7gBbSgUuqI/MORv3PngH9DSicBs4ORUucXXO9bf60tKAORDNgBii8DAZGQJsB+6YxRRfBglpMM2AGNKfBgurS3BoLaTPg9uwGZTnNqBlAYwyP2gppM0DI0BsgtTUH6qox/qwOaH9eM4DGCGg1FShmgJDGWEwzYA7MgNuzYbKY5tcMoDEW0wwIFzUk8PakiwLaLNglTbGYZsAsmAE0xnCp37sDesrnJNohNw7fh+VsMwtnnzSeNm/2x2IaMjPQZhauhnPay8M2CLQ238+Uz0pLD+iV7+1qACeFtIuNxYy6OalXZkjf6XXCbAhnjSkfOqtP2rRXx4RX4spt+O7smAE05cFbzdUQ9rPHrJB++uD1L3HRmAeWciWUn3oGm4E+Ib375WYGiHuSVbg5+dlj3sG98+UmB7CYx2v/0q9zSFtOddV/jYlfnq4hbTlnh7QD2mKOfTabA7oEtE4VK5zG7Alpy2keqtbZ7blo8TRGSAvo2UEoAwo/lzVGSFtQAa3/BUNaYwS1Q3p2IMqAwiGtMTVC+p1LYkHnBqPeFw5pzakb0jtD3AzMDMcp/ytjy5DWGEFtDuaGtHAuXmTNyQps4Syk786XDhQLac3JDXE3qHmv4f/MjOoXa7DmCGpLmh/S0z5gIqLBGiSozUBuSE/6QIm4RdUk/TcDPXuo38OWVJXMgCrlHLR6HPzkZd4cqExuSKscQJGgViEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADjzA3yzgV6QCjczAAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "planimetrico",
+     "grado": "Agente",
+     "nombre": "Florencia Acosta",
+     "ci": "5012334",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADJ0lEQVR42u3d23HbQBAEQGagPBSK8s9HikAkCAJ7s7fdVf7n7WNwMC358QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABjv6/vn99kfFQIICmWhDdAsmAU2QHE4XxXoqgxwQTjfdQtXbYCTgVp1M1d5gIXhfNctnd5vZ2YgpyeqIZyFtBnz/URoL1TGUzTi4UBuOJuDdT1QJeHsNWt4KHijEsw0DEYDMzecvVHVh7PqCGghba5O9VOYrO8BwtBiDggGs2CP+KCJHhyk9k/QqJkl8vkI7ptZEM6WyA2f4LkSOsLZIvmcBIeDeRDOwtktmtBwEEBqM6aRBo+rg7miR+ZBTQS0z7xtgF61zCv/ja1AUgvhbAi3DOUrwnr1D0CYB7UQ0D77mHA+ErhpPy4smNRAM33+9uF8Z5ibCZcWNNNAvhnOFTfvHc7twoVmOkfprXnFbdxMuKygmQazIJw9uJ0XzXQer/fmwiWFHZvpxiiYpz6w9F4zncvZ1cblBM10NrdEIe1sAtrZhLOQNvNopjMKZ/Xy0EFADzqj5ZxdN/33iuecQkb9BDSa6azCWR3ts9uz8zYPFIsppM2BG6UzC2ch7QKCZgroI8FsIYW027OgcnbBLKRduCy5Zurdq2C2iELahWuzVyDN7PGA6vAL8O26nfbK6fY8ZqC7/M8k9j2vF+bjg6VKWzTNzHpQCWYhbadDg7q62ZY+Z7CFspC20w2D+q5Ca2RGTYSykHZ73iTEBfReAy6YhbSd3jC0NbL3kAtms+P2vHlYC+eegy6YhbSAFtSxr2GTl0w4mx/hPDCohXP+kqn/3B0V0EL632Fwa1sf0OpvR3e7sfNhUPsiKmPw1d/8VAW0ijcPadWqXTL1x88z8DKsVab2VVUPqApR84UFeyNshTNVb1JmDA68nfhrJapD2ozBwZAWzFSHqlmDkyGtStwZrGYNLAqBc2PmAArfwgQ0QHBIHwlc4QwQFtK+4wAICWlfQgM0DGqVAggLadUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOL8AZBaXS7Jfw4XAAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "coleccion",
+     "grado": "Sargento",
+     "nombre": "Diego Pereyra",
+     "ci": "3987001",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADDElEQVR42u3dQVIjMQwF0NyAe3AU7n+fsGdBddqSW5Lfq5rdQMW2/C03IbxeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAECGr++f999/ZgWgWDALaoAmAT0lpB0+QNvAmhxmbglAy8CK+H9uCQDJnfO0kD7plgAc1D13D+mr4Sukgbbh3DHETrolAAeHc8cQO+WWAAjoViG28hqFNNAynDuEWOQtQUgDrcI5IsSy3j0R9T2FNNA2oO+GWPZ7kU+5JQDCOaQTvvpLIpFdeYe5A4RzesBEBPBqUO86hFQU0C5cojrjiK/JHpuqAlp2fhmPKyr8mraQBlzLkzrzrNei0s7ZS2YC3d7NkO52Q0BAI5zfk8f21Ph8XKmbKLh+N+7szY7uGYRz4aA2M7pnFJBgcFCie0Ywc2d9zIiARjgjpBHOuEIjpAU02OzWjQfXzGxgk9vw6J6xwbGGWCcUDDoza4RwxnoioLGhEQDWBoSzdUVAo1iwtjg4USxYX4cmigVrbDwOTBQL567zlM/Dtt8Uh2JhbNfZeS9qiBSHYmFUQH/yh3yrj89+UxyKhTFrfmV/ddmDGqICxdFl8hWLgJ6w/zrVtP32YIh1fRZmldX0pNdadXwaomLF4aqFw3l/jVbcg/ZboQldLZAdBaZY1HeHRwF3X1+lkB772epPDSpiQj99Lr3zh49Ocyof0lF1n713Jj72XA65HT+Qi/ren777Y9d4hTNVD+qsWo8K+if3bduAjpyAzO93ZyzRY9U9U/WwrnZjrNRUCerk8Fp93RHjFM48eVvMrO3o4F9pnvw9zwsTObW7XBmnoiG6Lio+wlvZN0J2Y1BPDa/VjkC1UO0RwI7a9GhCeJUcp4Ijeg9Ev0vp6Ru3cC7aTU/4HI3/Xr+iIzKkp31AmGAutgiTCk1HwK4DX00hvBLHqRqwZ3ClKXxrAPuFNoVnRsB+AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOCmXxb2Keoy1rinAAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "embalaje",
+     "grado": "Agente",
+     "nombre": "Camila Techera",
+     "ci": "5233118",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADXklEQVR42u3dQVLjQAwFUN+Ae3AU7n8f2GaRqiSm7f6S3quaHcXELel3OxBzHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAlq/vn99n/6wMQFgwC2qA8GAW0gABwfzqa60evH/IsUIsOSV/8n2sKpy7A3WXynFVM2ig9fWxGsJZSGuaJQ2gga6rj9WpW8erQtxKG/7T/48VX795WqU+4Zz6/QkZfrfn+fUR0rVrWXUToNGO7hR9fX0Mo3AW0prGKTp487SmdeppzogvoMZZfwIykGZNT9jRNU7o+lhTs+YwZEfXOMG1EdJmTU/Y0QV08DAZSLNm1uzoGqdAQFtbs2bO7OgaJ2yYBbRZM2t2dE0TXBchbdbMmh1d4ywc5Ks+Wm8w9bVesKML6KBwvuP74zBE8+JMbZodzz8xnGZND2gajRMWmmc/Nm6YzRqKMqppdgWg5wvfv85mDQFdNJh3PgNFUJs1lVIUjRMUzp+E9KuvNVFmjWHF6Ng0XQJOSJs1NE2rpukYagLarDF4oDoGWeeNx4SZNQYVoUPTTHgrQEibNTSNcHadZs3r7fnT6uo/kHKydK161us+uv7ep6YRWK5Zz7YP6IqL3+VXurxm1+76BfTTF9khoJ1IDOndBxynZzSfgBbOjebEnSpjCtHtd4m9zp4hXf1tReHsJC2gDWm7OenycCa1V5DRTVNpvU3H+QB+XMMqIS2chYbAODy6sXtIV7xrFc5CQ+MUuCZDej6kK9bfE/2EhsAouCGaiF7z5g8XaBqn5+LXZlD7rLe/KqNhhEWz06pB3fv2wq5wVgkhLaBtiFy87oJ4WNMIi3kbou6v2QMCWcOUveWbeJsroOfMnHDWMJfccrklywhpQ123BwSzhvm48P8NZk9P23Pnoutr9YBw1jDLHxQjmLMGztrX7AFzw9uNIHDrhrQ61eoBM8ZbASyY719vAT27B8wZGmZQSKtZ7ZmzQngro3FIq50eoHnTWI37h1QNARqHtHAGCAxpp2eA0JAWzgCBIe30DBAY0sIZIDSkBTRAYEgLZ4CAkH4MYR9yAAgMaZ9CAygS0lYIICyorQgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwxx/Dq41uHF7SIgAAAABJRU5ErkJggg=="
+    },
+    {
+     "rol": "etiquetado",
+     "grado": "Agente",
+     "nombre": "Bruno Olivera",
+     "ci": "4877652",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADcklEQVR42u3dS1ICQRAFQG7gPTyK978Prty4IGage6bqVWaEGxUD6vOmQUIfDwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKCtr++f59+HagAUC+b/H6oDUDCchTRAoXB+9Xn69hRovMxHll3FPBMCCoTz2e+jdjjrIYSFs5DuGc5nvk7d3mEwnjtvw7ULvup7qfGMR6WE8/bbcX8462GvYBbUhuT56YCpZK9w1sOa4Xw0wFXQ6Xl7wFOjjxb//nDecRsGn54td95FVg9rP9tZcXsGLbZTdF4P9bFuOOuV07OBGRrQLrQ9wlmvLLaBGd5DfezRL5yeDeCwZddD4UxgQFvurIDWR/UkKJwFdM7C66OAJjCgLXfGsgsVdcTpi8ILr49qSODAODVk1FUP7QGhV3SDmVFTfVQ7AgfG6SGjnnpo/gldNgPaf9kFjdkndNEsd0Yd9dDcE7pkBrX/sgscM094QBvY3rXTQ/NO6HIZWAFt16B4QBvc3jXTQ3NO6NAY3P710kP1IXRonC7610oP1eajwihQ7au6/vRfdD1Ul48DWmjXHBoX0ZyA1kM1WRrQEwPb65gWXQ/Vo3VgW3b3y6ILJPNcOLQtu/tm0fVQHYoHtmV3/9RDMKlD4aA2NEJJLfRPOAvp0YvjXTb9g07vBLTACB6aT2ve/XcL3edt8gXW4UJIj3uqfOS+J72l0oHA6ZlBIZ1wYdn5IZw9Do85MKQ9Xa4b0md/nl71OxhUu+gKZyE9dmhWn4Qr9jE1oFc/norPjpyehbShuaCXelX7cVV9CcueWW5DE9rH5Avpqsd2JnyvDmkHIcttaIL7OOXPC7z7+N4N3Kt6as8st4UP7eOUXt31u4LdPbVrltvQhPZxUp/O1nXlyxQ7e2rPLLelD6zh5L9D/s5bISvW264FDKG3+ghpvXq9H1e9C2Plz7VrQtqJLDSk/cu1+94et+NlE5sSNITCOe8pucVeH9KV+6qHglo4B4a0XvXvq/45LZR9GUX/1vVLVfv1VQ+HB/Wr5vtv5PV6J5xn9NW+GYqYP5cppC12+j6qmOEwKA37deTr9N5DleJhOJy6sHvA5pBWJYBCYa0aAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACz0C+NvkfRTm5hcAAAAAElFTkSuQmCC"
+    }
+   ],
+   "personas": [
+    {
+     "rol": "victima",
+     "nombre": "Persona Ficticia Uno",
+     "ci": "12345672"
+    },
+    {
+     "rol": "testigo",
+     "nombre": "Roberto Acosta",
+     "ci": "6618105"
+    },
+    {
+     "rol": "denunciante",
+     "nombre": "Gonzalo Méndez",
+     "ci": "3110433"
+    }
+   ],
+   "evidencias": [
+    {
+     "cantidad": 1,
+     "descripcion": "Arma blanca tipo cuchillo de cocina, mango de madera, hoja de 20 cm con manchas pardo rojizas"
+    },
+    {
+     "cantidad": 3,
+     "descripcion": "Hisopos con muestra de sustancia pardo rojiza levantada del piso del living"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Remera de algodón color blanco con manchas pardo rojizas y orificio en zona abdominal"
+    },
+    {
+     "cantidad": 2,
+     "descripcion": "Vasos de vidrio con restos de líquido, levantados de la mesa del comedor"
+    },
+    {
+     "cantidad": 4,
+     "descripcion": "Huellas dactilares latentes reveladas con polvo negro en marco de puerta principal"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Teléfono celular color negro, pantalla astillada, encontrado bajo el sillón"
+    },
+    {
+     "cantidad": 6,
+     "descripcion": "Colillas de cigarrillo recolectadas del cenicero del balcón"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Llavero con 3 llaves, levantado junto a la puerta de acceso"
+    }
+   ]
+  },
+  "traspasos": [
+   {
+    "creado_en": "2026-12-01T03:07:48.356364+00:00",
+    "entrada": {
+     "tipo": "funcionarios",
+     "laboratorio": null,
+     "fecha": "2026-11-17",
+     "hora": "09:15:00",
+     "entrega_grado": "Oficial Principal",
+     "entrega_nombre": "Laura Castellanos",
+     "entrega_dependencia": "Policía Científica Montevideo",
+     "entrega_aclaracion": "L. Castellanos",
+     "entrega_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADDklEQVR42u3dwXEbMQwFUHXgPlyK++9HvntseSWRxCfx3kxOcWItCPzBKvHqdgMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOjr4/Pr/vOXqgCEBbOQBggPZ0ENEBLOj35fxQAKwvndrwNgYTj/9WdUECAknG3SAIsDelW4AzAxnEf+HQBMClYhDRAa0EIaIDScBTT8MxQGg2f7Zofgh+2DWVCTEqJ6EMPlOQmEbrh6EOH8yxAIaVLCUw/SPpyvfq3qsTo09Z9Ga3Fb/+o1CmmqA1P/Ceajg/rd6xLSVIel/hPOR4b0qOsxIFT2gP5rGs7PhPhOG/yM129IzE7l2eu/RuH8TpCu2txHPb7RT3lxyrnrP+F8OVhXBfOV77/qLRoDIpx3nWUObrArYTl6G161cQtpdjpr/afBpoTmyu+7qq46zJ2nkCbuEKvDsvp/mxgQ4Syk2eIAuzaK4RDOXidCU40pCLwdzlVI2+5QZ+EspLHZqTW1obzrWQppWx3qfWwge6wBNjo1JzCUPRgM25y6ExjMXa5dR9jk1F7t44O5cy10hy1O/dU/LpzVRD1scDgDwSyksb05B4SPOtnccBZC5+iaqYitzXk0fpth9jO59b6QtrHhTF4M5pkfO6bvhbRtDecyKJxnfGyaThPSNjWczRthOeOTdXSYkLalIaQHDnXiZ0wipA2/M7ob5rq3RhDStmdahPTsf/ATzHpVIXFeYdchlPWq7RlNb3Bx1orHWeem73r2qvO2PQtprxshbcDR9HoOIW175pCmN6D6VQ8YFE2v59AHCoSQdseGXnCLwcZnq+fAoDjfwB/Q0HNgUHgQ0pVnru/AkHAhpFefv76DzW556bFN6zkQzoQGtb6DsK0JvSGc4cLQGRAqQlrvYcA8mJzAoNZ/GCTBzOT+Es4wMJRVjMptWj9iMzYABAa13qR9QKsWKX05YuOGIwYBdrnDUzGAwKBWJYCgsFYNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuvkGgk0oaBk+AtMAAAAASUVORK5CYII=",
+     "recibe_grado": "Sargento",
+     "recibe_nombre": "Gabriela Ferreira",
+     "recibe_dependencia": "Depósito Central de Evidencias",
+     "recibe_aclaracion": "G. Ferreira",
+     "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADVklEQVR42u3dy5HcMAwFwMnAeTgU55/P+urDulYSKfIR6K7yzT8R0CPEmZ35fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACABL9+//n67peVAbYGkTX5PpytDxARRFWua2YwC2kgYko8MYSeXtPV3yukgeVBViGE7ky/I5uTgAa2hPOpIf2/gJ0ZzEIaWBpmT0LvxA3nypT99N/VUcDScB4J6ZXBvnMDMUUDr4TK6PHBv3/Hznc+7A5JAU3HTCBw4nv7xbcTJ1hTNJ0zgbCd8kkIvxHSSY2lwTk9nPVvsZ1y9J0PMzcKUwjo2/bTc0pTJDaWRkc4U6IYs87CrTEYKBQjKNCSg1DTY2CjXEBX+ek9TY88oEwxRn4AxnqD6VlAhzTMKY2l+dGflNot73zEpzUHvWm33BzSJ38+tZsAfUmp3bLSlweYVBDQlCxGtW920YnoR0xwagACWjFQBwwLKIZagEFBIODmQA8ioNUEhLMgQG2u/7/0joBGOLevT+JHvgppuYAJSK1C6lTph4Jstqbn+FBWiPNrt6qOd747UsWu1c/0zMfE0yuk36jrlb9bX9W4/1rVb2dRBLOQXv1orseurUfqOrWqXdLjqBumd3ivvGn127UQTn4B2KTz4kIIZmb1QMXvf0wI58SQblOznTunYGZWSO8K92prf8I9K5wXFEU4M6svZk/fnfrxyTW/cRzldYPBC525KMKZxN7s1pcj1zrrz149Vm1zFDpyobteyEFIr+qlTiG941jo7jt72r2BYPRCnfWR0KteG9kbznfX6WrQtv/pz51ndcKZtx6Hk540T1rXFZvZ07V0FLow5C02b4X0zs2h6/Q8cmyho8OKrECcOtFWC51Vx0KC+aBiKxKOWvKuYeUa6aDAgisSHUO72/TMgY+ewhmDinDmkMc/q0Sn+8Dmgcc9ENLuRzxKQWr/e3sbQFhIC2aAsJAWzACBAS2MAUJDWjADTA7U5KkcwBQtnAFqTdGONQBCp2jhDBA4RQtngMApWjgDBIa0c2eAAwLaygGEhLRwBggMaeEMEBLQPuwI4LCQtkIAgSFtZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+MFfEONVpDgxmEEAAAAASUVORK5CYII=",
+     "aceptado": true,
+     "observaciones": null
+    }
+   },
+   {
+    "creado_en": "2026-12-01T03:07:51.624973+00:00",
+    "entrada": {
+     "tipo": "laboratorio",
+     "laboratorio": "Laboratorio Biológico",
+     "fecha": "2026-11-18",
+     "hora": "10:30:00",
+     "entrega_grado": "Sargento",
+     "entrega_nombre": "Gabriela Ferreira",
+     "entrega_dependencia": "Depósito Central de Evidencias",
+     "entrega_aclaracion": "G. Ferreira",
+     "entrega_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADHklEQVR42u3dQVLjMBAF0NyAe3AU7n8fWFHFJsSR1epv672qrGaKOFL3T0OMeDwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJJ8fH59/31YEYCgUH72sFIAQaEsqAGCgvnI/7WSAIsm5ZGvY3UBmkL5yNe22gDNwfzseaw6wIlgrn5OOwDwRjCvfn67AfAinDuvwa4AwjnojgoBDRA8tQppQDgH/0hBQAPCOTQITdGAgA4OQB9WAsLZdTqBDxDOidfr9D1AQAde8+gJfCoJ2D6cK6/77Al8KgqYHkjeXMbDVkgDpufC13A2ZIU0YHouCMZZ4SqkAdPzxNdSeY61kAa2nZ7PhHTlXRhCGjA9DwbjilvkhDQgnN8I3tX3LwtpYhpBEQro9Nrs/osw+oOtih/hPFqrndeiEmkPaIWYu38712vKtahGvbN8AhPSpmeu8YbBxsONIlRgCGnDjZC2LqZnIY3hRkjPbciVayMEBDWGG9PbYDiv+oUJ7Sak0TtC4kU4H/1307OQRm55sc0NV9WgGl5Qo3e84ElNNrM5NbmQxneeQmNycyWdb4yQNj17Z7plU3U2qMZWUwhnC1DYSKMhraGFtOnfG6IpesGmnvmwUbQZarqD+UphLZxvGCRd5wofOedYrOmZtHCu/BHg6PPpnZtO0as31SmCJO7x6B9JmPEnyioequwGU3TXpiowPZO01+9ez6qQFc6bTtEpm6q49Ez3ns+6y2hFmArmm0/RNhZ9UzPJm3BN0SXFY+fYMaT1gUITzHCBgLYLpmjBDCFhqR8UWsyHbgoRw41wpnGKFswYbgQ0YQUgmNE7wpnAKVowI6CFM+GTgKJD7whoQqZowYyQFs4EFoVwRu8IZwKnaOGMkBbQhBeZQkP/CGcCi0yhoXeEM0VFdvZ4QauJkNY3NIe02+hgLKT1DaUhLZxhrCf0DWUh7TcD4b2Q/u0PfUN5oSkw0DtcoNCsEIz1j9WhrMisCoz1kNUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPjHD3UaLO6aw9yFAAAAAElFTkSuQmCC",
+     "recibe_grado": "Oficial Ayudante",
+     "recibe_nombre": "Nicolás Bentancor",
+     "recibe_dependencia": "Laboratorio Biológico",
+     "recibe_aclaracion": "N. Bentancor",
+     "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADV0lEQVR42u3dS1IjMRAEUG7APTgK978PrNgQfNUld6rqvQh2zIRbysqWjTFPTwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwGmeX17fvvuyOgCB5aykAYLLWUkD3FzOq98DwIPL+avvtXIAIeWspAGCy/nzv7WKsDh0VoO/FPNKVuQMLg6dAWJHOTtFQ1E5GyJ+yohna3DDiUhJs6uYnaJhYfhWv4c5z6SqMyBbcLF4lbRi3rnvcsXWEHcuZycd5fzIx2BHODLEd5azQZqT6bsfj51hy9O/EwJW8ViVdM9MJz0mO0RZcHaFvfpmUP3eVYPUp6DTHpcdorSMdr4/tOLkXj2QSrp/phU07YJc+euvq1+//V+GSaaT902u2Brm1UK8eir2/lVOfFlDQfPw8qko2uqTt2GS6dN+kO3uyLbi+a0kd3+2gfevcuo+tcmUD7jJDnOnt+g5Rcuzx7xh+EX03mB03yNZsz9u/P94OqukM8PceV/kTDnL1D8vQEk7CVo7+3LynrTPlJIWBuvnpilTSlqYraE1vDCXu37uIVMu1OkP63ihmP0qvkwpaetiLQ8oZx9mNThTBsipT8YyX9KoKOmuaz/ypQ4DpEysad7crRZ159kee4qePkTWwEAlztvdHycrU0rahltfc1ZQ0pNm2evRTs/IV9QhqPtnuThYumDlYZ2PvnblPDhTk+/CKtR6n3LNynnos99JG+61d2vuhkSbovZ2HZS06yS8pDv9yqjBUV6uj5Ylffpf/TA4edlyTTD4ZQ/Do9DMBopaOdO4pL3VDYPllDY6TyeWsmyh/JSzklbMsBZi5UyXLClkDNbAp8vkZ0kpY7CUM4FZkiEMlcEicC9lCCVtsAjMkgwxarCUMyeVtAxhqJQzgTd8GUJJK2cCsyRDGCqDReheyxGGylARuN9yhMEyVATuuxxhqDb/TTYr7IYvR2CoaHTDlyMwVITmSY6geCAUNBU5kCMwVATmSY7AUBGaJ1kCBU1gnuQIDBWBeZIjMFQE5slntsDiQBkqqvP0kRd/tgo2lLShoqKk5QgMFQfkyeqAoSIsU1YDNpS0VQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ5B5gmeFJloLaIAAAAAElFTkSuQmCC",
+     "aceptado": true,
+     "observaciones": null
+    }
+   },
+   {
+    "creado_en": "2026-12-01T03:07:55.034106+00:00",
+    "entrada": {
+     "tipo": "funcionarios",
+     "laboratorio": null,
+     "fecha": "2026-11-24",
+     "hora": "14:00:00",
+     "entrega_grado": "Oficial Ayudante",
+     "entrega_nombre": "Nicolás Bentancor",
+     "entrega_dependencia": "Laboratorio Biológico - Policía Científica",
+     "entrega_aclaracion": "N. Bentancor",
+     "entrega_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADgklEQVR42u3dSW4iQRAFUG7ge/govv997K2FQEBWDjG8J3nTg0RnRPwKaChuNwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4N7X98/v/x8nAhAwnAU1QPBwFtIAQcL51a8DcCCgR34fgAPhfP/nnBjA5oCeFeTkuvACRYbYwOerq6CGJhuWYc8bzuoGDZ4CG/Q84fwssJ0UFAxnW3SucFY3DHDiGp36+5yZO7OpQbzu1eACqq55a2ouhbOQLrw9C+ncNTWTwvnhf044qRrbs4DOX1Nz2TScNUOPcFbX/M+I1E84a4bCAW2Lzl1TMymcNUPhcBbQebdncymcDXPxcFbXGnVVP+GsGQQ0Qc/dFh00XEdfQ75STI1QK5wNeI26qmHgYB750QjC2YU3//ZsLosFs/fP5qy9gBbQq0LaB9QmBvOVMHe1Fs5CumY4j8zm7sWu9Lbcqcn0wZm6q2mtgH7nrnhCetHGLKCF88nti7hnPDN4BfUt7w25DXO9+qtpjfOdvRG3Duqs/1jDXO/ibIuudbYzg/XdsLd1C2jhrK7mJVDfeh1b05UO5+6bnu1ZUCOghbO6Os8DPS2gNZ5wtvE5S/2PkO4xrOrqHM2BBtSUHq+aOxcEtIY0SGZDb2lECga0+gogueGgDaqQVnO5gYZ0LqMhrc7mAVfD1BtitUDzgQPhjIA+Hji+K27szEyAcEZIbwlnXw0mqLs/Y0JAhxumGYHTaUiFtO0ZAb19kK4ETsdB7R7UwhkhvXmQRsLGFrnnuzAjnbNwRkAfGqZPwsCgrgvpqLeu9NIOnu4dflyvAsFrsOvCK/L9hdUcW3SQx+RG5PtDbOQbqi0ikLB5Z791Tjivfclj9JunhTMk3KJnPhbBvO7MRs92Zy3UHVu0gWoR0jOfkeyqs37CFm2Y2gd1xFrrJ2zRBqp1SEett15CSBsogj5r00+02JayDyr9FgLhjJC27RDw4qyXENK2Z4JeoAU0Qtr2TMA+0Eu0D+nZzW+gmB3QTpP2IR39bVb0Cmm9hOFJ9kEF8vaZXoJD27R7YzAzbPUSfBDWwpldIa2XYFJQC2dmBrRegosh7V7MrAhp/QSLgtopMdJLz/rLScGkoHYyuNgDFA9ppwMQLKidBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAU8Aeok41umaauigAAAABJRU5ErkJggg==",
+     "recibe_grado": "Dra.",
+     "recibe_nombre": "Inés Larrañaga",
+     "recibe_dependencia": "Fiscalía Letrada Departamental",
+     "recibe_aclaracion": "I. Larrañaga",
+     "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAACtElEQVR42u3dy1EdSxBF0esBfmAK/vsDU4IB0J+qPpm5VoSGL9TUZ3eC9K5eLwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOCSt/ePz++/rMHstQCCozQpTn+tgUgDkWHqHihrAJQI07Rv9f/zNYo08GiYrgSs+xqINBAZpq6BsgZAfJxWR61LnK+uHcDywFSP9B3PL9JAXJyrB+rOl4tIA5GBrhiouyd/gQYi41wtUqt+LCPSwK0xWRm+xFCtfj6BBmInveRI73guUzQQPeUlRnrn8wg0ED/hJfzv4U/8/qZooMR0d+SDh3b86rrOgOm5dKQnrDVgei4V68nrDZieseaAac66AyY5rD1girP+gAkOewCY3rAPgMnNXgCmNuwHYGKzJ4AQYG8AEcDegAAIgD0CXHzsFTxxcSb/K9XYr9/uhLNGzAE8eyB3fSymCzM30is+frXax7oizrGfYeySzIt06pl1BtkS57TL0OlHMRw/h8nRFWmivr1M+XGIC+E7uTN7v+o8OY9E/ewv6bLa0XmRrvA12FHaxfnIpbWbzqlI49AD7hne7OCu4cAA7hwOCrh77h4OCbh7OCCAO8hNh8NKgHs45k1Y4e/nenODu1g+qF0/NMWBAFO0MAdG2hsbTNHj4nz29/e2Bkbfy9QJdvezeFODKVqYQ59LnMEULc4nn9EbGgS6/R31ObGmZzBFF4izN6fpGUzR4hy5MeIMIh0V5opf2KrnF2gQ6C0P3DXOqyItziDSj0zIXf89uhWBdtyhbgtaBNrb0/QMOhAYaZsjzmCK5rEX0ur/DhBoFkZanAECIy3OAAGR/hlgcQYIi/SUPzAFKB9pKwQQGGqrAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATXwBs9Pf+bXKWyMAAAAASUVORK5CYII=",
+     "aceptado": true,
+     "observaciones": null
+    }
+   }
+  ]
+ },
+ {
+  "nro_referencia": "B00000003",
+  "departamento": "Maldonado",
+  "estado": "cerrada",
+  "creado_en": "2026-12-01T03:07:57.940080+00:00",
+  "cerrado_en": "2026-12-01T03:08:04.478742+00:00",
+  "borrador": {
+   "nro_caso": "2026-11877",
+   "nro_sgsp": "40912045",
+   "fecha": "2026-11-20",
+   "hora": "07:10:00",
+   "unidad_solicitante": "Seccional 1ª - Jefatura de Maldonado",
+   "direccion": "Av. Gorlero esq. Calle 21, Punta del Este, Maldonado",
+   "observaciones": "Hurto con daño en local comercial (joyería). Vidriera frontal rota. Se constató forzamiento de la reja lateral. Cámaras del comercio a disposición de la Fiscalía. DATOS FICTICIOS - EJEMPLO ACADÉMICO.",
+   "custodio_grado": "Sargento",
+   "custodio_nombre": "Federico Lemos",
+   "custodio_ci": "43021186",
+   "custodio_aclaracion": "F. Lemos",
+   "custodio_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADLklEQVR42u3dy1ErMRCGUWdAHoRC/vnAloULyh5p9Hf3OVWsLpeHHt+IAduPBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABTz8fn1/ezNyED9PW00moXZ5EK//WyEmsXZ5EK//Wy0Ck7mO+8D5Mb5v3+jwIS+MvFGDrLjfOVQRqE4X/0/QEac7eXGcTax0CPO9vKQQJtYqBlnkW4YZ5MKfeLswNUwziIN9jLhk2piocc+tpdNKhC+5+zlgImttGCA53vNXnbVNbEwaB87RTc7PQs09ImzvWxigfC9ZS83Oj2bWLhnT9nHrrzlFhOIs0g7PZtYGBHnk/1I/jrahPLEfW9PUI7927MhLfdy18l9NcpCjTjX/Sm85T5Ou/qufr6AVW9SgNsaOS0Zs3/Trr6rng7xyiQJNZXinLQu73yAzCuvCuP0fDDSu4Iq1IhzVlNG7cX0CX7nNdPuvpctGQjzPZEetfeSv9HUe8UiTcpemHb4G7fnKl2F034JINScXPvTDoBj41zpSpy4WEWaOw8jEzsjzog0cT8RdlhPV7+PkftKSDIXI7Mj3HX9rPrLLHFGpM3dsTf7QpyFwy0PDkbZWP89FqPHzEIRafbH2ciuG3NxRqTNi/kJjPTIQbE8XBzNhSi7SAo0Ii3OgEjzWpyNCCASxh0QC/zkAoi0OAPCgTEGBMT4AtSMSLXQiTOwNCQVXnps8sstAU7R8WFOD6BAAy2jUv3JgcQZaBmXK6+mnjaGVhPQJtDvBDct0k7PQLvIXAltSqTFGWgXmxWBFWhgZKB3B2fV50m5PWP1AC2is/pznAqlOAOtIr3jY5+4H+30DLSK9M6Qngq0lQIcDfSKEN1xyq12/xzgeFRP/PJRnAGRDorzHQEVaKBFpE89mKTLfW6ALbE9+Ui/3YG2GoD4SD+LVcqzznX5W2uAS5FOfUrQDo9WBNgS6bSv89THAIgJdfLX6PQMEBppcQYoHmlxBjgU6YovqwUwJtC/A1zp1cMBRkVanAGKhNoIAQSF2mgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAVz+fSDj+N40zJgAAAABJRU5ErkJggg==",
+   "participantes": [
+    {
+     "rol": "fijacion",
+     "grado": "Sargento",
+     "nombre": "Federico Lemos",
+     "ci": "4302118",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADNUlEQVR42u3dQVLjQAwF0NyAe3AU7n8f2LBMYRLb3V/Se1WzGxK7Lf0owXQeDwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPj18fn1/dc/KwQQFsyCGiA8mIU0wMZgfuVnrCTAxmA+egyrCnBTOJ99LCsLEBDMQhrvMCE4mIU0U0I5Maj1m3B++3msPF2DOaHO9ZpgVjSMDuaUvjIMDSg8r+xwXdDu6jHhbGq+7DhcETr3yI5eE86mZkWEYA6cavWVcFZMCOfAkNZPTYov8bhcJboG86pe1E/CWUgjmAN7Uh8J59uP0xWjezjf0ZvCWTi3naLdkiScK/eo+hXOLUPa/tX6ovoxqVlF2C6gfdGAvki7ru8cmzpVhO1C+iiEhbS+qHCM6rNBIVY/hxXhfMX/RTivGCAMD8K57Xn4Nhg9UfF3MT5+E87tz+dsUWsI4ZwY0q5wwNvyqVPeHfeHnnksjSGcDV/Fi8DWnVnn5Su79KZrpQC2hnT3Qky6P1TTC2cahfPKW8a8VV3z9lbzC2caBEb1bQurhrQXRv3p2rj4/yqA6ht/p79rWfmCKASEM00LwC+r7gtpn/3jehBzR8H0Qky6P1QoCGgaXXx/MLHuIw+hoD9RAEuCxV8RCQeOr4GV0IDLpz/hLKSx9ix+dX7nXmpFKCQwPbOw8QSzWnGe1pzgV2fhLLwqnZtf0KLZUDMFgjnhG7FVnkaDcbWT+u0e+lOTKQBG18+ZO41WHZtK01xwOtwmHL99UFhanFaCqUGStAe3cEYBoJ4uOmZ7cWN6RkgHH6tvs8G0Q7m6Sq6t5C1x9SamZ0aH9N17zghoFABCOqz+r/xMWxWZnmFZSE/Yz+LM+QpnFAGjQ3rHhmDV33FgemZYSHffcCj5LxMxPUPUNL37OZ89v50cMT0zfppO2YXONruYnjFNB9a+cEY4Y5oOr33BjIDGNK3uEc6QOU2bVBHOEBbUPt+lZKFbEaqH9Cv3Eqt7TM+wKajdtkaL4rYSTAtqKwYQFtRWCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYIofVlxUIqs2kMIAAAAASUVORK5CYII="
+    },
+    {
+     "rol": "fotografo",
+     "grado": "Agente",
+     "nombre": "Valeria Cardozo",
+     "ci": "5544120",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADeklEQVR42u3dS3LbMBAFQN/A9/BRcv/7OCtvXIrCDwi8GXRXeZPEkQgMHocURX58AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHDZ59ef758fowEQFsy/f4wOQGA4C2mAoHB+9+cALAjoK38PwIJwFtIAiwN6ZJgDMKl7fvXvhTRASPcspAFCu+dRvwvAA92zkAYI7p4rhrTruYFtuudKweebkcB23fP/AjA9nIU00LZ7Tg/Cd68vpIH23fOVoJ4RiEdeT0gD7bvntKA+8xpCGtguoM8E9uqjBAENbBvOR8J6VTgLaUBATzq9cOf/EtLA8jBMfV+rvzTjfDSge34gGJ8IeSENbNs9jwzGkdsooKFZ8FX4mnPXHUnSh41AaDinn+Pt2O3PulxPUBdcnEZCOFe5D0XV8U0KaGveoS3F5j6146pcm0fHccY2usFSow7KyOw196mHxR3q8t36WrF91nujw1yjs2c4pwVI9VpMufGSxswpD5qE8xOH30eDqmMNJm6j9e60B8UDelRI7xzOyadtrPXmh2Umtnc43/1ddWTHQVBIm9z8+Zy1gNWGkEY3zaLTFGfrxSwIaYJC3Kj06J6PzrNgtjPHHpjFC86RlJrB5BLWPZ8JaaOubhDSLF5ogtkaxgSjC0L9IKAtMLCGTTDGHjt5TLBxBzt6TLAxx87+ds2qW92ccIaAmnLJpoAeWjwCGmt4TjirZSHdas+uoKlSW1duG6CuBfSpPbsxxhq+v76urEOzsWl3V+WBqrpnKtbYqFvXusPmhh1e0pOYhTMd1/CoB0cI6c2C5OxkpmyLIqTKGh5Vp0J6sy767mFXwntWfCSH9Mo6tU4KB/SdyVsx6ToDqgV02lPMzWCRkB5ROLO2xWEbVUM68XSgGQwO6JEh9/SkC2Yqh7QP1Dc4RBoRZk8G3eyvwaog0tbxq7pMrFnraEGorf5Ud9Zz/1QN6SFdoXatp0mhlnS5zZOXEKkWKoe0Edqwi04rhqd2OKqEyiFtZDbsolMLYeS3pFQHUK6L7nrDIuEMlO6iu97yUzgDpUO60imAihfxA1wK38pPNfnX+/WBClA2pKt/KnzmvtLCGSgf0nY6AIGh1nGnY7YBAkPaqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANPAXyi9PnKOFbm8AAAAASUVORK5CYII="
+    },
+    {
+     "rol": "planimetrico",
+     "grado": "Cabo",
+     "nombre": "Martín Cabrera",
+     "ci": "5565325",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADMElEQVR42u3c0XEqMQwFUDpIHymF/vtJGlgY8Hql6/U5M/nKG8CydG3IPB4PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACg08/v8+/oR2UAAsNZUAOEh7OABmgO529/D0BDOL/6tyoHH74VVRVm9NPMMIftg1lYUxXObtFwMpyFNRVBq8fgTTiPhrdqMitk9RTbZ823i3bLpuoGrIf0zta5cnbBwpqrb796RzAL6EmLVVhm95W+Ec6GqKHwWlJfCWleZYSiNBTCJgjolfoVmXDr27MN0Vdu0djXxW4jQlpfuUUjA4KLYnP0lZ7RL/Yy+BZik/SVW7SAVo3gotgofaVf9Auhtw+bZdj0jBxSlOCmNnDr95SAxt7d+NSyaYbNoMshhTHs3GS/9IyeEc5eJ6GDZuDlkMIYOF7sUcI+6RmHusI4THjk/g9Qw2+uFcaw6aPQvfHVAWZaQHvNBix4X4S0eVYYJ65w9loxy04um5oVdqv9DUP/mGMnl40VzkIac7xnYWyucN59HebX7dkGc8ubp5A2vwrjoBHOQhqzu+fJZZOFszWaW4VxEgvnm9dYSJtZAW1NAsua9ZXa7nNyGSh1FdJ6ysllbQbJ+jGnGs761FId1FNhnM4YJLUwn5rMOtVw5Xqoib5SGKe0XlEXc6mxrBm1Uxu189bMaW2I9JW+QmFWX/vRd0NUrMMQ5fVVVy+4JDrthfSHw1jR5IYoq1YpvXDmeYUzlzRI9WB8OowVz69r+uvV1Q8jz3v03L4dkEtCumMwEpreIOXUbLQXzryO0WDuvOVz45BOaMLRx7nygNApvbU72wsjr2XkMYQz7SE9+lizbkkVIW2QcgJ6dshWhPsVt3kM1LQT/9vHmdnMswdLd/SF9BX9cPR4broI/ubPr92e1wrpqr9pCGcMasNQnH17a9fm70H3uxjBDBM/+qgKaQOaE9JVe2HPYdGPWlSsJwztAwgJ4RxS/3f7omIgJASCQxJIDQuVyAppFQIICmrVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEr8Ay2iXrA+vtJyAAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "coleccion",
+     "grado": "Cabo",
+     "nombre": "Martín Sosa",
+     "ci": "4677013",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADWUlEQVR42u3dQW7rOBBFUe8g+8hSsv/9JKMAGcWWLJFVr84BetLdwDe/yStKcejHAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAevv4/Pr++0/y2BLHCAwIc1rA/hufSANt49U9YunjAwYF+tm/Txhb0hiBAXE+E7ju4xNpoG28zvy/3ccn0oCALRrfmb8PkQZaxLljwM6+ToEG2u0uOwXs3dco0oCAFR2fSAPtds8dAnbV6/I8GhCwghcfkQYErOjFR6SByIDtitidf/6ISLsCQeYafHa+xYrzL+4OaHykHU4CWbvnVyN992FFq5oS3TAnSEH+HezqSK9uSXTHHPUHebvns3/uFT3YMbYRHRNpyNo9r+5BpR9MijTQZvd8Z/Aqf7wvPtSWFMzaPR95hFA5hCINjFhTXb+mSqSBMWup6+OD+E95WGJgLXkPDAqibl2tIe+FQTE2zJVDbe3UnUMCHb4zomagq8wZ81igYyLd8SfE1Alepbli7hJ15en6OUvqbRAq/Bq1+UrMLvrZhDbpqfgrxzYTxO+ij0xmk9+ce/U9v3OeCDNjdtHvnpZlMZhvq3bRosyoSF915qwF4o7t7kibb4wK9NWBt3jMsxVz1dxi1K3n1Y9JRNv8unK+mT+Mu/3c/cMbC21WoM+E1pxh5CLa+WWSFtzMOB+NtLnCyMVU8etwvHs5d2bvRtqFnPhAv/pllNVfL1m756N3V+YF0ZH+neAOsaFSnF+NtHeCEZF2DCRV3xNhRqSLT36L03sBFpvXuuUCab4ALiaF71yqj8tjBiA20p0/lSDOwKFYdA/zf/9dnAG76A1x7hJCn54AYnfRZwJXIYY+cwzE7qLfjZvv6gPsoi8M2NVx2/2LIMIMlN9Fn43y7sPrPc4AonfRO8K8MtLCDLTbRVe65d9xnCdAyYhV21XuPBAfoFTEKh+5Ks7A2F10+nGr4gy0jFj6caviDLTcRaefhy3OQMuIdT3uM+nuABDpiJ3l0dcrzkC7gE34RhNxBtpFrPsz2Y5HlwI8DVRKuLoe/g/w6PrVUleOT5yBlhGbcBEyA4C2jwOMDwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA5n4Acc5MmF+HnJMAAAAASUVORK5CYII="
+    },
+    {
+     "rol": "embalaje",
+     "grado": "Agente",
+     "nombre": "Lucía Barreto",
+     "ci": "5129874",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADBUlEQVR42u3dUU7DMBAE0NyAe3AU7n8fkPisEOA2tse770n8QhLPTtOSpNcFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAm/vH5+PP44KwKYCHvlxBAE2lrCiBggt5ZHf68hj7swGNxbz3X/LKmD2FDUhr95CiNnzkSDhZ7JCiPn7OfdKWjgiFl4IUc7mg+AFF0DMnpIWkOBFFkCUs5IWkODFFUDMn5L26m074cgTD/OhnJ1FX24gIDfPsiggbbfZdamckGVZFI522+6ZIpySYTkUjpjtX7EP/y1fJc1opqrMCAp6yz68evOA4SAhu466cJTbl1eKVkmTMH/y561VycDfUbAKGpmgdThmnKne+TsNJLJA63DMuth/RuFLohl0JGhXEsm3y/o8GutP+3Dc9Q8916Zi/vDWKqAEV14WZ1AVtKNB63CMFO6Oa5YNq/kjsCR2LFLXcKTflm1olTPh5SAgOSW9e9tMjYIm8KzN553718XwYn0blsBIWczcJqtjiLGuFiPogToCYpixphYi8MsehaNXhlDOTBysWc99EBAljXI2UEHPfxAQmcL6WYjA5zUIh2xh3SzGwuc1PHO7shUy7Fgv5bxowdNuVcbQY51alvNvxetbpA1/xf06/VvlzV7jYVHOcldljatk2OwZkqFgWyH5q1DO6ftn/gwHlDtr+2vbTyg+xaycoVxJjGxv4v45a1bOULKk07/dRjErZ2iZ0cRn1ChnwYf2Z9OJz6hRzMIOcnvde7/Aji+3MP9CDiXzm/iMGmfNhYJtcaiS5wrlPHPfzL5ihhYlvfIr3O7+bNv8K2coXdKr/t4r+2b2FTO0K+mdLwbP3gBj/p1VQPnMp12r7MFiBcLqaKCkz58rxQwo6fCTHsUMKGnvSAGyS9rZKUBgSStngIUl/eyjQB1JgM0l7Z9uAAEl7YoIgEOL2tECCCtpRwgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+PYFj8IlZDrYKPoAAAAASUVORK5CYII="
+    },
+    {
+     "rol": "etiquetado",
+     "grado": "Oficial Principal",
+     "nombre": "Pablo Núñez",
+     "ci": "6248922",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADFUlEQVR42u3d21HjQBAFUGdAHoRC/vlAAlBY0jzudJ9TtX+7bKkfVyPbZV4vAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAJj4+v75/+6MyAGHBLKQBgoNZSAOEhPN/f0/lWD2DYCku/BtVZPaTmyphKS4sggViVTibsf39UYmAZXjy81SXEfPoIJCfFapzUME1jhnBLKQ90VgKj0EcMoeCISuc9WJS8Wc3VqWZdUgwZ2v7s/qgx6E3ADy9Cel1Pdr9RI5TNJseib3nUWd3vezhFE2RUB45G8Ig53D1dB6Eu1M0RYLZYSB3ZwW1UzSB4ewwYF9nBbXuWBxuLJzDgF3tNmvuysSHs4Cxp/rqzoxwdhhovqMyxOJQYEEsct391FvFpUDvzFn9m6/+WhwOvbFa4rp7qbeKS4GemTM3YBRXrwS007PZtPRYXiFtF+WI4lKkR2asxw1Yjw2HcHYdeuw6DAh641ockPRXcWnQEzOmxwworOI6WVlgPdZjIU3DITdftXssRxTX4ro+NZAjhkdx1d4pWkCb5fDiKrDFdZ2uXY6EF1eR5y1dt/p2nadu1+xXaCnu8bXpWM+Oc9T9piRDBHVMPd6pjzr2uXaB9PfeSFgvfSy5dr8tWUh7WsAdMeRaR56yzZHPBUNEeHW7PsHcM8j0GiFtyYS0a4Hrg7nrxjDq/7dkgs3cIKQHB/OIBbFkAs7cIKQnh/PTzyVbsoygS++D9xdwCrqwCHeC2pIJPeGMkF7483wu2QwJZ5i8YE9/jnCuM0duHhA0yCMXQTALaeEMg5Zr5iJYLi93CGe4OdgWgbSZMJO0XzAvPTDjaUw4w8Uh94Ydp4S0mURQC2cuzpBwhsUhrTqkhKa5BAgNTwENEBiewhkgMESFM8DAMBXQAMVP0cIZIDSkhTNAYEA7PQMEhrRwBggNaQENEBjQwhkgMKSFM0BgSPseGICNAf3ud4+rGsCmkPYNigCHhbQqAQSGtOoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPDQDzW6RpCV2mTiAAAAAElFTkSuQmCC"
+    }
+   ],
+   "personas": [
+    {
+     "rol": "victima",
+     "nombre": "Laura Castro",
+     "ci": "4944856"
+    },
+    {
+     "rol": "testigo",
+     "nombre": "Sebastián Torres",
+     "ci": "5610640"
+    },
+    {
+     "rol": "denunciante",
+     "nombre": "Natalia Vega",
+     "ci": "4331406"
+    }
+   ],
+   "evidencias": [
+    {
+     "cantidad": 12,
+     "descripcion": "Fragmentos de vidrio de la vidriera frontal, embalados en caja de cartón rígida"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Barreta de hierro de 60 cm abandonada en la vereda, con restos de pintura gris"
+    },
+    {
+     "cantidad": 2,
+     "descripcion": "Guantes de tela color negro hallados en el contenedor de la esquina"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Pendrive con copia de las grabaciones de cámaras del local (22:00 a 06:00)"
+    },
+    {
+     "cantidad": 3,
+     "descripcion": "Moldes de huellas de calzado levantadas en tierra del cantero lateral"
+    }
+   ]
+  },
+  "traspasos": [
+   {
+    "creado_en": "2026-12-01T03:08:07.858424+00:00",
+    "entrada": {
+     "tipo": "funcionarios",
+     "laboratorio": null,
+     "fecha": "2026-11-20",
+     "hora": "12:00:00",
+     "entrega_grado": "Sargento",
+     "entrega_nombre": "Federico Lemos",
+     "entrega_dependencia": "Policía Científica Maldonado",
+     "entrega_aclaracion": "F. Lemos",
+     "entrega_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADY0lEQVR42u3dQW7bMBQE0Nwg9+hRev/7pNusGseixD/D94CuWtjA52hKWk708QEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAk+//z9+v7HRACGFbOiBggoZ0VNdehNg6Ry/qm4TY3K3YjpMDmrV/8dxB8TTYrUU54cU1XOjom0lLOSpvqoqKBJL2c5Jjrwwk17QcsxLhAYnj0Z5oiLRMCZeNpT0rhQhJvwzMkxLhgYmjUZxoVDzRrv+srlne8nwyhoKsv5ifVveQ9Q0mwp5zvX/4lsufGNkia2nH9T4qm5kmEUNDXlfPcOdEem5BglTVU531XSu/Ikx3KtpKkM8aoLYWeOXMy9mT5+bYXbul19rQn5kePuYj56fQXbmq36qMRmg1Xl/L+/d8Fz3Fpdvdkox6woZ2trANZoQUlPzYscZ5aziRiY9Vmwq0k4csqxLNuhURvo9Bs2CkCWlTTVa5J+N10RyLIhUr8WyXfRlbQsO4Yg0LKMLAu2+WOW5o/BmruZYu4GjHmbrXmzaNCmIdBmjN4wbMWBWesLDN1szRuztfNAoM1dR2ABlATmrxsshIUwR2tw4T0bMiDLFsT8iF+LxqeGyLKFeSv05sakjzoaH+0ky4J9KfACzYQsv7LufmMgNSWduBMR6DOz/Nt1dwokuqRfKeGJARLo847s776eUyCRi/buc/MmPXVaWs7I8tXXcQokavGuPnl6wi+9l5Izsrwid5NPgLLso45lrz3pRqaEdJf06nsgE0+Acqykl7/mrnAJ9TklfdcN6mlfY5UKJX3La+38iTGJ6Cnp72v6xLeHnAAZu7Cpx0WhPqOkn/pa54SClgIlffv/3jt+pFcSzinppjzJsJLecrR6arcj2GfkuvE9ZVhJbynnu8Mn2KSXps+dlfRLP/2XdmQUbBpKWoaFa8Tv0Gi6285515FyZltJp+1GBJv0XbQM82NRJ4ZdsEnfRft4jsrdiGDTsIuWYSrDLtikl7QMUxl2wSa9oGWYuLC3PPUCJb0y8zC+pNOfwIySVs7UlHTDk5exsVDOHFfSJkVaScsw9SVtOqSVtBwDOP0B8G5JmxDAsJI2FQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANb5B7HLfNj22m6tAAAAAElFTkSuQmCC",
+     "recibe_grado": "Cabo",
+     "recibe_nombre": "Andrea Pintos",
+     "recibe_dependencia": "Depósito de Evidencias Maldonado",
+     "recibe_aclaracion": "A. Pintos",
+     "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADk0lEQVR42u3d200rUQwF0HRAH5RC//1ABSBg7DnbnrUkvu7HlfzYcRJIXi8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACvL1/fH73ozoAYcEsqAEGhLOgBjgYzn8NcVUEaA7oK9e2SgIcDGdBTcqzPDOHcBbUHAxe74lgOQoG28JwKpTNHML5wvKpNhXBbOYQzk3LqOqZIZkQzmYObg5oCzPnej3xf5s5OBjOFmbWSwub+m/eGL+sT3hazc/Xa3dfTvbdvOF6tjDje7759WDzhutZSI9/QK4O05RnTOaN1qegG4fV0mQ+IFfNYNrLWWaN0nDu/v3kKVcd99e5Yv7S+mveaAnnyqGyNK7nO0I6ta9mjbIl6AhpS+N67g7p5AddBwHlw9/xmqClcT13z2lqP80a5ZfJ1cG3NK7nznmd9BkYZo2W5XlCQFuc3CDa9ClyZo2YoJ2yOJYm/wFvy8d7mjXahuO/L408NVTMWF+fpvbMrNE2GHe/ueiyEdBqhKG4eMVMD2eXjeBRJ9aEz9av/bE46qdWrBiGjd/J5ooWOmrFqtDZ9l1sFkfd1Cs8yDYVzyCol7qp2bpw3nQNGgKLY87M2apg9nqquVAJ9VK30Jc0tvxGggFQO0GjdqvCeXpIC5gZi7OhT+ZM/VrDeeMSaXp2ePrdcRxThQXxuRKum+5g9kzNnKnE6/rX8Gi2B/PKcP7u3wSLTGLZteCiyV2ebe95mDUhrYiavCKINr7nYdbU09Xgohm/PFvf8zBrc/Z3419IjxpM4ZxZ3yuLMeEYMBnZdd3419EjF0dA5y1P5Zftph4EpiK3rls/vmLcgArnvDpXLYRjQEhXhbNltSz63nD5pvXYvGXX99HBnDSoGpFX866epPTYvGXXWCaEDKtG5IT0Ha/zJfTavGUffzIh5LLRiPyQ3hiQZi631jIhZGg1Ij+kN/bezOVmi0wIuaI1ghP9N3MZB4BMCB5gjeBEYJq73JDWm5ArWiNwFOj1o//wJHVhNIK750IAzApp1TlwRWsEd4a0AJgZ0qpy4IrWCDpn5be/x23ucEULZxqf/v73R1VxRTc+ZUVIC2UoCmnLwp1BrVJYkps/mhKAopB22QAEPd386WmoigEcDmnhDDAgpFUHICyoVQMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOJ8AdFflnp+vBE7AAAAAElFTkSuQmCC",
+     "aceptado": false,
+     "observaciones": "Precinto de la caja de vidrios dañado. Se devuelve para reembalaje."
+    }
+   },
+   {
+    "creado_en": "2026-12-01T03:08:11.159197+00:00",
+    "entrada": {
+     "tipo": "funcionarios",
+     "laboratorio": null,
+     "fecha": "2026-11-20",
+     "hora": "15:45:00",
+     "entrega_grado": "Sargento",
+     "entrega_nombre": "Federico Lemos",
+     "entrega_dependencia": "Policía Científica Maldonado",
+     "entrega_aclaracion": "F. Lemos",
+     "entrega_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADRElEQVR42u3dQXLbMAwFUN8g98hRcv/7JBPvbVEyIILgezNdNU1d8uOLVlz78QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAODp6/vn9/+XlZABWYCCA2lA5UAOoPAwGk5ZkAOYWLoGU16O9lsOoEA5j3xfq7xPMcsBLs6Ty/nK97faPTMhB4xmxwoVu8rZnL2LWQ7kR0kXL0+b06uc5YCR7Lz7fatWbFhszFoDJgdEZ0dBFx4Um+NiLQcu7Pa/8EnGxngmJQe9b2fYf2VAkwu1HKxbyJ/sof1XCBQfFDlYu5T9wFhB03gv5GCfE7OCVgwsOCBysEY5d84gBtMeyMFy5SwDwmBTNj49O0EpZxlQ0hRfezlwwZYBJUHRE4sTlPWXAcGg8IVRDqx91OuqveeHwbTmcuCQVOSxePc8g2m9ZUEeipW0T3YymNbaY3N6Lvi4RstXSRtMa928MGRhXg5G3lf66N+gpBW0dZYFeUgu6chP9JExg2mNnaJlIbGkI76nJChoa6ykZSGwqOXLUBrIRgOJWXMgtGjWVknLAoLDHmt7VNJe72rOEB5rWqik/ccE84UAWVMlLQvwbhithvU8KunRr5UEBY0QWcvCpS4L1gGnPkPZrKS73DoxUyhpA9mmpLvd35YHPD01kC3y1O2HkLKAkvYMZKk8nXlt9erZlAWmDZULhoGMvG1x5W0sFTSGauJTzdWe4hrIe/K0QknLAqVOPjP+bgPZJ1Pd1lseaFvUZz7ZwUDKpIKGxNPQSDmf/RplsU/+PC44WdRZ5VytFJWztVfQLFnU2X929oB6SaKSdsGmfUlHFbtyVtBOz5B0q+KTn+ZnfHZal/8wsUvePBYILM6oost6Yx7ve6yklTPblHRm0UXd+1bObnUoaJR0wkBFvTHPyNfZWQVd7QIB4SV9922VV4/HLilp5YwhSg7yq/J1q0K+FDQUP7EbJqdo5QzFS9oKOUUrZ9jsRMXae371AwasOkBCSX/yUkvlDHDTSVg5A0wq6bOlq5gBJpe0lQIoVtRWBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmOUPlzlgMhSrc48AAAAASUVORK5CYII=",
+     "recibe_grado": "Cabo",
+     "recibe_nombre": "Andrea Pintos",
+     "recibe_dependencia": "Depósito de Evidencias Maldonado",
+     "recibe_aclaracion": "A. Pintos",
+     "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADn0lEQVR42u3dS04kQQwFQG7APTgK978PrJBYIAHd6Sr7OUJiNcxA2+mXWf2peXkBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKCb17f3j5++VAagYTgLaYDG4SykARoE9G/hrVoADcL5P9/D7CsmVYGB4Syk88NZX2F4QH//fpXLC2e9hcHh7BSdFc5//TPgxoG96u/RM5yFNAScnp2ic8NZbyHg9OwUnb8ZC2kYeno2xDt6rbcw9PRsiPM3YhswhAS0Ic68UtJbGBrOhjg7nG3AEBTQhjgrnG3AMHhwDXH/HgtoWHx6NsQ7NmH9zdisXe0uPD0bYldIzApn/Vx0ejbE+Ruwoc4KZv1cdno2xL2G0gY8P1Ar/x0hvez0bIizw1lv+550Hz0dC+nFAa3hWeEspO8L5ke+zKtwNsTNhlxvc57OqA5mIS2gNfzGARfQWZtq9Qt9+tpgUSRvCsJZbyf1Tk5w6zBpeF4wC+hrT8366vSs4Qbc5iuc9XVjsTU8d8D1NSuc9XVpOGr4mQE3yPcF6zPvLZ5WI4eqZUXW8LxwTg3pO9+PrK8LB9yGIZwNsnAW0E7PAnpZOCcN8rNPYSR+ZNq8LgtCIZ0VzkmDbG0KaAvNIMSFc8IgW5PqoqABQWQY/O5O0cQvNCGdFxICWkATFHhCOisgvN9XSBMWdNtDOu3xe3FTQBM24JtD2tuy1F5fhbPHIiA8JqGjXoZBSG8/vbljm4BWrNAF1imkqz4llr4RuX+IzFGo4EJ1u0Wq//stKwAFjY3N0wCDh6jyZjiewhEyAlo4G/LCGp+4P7BhtnHoq3D2mAt/3l+DOvVOZxPDULiooXAe+Ngf/Tmb7g+cMMzCxVWIggx7/Kdf+BPMPdeuUFFL4TysDqdDVDj3XcN6oZbCeVg91Pjavt1VZ30W0hbVsEFX3z1rWZ/VVDgPqov67lnTeq2uR3cVC6q+Pmq8Z6j1WW2PLUAvLtXXWX179O2KHui1U3RJcFhQNbVS310hrddO0cdCQHjUhrQNcFdI67VT9LFf2mKqDWnhnHUl5PQspAXH4NPYVy19aGTnaVq/BfTTC0941Ie0+u4Maf2+r4eRwWEx1ddahXaEtJ4jOFxycdG86DsjL+PArJwJdgCKQlo4AzQI6e8B7KoUoGlQC2eAASGtQgDNglpFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACDQJ9RAtiSsdmXlAAAAAElFTkSuQmCC",
+     "aceptado": true,
+     "observaciones": "Reembalado y precintado nuevamente (precinto Nº 004512)."
+    }
+   }
+  ]
+ },
+ {
+  "nro_referencia": "A00000004",
+  "departamento": "Canelones",
+  "estado": "cerrada",
+  "creado_en": "2026-12-01T03:08:13.979650+00:00",
+  "cerrado_en": "2026-12-01T03:08:20.633785+00:00",
+  "borrador": {
+   "nro_caso": "2026-30544",
+   "nro_sgsp": "40933871",
+   "fecha": "2026-11-22",
+   "hora": "22:55:00",
+   "unidad_solicitante": "Brigada de Tránsito - Jefatura de Canelones",
+   "direccion": "Ruta Interbalnearia km 38.500, Canelones",
+   "observaciones": "Siniestro de tránsito con resultado fatal. Colisión entre automóvil y motocicleta. Calzada mojada, visibilidad reducida. Se cortó el tránsito en ambas direcciones durante el relevamiento. DATOS FICTICIOS - EJEMPLO ACADÉMICO.",
+   "custodio_grado": "Oficial Ayudante",
+   "custodio_nombre": "Pablo Etchevarren",
+   "custodio_ci": "38114205",
+   "custodio_aclaracion": "P. Etchevarren",
+   "custodio_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADIklEQVR42u3dy3FjOQwFUGXgPByK88/HXnnjhfTkB5AAeE5V71z9IS8uSU17+vEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA1z4+v75/f1gN7mbo7w+rA0nDZfCIyE63g0HeaV/QQis3O7OS8evKPIqakVm58nWVDwd557gBZf7eR399xM/3TrFe+VpZZ/ygcu6eZ302nPEqXPHngC1DazW8mLJyEnE4RH8UIhk9s3vc/gntWeFenZOIXz/jPyRKSM9iPq6ofdwxN7yZf32ta7ZkfVa+3aKVf/ty3rGflfdeHvvk2yGb8Id26tUo510vrur7LYte8seWtKfJ/PBOeILKYZ0M6oZFBf1sQJX0rPB2P4TlsMZrWCcsCu7VhbYhc4qk+wtJBve+hnXBglL4z4bZGLc869uvnKNfw9Y/+WS7s1FK2g3PGs+af+Vc5ASNOkWVtAAr6FkvaNneXNKZ3wBhxRWHte53MbjzP7ey4skl7bbo9qyg5e5VPyjnzR95RP/81lqAHYi91sG3aDsADAkOxeK5U8yHfZyiKLDu/S4Fyvmwoj6hvIXZ2nu1MaqkpwTLkFh/5YzbtIJAWSln1pe3YcEh+f7s2HmETTE4KM0LBktBYy+UM0paIciRcoa5w2Vg7MmqUpY1FLTbmhwVLGU5w3C5PctR0WKWMxSfgh5Z0J3+jUWljNuPclbShcvZzuEWraCVtN8bzLtFGyolrZwxWMUL2g71Lemd+6ecUdBuzxQtaRlCSbs9c7GkV+6nckZBGy4K3qblh9GD5LCgc0kraNyiDRc3i1p+oFG4DZeS9vqCggH3V6KUtAMeioXct+DKWdSeyw9u0YFFrJzlLGrfZQiDk1TKBkvWorJmRTE4iplCJS1LGJqAYraqXMmN2zMEl7RSZsctWtYwOC8GQDGzo6TlDUPzpHwVM1VebVYOQ+MzZhZnTTlDQElbIVaVtNzBzRsOeLUBeLUBUKWkrQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADs9wMJcT8GJTZzGAAAAABJRU5ErkJggg==",
+   "participantes": [
+    {
+     "rol": "fijacion",
+     "grado": "Oficial Ayudante",
+     "nombre": "Pablo Etchevarren",
+     "ci": "3811420",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADfElEQVR42u3d223jQBAEQGXgPByK88/HTsCASGlJTfdWAfd3wFnzaC4lWvd4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABk+/r++f3vj8oADAxnIe1CCwwOZwuuj8CAxX629KqVHc56CSXhLKRzA/pogKscBCz2uwHA7IusoIbixRbS+RdZQQ2bLbYqZl1kj4S0vgoDShZbJfP3SkhjqcsWWz/7dkpQGyYNLz15qWjPXamQFtIaXrDYFrl3l/TVYGl6wclLSHednu2rwbLMZRdIId0b0EJaSFCy2IK6L5ztq5DW9KLlFtJ9AW1fhbSmFy22kO4LaPu6eUBrevetsf5mh7OAFtKaX35rrLfZAS2khbSwLj956Wl+OOqjkPZF48UnLz3MDkY9NISCunCp9K8nGPUQ/8da8WLrW3Yg6iGnQltl8pZb3/SQjYJaVXJOO/rW00Pd4XBQq0jGEulZTw91CMteuET61tNDXcKyFy6Qnglo/RPSBkPP9FD/9HDKsChIzmDoV8dFVrfUR0gXB7QhFtD6t1lIGww/rx76WdWlKKQbnrFODWjDLKBl0IYFOlKkpl8rTxwMwyyg9W/jgP6vWGe+nMmHbk4ceiiQzPLFIX02hAW0n10d9E4tBgR1+lUx/crt5JEf0HqnDktDuqn4DYOx6jWkfobgDsjFldKrY1NAv/M6kj9HENDygcImNA3GijucxJBuWPD0t2dWPKIrJQ2hgD75lkZCSHuLakYwvzInTs9OOlsNx7vPsB/9u2Zqz9ex8hFb4eyksOWV+6rAnRjSjXdASeF8JsCT7sqcogf9b9nNNV69HJPq1tbDlPf5V/2GsXA2iNveWl25HBPq19rDaY9LrrygC2enaOF803JM6aGAvu7CvHJmBLNTtCG58XV/qpbtPbzjUcln/4bTLrefwAzb3JquDJcdd+OV78ZRZ8acog3cvNq+ExjtPXz1u258gEfUKdrAZQSKcD5f05W/wWdPuP0Ubeg+Gyhnb7FV8FhIqx/Rp2gDPCukhfL1NVUlIk7Rhleg7FRTlSHmFG2As97y4LN3mnDLAAoCgIEBLZwBBoa0cAYYFtKCGWBAQHsiACA0pFUKYFhIqw4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7+QNelopqXc7q/wAAAABJRU5ErkJggg=="
+    },
+    {
+     "rol": "fotografo",
+     "grado": "Cabo",
+     "nombre": "Natalia Duarte",
+     "ci": "4790331",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADLUlEQVR42u3dwXHbQAwFUHXgPlyK++/Hvns0Y5Imdj/A92ZySuJEXOALpMTl6wUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACT4+v77f/Zr2eqa9TuCh4dwpwM4GsqAGTJpNgllQA9Hh1umyx50hK6SBVuH8V4AlBnPFz1YpQGw43/H30oM56XUCwvly+OwIrx2XIIQ0sDWg08Nr97VhIQ20CucV4ZX0oZ2QBpaGTWWQTgpnIQ20m54rQjr9q25CGmgzPd8Vrp2+gyykgTbT89Gw/f3vdr6LT0ADbabnMyE95fZqIQ20DpPp+14IaaDV9HwmrL3xAcJZiDi+gOlZSFtrwHTnOL96fxsGBIcmHRvSHjwAAoOwY+7pMGB6JjCgz4SvkAbTM4uO/ZXJWC1A2MSiIeeF9H9qS0ijIUOu/2nGeW/Ud+8UaIUQzpufAGJlZoR0xc+xOjw2nI/8nulZSO+exK0Omu+19rq05psT0lV1o0bQdBtC2nSkXtQJXCzy6pDWdL1C+t1arbosplYQzhtOWzVdv5De8cGyekE4LwxpzTYvpFf9P6wIArowpE1Ds4K6Wy3DqHCuCnsrhNpBMQeFvikIUzQKedEGOJoLUzQEBeGVa5C2kWTqFG1Pa+IK+EwhKlomTtEePkD0dHHlRgYrxIQp2hNiaDFZKFCeNkUfrW09sPgdMP0gJ+znLJyZXO8+fwkL407Bk/JUFAXJxJq/6wkxeqI4lBNDyOIjoLN7TEgvOO1ODWqLjpDOH4CE9MIDkRLSFhwB3WcnPSEdMK2bnqH/gLJiu129OzioLTLUDSmJWybQJKQtMNT1gh4W0hYXAqfonXfkpp5NjA9q4Qw9pui0LRN2542QFs4Q0RsJdyj+90YY2RBwCmMR4N7eSNyE6eyflwsbQ9oiQE2PpN10Zse88HdH4QxrQjp56wbh3CCkLQbUTMMdNkATzAEHvWLqBn12vL86vB4r6zQGHtdjjhYKCFwmYFIROTqgvwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKb7AQn2LnAm7QUyAAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "planimetrico",
+     "grado": "Sargento",
+     "nombre": "Gonzalo Viera",
+     "ci": "4011876",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADtklEQVR42u3dW24bMQwFUO8g+8hSsv/9JL9BgNjSWCPxcQ7QnzZoPRR5TWdS+/EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY8fH59f33l6oABAtmIQ2QIKCFNECAcB79MwA2hfOVAIfpl2KaCNYF9MzXoZmW/lJVzNPYHJgbtoazZsNMzfW/ueFlON8R5qqM7VlAs7GZVgc/dN6ehTTbm0FII6CFNIGbQLMhnM0MgZtAwyGgzQwHGinqv4cn1uz1Un/hbNh5elbuI5ybK7XXSC3+XdaEs/Pb399q72WYLZp/w/nZ77Nn+VB7jWSL1hcvQ0BInOtrIW17tkXrC2/sE7inhbRneVu0cPYkG7iffbtJIwnogqG68u8RDmf7WUhrIiGdIJjfGdR3B1w4nO1jIa2RBHSycL76joQrHpO5yv1qCoEooG/YlmbCevXWJRhi9LGQ1kRCOsHwnXif7s7BEOm6BbRGEtAJNqMTH6IgoOP1i+nRSAY7+MvWXTeSOgZD1GsW0sJZSCcIZ+fYe+kxUxrJYAvnlsEQ/VqFtIDWTMK57VlmuEYzpZE0k3BuF9BZrtHiI6AFtHBuFwzuC6CZigTt7Ft4VhmmqiGd9catkBZ47QN69j+JVH4vherX5TEjoIWzkLaN2qIFtMe8I4g6fsZfleuscvNWKjqQllu/AahdI48fAZ08oHXdeEg7Y7NlILwcM7hC2hnrVwHX7fFr9h4hXfXHHwWgxyegSR3U1X/8UUA7ADVmOKSdsdkqf3jVvl/msQlpj0n/lrlINzRsVs5bONuiA4eHGquxTVo426J9SnarbdX2XLu+PnBAQCt4gRqL0np93PkzFTWTYqevse25bq27nq0tWqHL1Vh8CmizpZk0lxoL6Q017362tuhNxe1y1/lkncVmvbo72wYhfeICu73N5anrtT3XnStna4sWzjde993Xb4DrzpWzna9H6prtfLZ3U2PPR0kZ4rpz5WznalIid1Y++I6fYXdnSM/WS53rbtHO9v25avts3/UDRiNt1OrcI6BVdn6e2r4kE8r7G27k61WwVkg72+szU/LiVgcIcTZt8ga0imqmqbuigiFWUKtUjVemtmeGg8DGnPdbH+Tfop0vtjUIuEWbNy6FtArBvUFr3tAkIKABhLSfaQcIHtLCGSDhFi2gAQKE9O8QdiMeIFhA+ykpgEQhrUIAwYJaRQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFvoBF+LIPBlqAgEAAAAASUVORK5CYII="
+    },
+    {
+     "rol": "coleccion",
+     "grado": "Agente",
+     "nombre": "Agustina Silvera",
+     "ci": "5367102",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADTElEQVR42u3dQVYqQQwFUHbgPlyK+98PjmWAUFSnXqruPeePvgebkLxOqzS3GwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB08vX9c3/nn4oBLApgQQ3QNJiFNEBhMH/62KpO+hyoCLHhXPF9dn/O7LGcqBIxzbnT9zOMzLpyVC2OuZxb8X0NI+9cRekJjgznFSH9SggbSP3/7GtVja032FXHMTKMBlI4w9HhXDEsI49veIUzHB/OFUMz+riGWDiDgL7wuD55TIOs90GDXnR8Mx7LQOt9KG/S3Qdp5qWsoRbOoEknhevsnzMa7n363muI7XnxUKX9LBvhDNsFTNKfxxlyfQ+258GQrtiUDLtwBo36T/g+Po/K+2gYeD1/22WIFMf2fHV/rbwTn87qfdV1dDArkE2iutec8JA9gVsNZ4VJ0v2kdZhwbjskCmZ7duJDOAdvLwonRJz8EM7Bl5aKJ6DVF+EcXAxFFB62aIRz8NArpIBWZ4SzjUOd1VmthTM2jrxm0rh62jxh43ijkarfiqx59bRwxsYxEM4VN/TRZUJajVHoF4L51f9XVz2N+tqii8J5xtfanoWIuqqrok8O6JmBron1tXqqqS16wVD65GmBknj1l3L8elvxlz+HTx9DEwvpK8J59fHra1t0zCB6C73lIzGcVz0Hfa2Ro7YkN6GySacdm3tu03KLrvgzuYQPSWXPkE6/XbC+tkXHHq8PQtg7oFe/XulXavraFh3fQD5KzCaddgw+lFcDt/qN96rtSwPbpledIKpuU6C3hXSbDUg4C+mU8LvyuPW2gG59ecreId3lDocCWuNGvUjCmc7bdIebcpkvW3SbS1GE9BXBl7rxmi9btHDmuG26y2ZuxmzREdsMVIV0l59tmzFb9HAoaxo6BnV1D7uHjCa9Vw2BpiE5pNPflj3yzkSzJqAFM1uF9GOfru7j9JMIDUJaKLNjUKf0c/rd8QgNacHMSUHd5UTi1dy0KQUzZiK3p4WzhryPNohKwtqQVp0DtwZnbIAGl0+CGSA4pFUJICioVQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgr19enmAycsNFMgAAAABJRU5ErkJggg=="
+    },
+    {
+     "rol": "embalaje",
+     "grado": "Cabo",
+     "nombre": "Lucía Fernández",
+     "ci": "1865419",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADTElEQVR42u3dS1LrMBAF0OyAfbAU9r8fGDGhyjiS9elWn1PF6PFSiXJ13U6c8HoBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAIh+fX9+/P1YDIFgx//2xOgABy1lJg4GGQGG7CqCVAgMNm8LW8++gmJU0G8pZScN1OdsrhChowcMeeX86tk9YWs4KGi9byD4bgjmz1OGEUpZ5Qk/PWUvaRmNEOVs1UpRzloK26XDApmRBZyhpkxF3mbAiHFnO0Uv6biPaqLJvNQgd0lMnEtd14/lGSDtKevbLDK23a9MaTOD4kPZesjS6qHtuS0kbTOD4kO4u6d7bsHkNJlBigugp4BElXeGyQUzPCGmI+9j7EsXJlw1iekY5pyvpUY/PpXeyDwLaWJTvfKXjyZcNYnrm8HLOFtK7kp752BS0gobtE2jGx7Hq49omaeUMyvlhUTsDQUGjnAs+Nl+udEZerAaKudj6WmPTMyhnJY2CRjmjqJUzTCkKK+LgiIImYEFYDSWNfYEQ4mzG9AzK2fOCgkYR4LlRzqAAlATWHgHEQdS6gwDiQGrNEUABdDDFeiOAOKDmuXzQ3kAAKXVQ3fUVr4YXbHQcWDvLOdpjsjcUnQBSJnNXRRyxpA0vh22SbB/JFUBTdIRybv0de4Nhp2re/ECRtBXv7j/W67tPDi3n/0rbxqbygbY1b6Py2fKHgX174KHl3FLgT4NleibbczliDyhnpgSn5YlfFR4hVNIZztR6M3+3b5Szcm6ahlcf4YVQQWco6J6SVrbFgzlqGugp4BHhE1yDQ7b79OQMVDIChWD2EzNyen1yv0e8ti05hpVMB4zsb8or6EVvqs0K3Ir/L8AKeseeXLXXZbtwSUc/hdx1bSlKekU5rx7IWFzYp5Vzy4YQYgV9QjkbOBR16FPHno2hnOtmfta0agggTEln/Sit0z+Zn5klOWN7SWcLnU3D09wqZ0K+FHDKKZtNQ09JP7kWX85YWtKCR6WCVrakKWlBpVJJK2fSvBQgqFQpaXkndUlbHaoMIvJOqgBbFSqVtBUCMIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADQ5Aer5UsWA75+oAAAAABJRU5ErkJggg=="
+    },
+    {
+     "rol": "etiquetado",
+     "grado": "Oficial Ayudante",
+     "nombre": "Marta Silva",
+     "ci": "1755815",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADKklEQVR42u3dQVLcMBBA0bkB9+Ao3P8+sIeiRrbUcrf6vaqsQpKJbH3Lghm/XgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVPXx+fX9+5dRAUgYZ6EGSB5nkQZIEOfR3wPgoTj/93Un3i04E4CScT4p0rZwgOPifEKg7bMD5WK1489lviCJNFA+zlUj3XGfHWgY5+qBPvUOATgozrMBqhKyO69TpIGyca4SshX77CINlIvzyYEWaaB0nLNHuuNeOyDO6UO28vWINBAa5ui4ZNoO6LjXDhSM8s6ozLxtfOVrjt5rF2lgSZh3x+Tdvz/6VuuM73L0bkOgZJhnI7wi1Lv32oUaKBmK2ehe/TNP7rcLNVDyVnvllkW2T6LziXjAYyvFCncMGcZDpIE/MXCByhVDoQZxNuGLXkiMCogzSSNtRECgcewAExzHEExuE1ugARMbxxKwehZpwGTGMQWsnhFpMIlx8QVMYFyAIXISVJoIJq+LMLQJ88pQ7/gwHBPXKhpaxjn6c4lNWlyM3ZIzGNGRwK4KfsaHnWIVvXuutVz1rf57u57sI2Ny9VhEHC/psoqu2KrWt+SjA5D56RNZViLRDy3N9DRqrKJ3tqr9LfnogzO7DObM/2fHXrU4U30V/e68Pq4r0fugWZ6AXGUFEv2THgJN1XPg7pPYW8T5bqh3BsmJfS/SvilMxCo6cqu0xd1glm/+nRToSreGnlfHrjvBu+fdzDla/rzO9OIrD+ZJ31yRJ2baMLMNGnF+OrdF+ogfT3L2MTsXI3+2v+PCT6Cbr/xh1bm9aivCu2IFr+3qGWbutma/zjw97MRwMYG8ka60VWauNhxMB5yOka76fQzztdFguiIj0jW3I83ZBoPpQCPSdX8k1tE8eDBdicHCz2Amf/u0IwS6YjATDaSDCwJNwsF0YMHCj6SDKdAACcMozgAJAynOAMGR7PxAAYB0kX7ys2gBRDo4zOIMsGCb4kpoxRlgQ6RXPx/RKAMERtooASQLtVEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIApP7CVIN6qybUDAAAAAElFTkSuQmCC"
+    }
+   ],
+   "personas": [
+    {
+     "rol": "victima",
+     "nombre": "Persona Ficticia Dos",
+     "ci": "23456789"
+    }
+   ],
+   "evidencias": [
+    {
+     "cantidad": 1,
+     "descripcion": "Casco de motociclista color rojo con fisura en zona frontal"
+    },
+    {
+     "cantidad": 14,
+     "descripcion": "Fragmentos de óptica delantera de automóvil (plástico transparente)"
+    },
+    {
+     "cantidad": 9,
+     "descripcion": "Fragmentos de carenado de motocicleta color rojo"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Espejo retrovisor izquierdo de automóvil color gris"
+    },
+    {
+     "cantidad": 2,
+     "descripcion": "Muestras de pintura gris transferida, levantadas del tanque de la motocicleta"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Muestra de líquido de frenos derramado sobre la calzada"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Llanta delantera de motocicleta deformada"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Teléfono celular de la víctima, color azul"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Billetera de cuero negro con documentación"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Mochila color negro con prendas de vestir"
+    },
+    {
+     "cantidad": 3,
+     "descripcion": "Hisopos con muestra de sustancia pardo rojiza levantada de la banquina"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Tarjeta de memoria de cámara de tablero del automóvil"
+    },
+    {
+     "cantidad": 2,
+     "descripcion": "Lámparas de faro delantero (para análisis de filamento)"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Placa de matrícula trasera de motocicleta desprendida"
+    }
+   ]
+  },
+  "traspasos": [
+   {
+    "creado_en": "2026-12-01T03:08:23.996213+00:00",
+    "entrada": {
+     "tipo": "funcionarios",
+     "laboratorio": null,
+     "fecha": "2026-11-23",
+     "hora": "02:30:00",
+     "entrega_grado": "Oficial Ayudante",
+     "entrega_nombre": "Pablo Etchevarren",
+     "entrega_dependencia": "Policía Científica Canelones",
+     "entrega_aclaracion": "P. Etchevarren",
+     "entrega_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADBUlEQVR42u3d63XjIBSFUXWQPlKK++8naUB+CF3wAfZea/5lHAvEZ+QZW8cBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABU+vl9/J39MTIAgXEWaoDwOIs0wJcD/S7eRgsgIM4tPwfAwDiLNMCX4twSaJEGCNk920UDBMdZpAGC4yzSABMFWqQBQuIs0gDBcX4WabEGCNrpXvmouIgDPAnnyN8l0oAAh8VQpAFhnjiCIg3YNU9yLGYWWC7OKx2TGQaWiPOqx2amAXEWaAABc4yAcC1yrGYdEC0vRgCC5QUJEGfHDSBUdtGAODt+ADtIYwBg92gcwAKf61N4oiTSsGWc0xe8IM05Hr7jGgrj3PPGqa2Pa3HPOS5uRACNi6X3TqfyBcDCrh2bEcF0txgoinNlDKu/NN+C7jO3I6+cWp8vWMCFUXy34K9GwUKuD2LvSH/yWCINhbGtvmx+FwaXw2OvXHr8W8HV3bwZRJwLd8MVi9udrcdHulc0716pmWfEuTjSFTEV5/6RTg6t+Wb7RTrq0jnlOTPu/Bn91giI88VQG/X9duJeoCHsJBdnkU74YJONAuIMx/gPnLT8t0DnPVPsYpykfOstD5FGmJ2cWAMffVWB0UOcIXjdGJGAULmUBM7Wj9EI2kk6wQBrKPhS34kFWEveDnBCgfVES6idUIA1JdJOJJhgbRkJoXMSgSZowkoTYvcMYrdVE2YMtGUEgrfFZyBmOUC7Z7AR2rIJMwXa8gHh22rDln6wds9gQ7T1hm2GQFs2YFO05YYt9aDtnsHa04PAgxdnsP40QaCB8DWoB0GDYDJAE86ehwkpvjW8OMMagX61Jnt+xbEmdIhr6ySZDMiO9OhbzenBzUhWTJTbV8H6kb66tjXhZixfTYKbusI+kb7y98S5c6QrJkmgYd+4V20SDWphVIUZNMXbnQMjffexjTLYTYtzcaSNDJC28QOgY6SNDkBgqI0IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASf4B/0gcWPy0SwoAAAAASUVORK5CYII=",
+     "recibe_grado": "Sargento",
+     "recibe_nombre": "Mariela Correa",
+     "recibe_dependencia": "Depósito de Evidencias Canelones",
+     "recibe_aclaracion": "M. Correa",
+     "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAAClUlEQVR42u3dwVXDMBBAQXdAH5RC//3AnUMSS1prdzXzHseE2JJ+hAHnugAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKCsr++f3/9fzgpAoii/+nLGABLGeTTYIg+wIMyrA25XDjAR5yd33EINsDjOs8H+9DFGCTg+zl3fNABKB9obCIA4izRA9TiLNHBsnCvFTqABu2evHUDgRBqgUdgEGmgb5w5hE2nA7rnAMRldQJwdF9A1IjvuNdE9YgINhIU5MtQn/HOHXTQQHubVMT3pP+9EGhgO8+hjxVmggU1hjgj1qfesEGk47DLE6GOjXp84f3b8Zjg0DnPGX/C9+j5ubm8XDeK84eOYfIafXTQcF+eVO9jsl2XsooESce76k4CRtosGccYuGhBn7KJBnLGLhpnImHAWJ+YBicMs1BYl5gLJw2ziWZCYEyS8lCHSFiPmBRvjPPJY59K5wNxgMpaRdz9z/i1AzBFuRDf6OrJIW3ycO0/8nio40E/v4C06rNP688UfExR7Rzs90GYeo+vTZhC7ScdL4UhnCOHI9xNp0bJ7pv0lgt271pnnFunEE88bEdQN9arnEmnxsnumdaRXPFfk5QyRFmnHBgvDHxF3kRYyxwQPXUaJfj1GSMwcE9Zj4g8jNjqC5ljgTbCtJ5EufxxGFLTBIDgG0AcMggkE+9eXNSZ0Ag0iTYdBMGlAHwyCOIM+iLRBMFFAH7gxCJkGwgQBa9AgJLyxt4kBNnG8ifSO2yyaDFCzD85U8VDfvYOXEYE6bXCWGobaYEOPNjg7h8TeWQNIFG1nBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA6w8fMsNTB7ltlQAAAABJRU5ErkJggg==",
+     "aceptado": true,
+     "observaciones": null
+    }
+   },
+   {
+    "creado_en": "2026-12-01T03:08:27.354392+00:00",
+    "entrada": {
+     "tipo": "funcionarios",
+     "laboratorio": null,
+     "fecha": "2026-11-23",
+     "hora": "11:00:00",
+     "entrega_grado": "Sargento",
+     "entrega_nombre": "Mariela Correa",
+     "entrega_dependencia": "Depósito de Evidencias Canelones",
+     "entrega_aclaracion": "M. Correa",
+     "entrega_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADoUlEQVR42u3dW1IjMQwF0OyAfbAU9r8f+OeVftiOrnxO1XzBpNKWdNvuwMzjAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMBdb+8fn9//WBWAguEspAEKh7OQBigSzke/BsDCgL7ydbh6SrMqcCOchTQzglk/waBwFtLMDGj9BIMD2lDVCr2qjx98vgE3h2dmqAv6tTvSSrvbI6+hD2BQON8dKkfdOo8LjrzOyOCffdMHAT3w8YiQHnfyOLuOR75/ZPiv6EezGRwghv91jyme1UGdxq332V3x2d3tle9f2ZNmM+CN2qGtu0OP3oGp1f15mHFSOfr3Rz0WUeOmAe0Yvf4OPXrNR4R6t/rOmIUKtbaLDr/+M294xR3e7nlNGDx7rd1uxJWuZfaa7zqbsT175Tlnm2NEUBPMCMerz1Q71bjqdcxa693mMr5XZ+yKdw3pxOu9EsAdA9opr384x17zjJ3SjiGdfq07/mq6gBbOLUJ6y+OFpm993Z7H9v2wt+U1zvxQQkAbdjVz7as3lw+EtJ9cEdCuvcepX0g3XDg/+51XW0Ocf2MVyhMXVTgZdu/XGowKaAlrYQ16kxuVwc4/+aifkDboTW9Wapa5FubthSHtQybD7n1aCztnQe1uvvHAq1nmmpi3YiGdMOSaRUCrmXmzm9YwkXUURmqmZhsEtWa2IzPoe9dM3RRGswho81Z0Q6RCmubUzl518gZL7dSMpiEtnLMHS+3yelzNNI1wFtAUXSc1E9LC2bDjxErigHnu3CMU1S/31KoamkY4C2gENElFE859Bk0ds/pfvTSNcN5k2NQxbw7UzMBrEAHNiYBeuYZqZuDtnjcISbXMC2n1MvAGerOAVoGckFYzAy+gNwhKtcwMaTVr1iwGWkgb9B4hrWYGXnNsENButpkhrWYG3kA3OvUY9F4hrW5CWmM030W72WbecNXMwBvo5rtotcytp7ppEI3ReBft307Jn0F1M/Aao+nRWC1tkmga0FYxa6j/+h/g1TK7nlZSSNs9Bw70f4GsjtkhrXYCWmMUH+jf6nA0lNVQQNN4R2b16oS0UDaHbL6L1hSZAW21eoW02moMjREe1FYmv5bmkMNF1xTw+pA2hxrjR/E1Bbx+Fs2hxvA8EwJm0QppDE0BBWfRymgMTQEFZ9GKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0N0XGXDDtuiJR94AAAAASUVORK5CYII=",
+     "recibe_grado": "Oficial Ayudante",
+     "recibe_nombre": "Joaquín Rocha",
+     "recibe_dependencia": "Sección Accidentología",
+     "recibe_aclaracion": "J. Rocha",
+     "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADRklEQVR42u3awW3kMAwF0HSQPlJK+u8nuQcDTDxjSeTne8DeNoHNL1KSdz8+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA7fH59/zz6ozIABYezQT0nb1WBhoNZE9uIychcNcJOURrYRoyNmOJXXOHmNauN2EasYg1CXP1z2Ig5O5if/R0VbD6cH/28auYMZkM6+4Z05/qg6HA2pPOHsyGdPZhlHD6c//4+lc0bzjZiOdN4OAtVzmQMZzkXC7TD76XGcJbznJxlXCDULoOfOsNZznLG6ZyiTStnOeOEToOGknP2cDagDWgaN5PmzR7Ocjakad5Ecs4eznI2oAloXFnnZixnJzqaNq7NeEbGcnaKRuNSNGOHLqdomjauIT0jYzk7RdN085PzjAOOnA1oGjeurPPrKWdDGo0r46K1lLMBzZPGrTygZZ2bsZydCGjauDbjOb0iZ6doNK6MPSsaVzPIWsZytggFqnGRMwLNatqOjSvr/HrJ2UJUL40rYzkjUI0rZzckhy6LUqADaiRnOSNQpyo5G85yRqAa121JXfS0Ia1x5SxnOSNQTStnOXsvBDq0HnKeseblLFCNK2c5yxkLVg28oxoY0ob02ECT/kudnA1nA1qgGte72oTlfKnm0zJoP6QrhDdxwZx432fNuvKZpg6GU+/736wN6aKBXglw5fM4Te5576t53/1ccq5x6DKgiwf6SqOuep7pC2XHe7+T913PNn0YnN6Iq53uDemLzXri04dd/MxmfOcakXGtDUq9Gwf6TtPdPaQtpPWnmHcze3dQu0rvPa2qddMhveo09OrvspD2b8YrPo/sOIHLWU9Fh7qiUV5tQE2753S143OUf4Cqc4pW76YDemWzXGlKjXvutrTjs4nhfO4Urd5NQz3xX+Q0bq3b0q5nle+ZU7SaF23eq9//Tjyfxj17W1LN7FO0vIsP6MqfEQzmzNsSNmNu/JygYtnNK/N5A1reAYNahdyWyBvS8g5qYtyWyL0tqRw0GNKqNO+2pGrgtkTB25JqAbgtAeC2BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAT7/joYjoHVaPPwAAAABJRU5ErkJggg==",
+     "aceptado": true,
+     "observaciones": null
+    }
+   },
+   {
+    "creado_en": "2026-12-01T03:08:30.591142+00:00",
+    "entrada": {
+     "tipo": "laboratorio",
+     "laboratorio": "Laboratorio Biológico",
+     "fecha": "2026-11-26",
+     "hora": "09:20:00",
+     "entrega_grado": "Oficial Ayudante",
+     "entrega_nombre": "Joaquín Rocha",
+     "entrega_dependencia": "Sección Accidentología",
+     "entrega_aclaracion": "J. Rocha",
+     "entrega_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADUUlEQVR42u3dwXEbMQwFUHfgPlJK+u8nvsYnLUmAC5DvzeSSiROJ/PyLlR3p6wsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAc33/+/vv/lxUBKFbMihqgSUEraVICZmVg7Ox8+n1wewabz87Kn4HpWzPBgueTs5JmS8CUNMSUrnNEytVfsCDmXDhLuPrDxvOzo9hRzoIFG86Cc0TK1d/r0bA2PStpXP2h6PlxlnD1h+Ll7I4UV38oXNDOEeHTs6s/yjk2784R6Vd/AcNwY+ChWMCe/jdxwcNwY9jhhYCNlrQA4uyMnyM7IWDbi9ru0OXs7Mqrc6OgS4Rd2FDOa8OOXVLOx4UfuuVTSR8etFsPgUBzWl5k2vTcvqTdHhKRF1M+15Zz1mP1TUpueelAng8I3U0XlE8HTUnTeWruPowJXeOwrT7u2c+HE2zF3D0DstwwdLeFbPTrlbRzctK+y7LQlQ1ZxNcJtjtMBY1btcRJ2FTFzQW24y0dJMmt2vbXkp9e7IRUcXV5rplDoHNw2dQ8U7zRazD7pk+CqqBPfK6yb2qeer7Z66CkFdbtz1n2k2/9T79j2LEOSlpR3fi8n2Za9gXtY1HaG+xN3HMfPV+ybxFarIM9kpfuazA7/ChoQbNPTO+HNfByhUOPvbIXLUtaOQuZPcP0XKikfZPbYVcOhNx+Ozd7StoKCZm9I70orP342lsZIbN/pN9qKx1MYNjD4MktoqStOaYvrtzHlfIcKd+of0f6MHlxfEGvvhQR8TXODQ419nOwnDM/+3F26pY4TM8cX9CjrxdnfNNv5P25nRscZq646M6+XpzxI1zeSZAS5SpostH5ovL2e3RLGakFK2iy4bHOlbSEEXZbaHo2RStnaFLSDoWCVtBQsKTdqilp5Qwvl7QfD6JLQdslri9p5SwTHhcULGnlLBNVC9ruoKiVsyz4RHKoXdJWRBY8FgBTtOkZoNPkqpwBCk6vpmeAoiWpnAEeFvTOsjQ9A0yU9Ogb4ytngM0lnfWJJQoa4IWSHnlzLisOsFjUM6W+8ncC8OL0bcUACha1VQIoVtJWBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH77AYKvWirsncu9AAAAAElFTkSuQmCC",
+     "recibe_grado": "Oficial Ayudante",
+     "recibe_nombre": "Nicolás Bentancor",
+     "recibe_dependencia": "Laboratorio Biológico",
+     "recibe_aclaracion": "N. Bentancor",
+     "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADX0lEQVR42u3dQW7bQAwF0Nyg98hRev/7pKtsgqCw5JnRJ/kekE3bhSWSXxzHcD8+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGvnz+ffr+8fdAAgL5p8/7g5AYDgLaXDSJSic//fnzOwPd8JJl8AnsUbQF2pf45SrPkOPSRpBGKh95sNSfYaHs5AWBmqff4pRm+EBLajnBcLVv2dvOO+aaYIbwBGYK+Gr1jlb8+q5ZuBRWLP0O1Gp77lZOnUyZnhQu1M9wllI58+MunBkG+BszQRBj2VGXbjdlO5I/e1ZGKwP55SHLppT0zTYnoX0e+FcpbbY1CheEw/gzN5XD4S0Wgjp0J5XDzSNOjx+lNfrtmgEtBoI6bIBbd7QNMXu/4n6Tq110nWbNTSN4BDUof1tIULTuOdCOri3zRqapkhoPP2Jgu51T7w+CxECWjiXei3T+tq8oWmE8+iQTr4mWzQCOjSYk4/cneqffj3mDU/1B8K34te9dqt9hesxb3iqC+eRgVHlOswbnuoB4SzYXId5w5A+EM4e0PpXSKPBhbP6Nw9oc4eQNkitN7qKr11II6AdRdvXv8ODRVAjjNyPltfb5e2ZLr90RrMLK/Vv1bMdPx2EYDoyLALa67VNo+k9pNRfr14KbmkloEZtvJpfQDvdofEPHAmF84zaT16ghLQt+qtCk74b1Jq+Xvg56ehXQxr8xee/NeidoBbOAtomvedUqm4Dn9CvNM2rDSaca5+g1Glt/+7+BIlZaz6o77514aNLPUJQzdbP6O5ZMW+H3054tbAJjSicBbSQvj/jV/6dcA4I6dNfXL/jCa5Zagahuq0L6avzcGd+zFvzkFZgYSig18/Jqk88+QV8gaDetbUqsDBcdZQX0vtPpGa3UbAbSCFtez4f0jvfevQ24pCQVmABLaBrBKdwHhbUCiyghXO94BTOA5/wiiykBfT6OXNncDQS0Ft6RTUg6C0PsmpkewawRdueAVKDUjgDBG7R3vYCCNxohTNA4BYtnAEe3qJ9Bh4gZIs++fW0ALbom19rKZwBDoX0nf9pRxADHApogQxQMKTdKYCwoHZnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6OIfKmhsQnTgCPEAAAAASUVORK5CYII=",
+     "aceptado": true,
+     "observaciones": null
+    }
+   },
+   {
+    "creado_en": "2026-12-01T03:08:33.976530+00:00",
+    "entrada": {
+     "tipo": "funcionarios",
+     "laboratorio": null,
+     "fecha": "2026-11-28",
+     "hora": "16:10:00",
+     "entrega_grado": "Oficial Ayudante",
+     "entrega_nombre": "Nicolás Bentancor",
+     "entrega_dependencia": "Laboratorio Biológico - Policía Científica",
+     "entrega_aclaracion": "N. Bentancor",
+     "entrega_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADWUlEQVR42u3dy1XkQAwF0M6APAiF/POBPZtuu8oqfe49h90AQ0l6Vn8wrxcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADJfX3//P7/cCpz6+9EIGkwG1Y9oPZQIJwNqvo7KUgwnB7yzu6BT3sDCBzOHf+OHuHsIg1FwllIq7+QhsThLKD1gPpD4oA2pOqv/hA4oNGfS5/66wFotH3Ro36ej4bGGxj1ayegwRZN4rrpAbBFk7hmQhps0SStl+ejwRZN4loJaLBFk7hO+gBs0SSukZBeOzNnh8FUn7CwcfLXgvnp83MrWQ2n0MNrY/D3hPNTb4d0z29Np8jD62Lo7z+lsTs4r14M1MymxoCaGPi1C+ZqaF4JXiGt+RhYDwO/Xo87wXk3bIW0jY1hF0sDv16PTzbcnU9XqJlGZFAdDPz+Owg+/Tzyytfz3LYtmmIXycmDeuIdGU/U7N3X9gKkgKDwBXJ6QD95wYv4DdHdHybVMDp3/z8/74Gg9ihKY1L0zKf0Rsefc3UrFtIadPxZVwrozr2h/52NQlAy8Lr3hb53PsKD0ufbuS/0u5AWIs60/Ll27Am97qyEtDNscZ6dX0jTsQLa1jc8mDucYade0NvOzBborNq+dcvFZnavOwnB4yJmQF1onB2Cet+ZGFAXGVs0ginZGRhQFxhbNII62c9tQP2/bdHYJoWzARXQzpJaIR31/YRz7YBWOz2gYEEhFv2ipXCuPaBqJ6AJGobom4wL59oDqn56gICQPvHXIAx37c1U/QQ0AcO7+vfWDPe8AVU/F2kCBmTHX4O4+v0Nd+0BVT8XaQIG5cTnG+7aA6p+LtIEDMyJDdxw1w1otyDQAwSF9O5Be/cCouGuPaDqZ4smYIgi3y7n5k/1A1r9hDQBAxU5aMK5x3CqnR7gYEhne9qFPFu0cBbSeHhKwoDWL0IaSBjSwllAAwkDWjgLaSDhYArn+r2gbtBwizbkfQJa/aDRFm24e4a030mABlu0QRXUag8Jt2gDKqTVHxJu0YaTXY/CgI1Ba3sCSBjSwhngUEC7FzdAsZAWzgCJQtor9gCFQtoJASQMaScDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmf0BnkFqwK8vCOsAAAAASUVORK5CYII=",
+     "recibe_grado": "Sargento",
+     "recibe_nombre": "Mariela Correa",
+     "recibe_dependencia": "Depósito de Evidencias Canelones",
+     "recibe_aclaracion": "M. Correa",
+     "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADuElEQVR42u3dwW3jMBQEUHeQPlJK+u8nuQbYPdAxJXPmvwfscQGHwz+iZMd5PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoNfH59f3739WZFDYQp+ZuVUxr4SELfiZeVsh+RFUzsKfl7eVynqsIb8BgT8zzFau75GGjDPLeWWWKStnRT1ruJV0x7zKblg5K+o55WzIO+ZVfkMLWlF3PdIw5J2zKrui0HcXgE1xZjG/ciG2orl3u1YPRX14Dn/NQo4dd7pWkf8WhBXJv0jKMvdOV3Yo6fK7Fzlmnp53/H9sLjaXsxydnl1gMdgDytmQ58+POcTmeHM5J5zkeN/cyA8lXVrOhlxBY7NxcDkb8vx5kR82R/HFTobZ+coPG6T8TkSGuXdH7mQx3MXlLMPccpYfruAKmheL+eq1lR82SPmFTYb7S/nONZUfTtHFAyW/vaXs45IoHOslv+HF7JCEAR+yVjI8/1GG/LBBFDSL5Xzq6zNXWKCyIZLfejmbQXOloK0RyllRFeWjgAyP/IYP/6QMlbPNMWpt5Jd/Ip1SWMrZgI8bGvl1FF17jsrZ5hi7JvLLP4U2l5dyNuCjh2V6fi0F0JijcrYxxq+Hgu4ogLYiU86G3JAE5rfzt/uaS62lmPWKgh6/Dimve+V7MVZ/jsYCSD8gKGfFZDhCX/tqOa/8HM0l0JSlZh1c0rs3hjeZ3ls8K1lOKYGE7w9RzAb8pY0y5fSckN8z67vrlN1S0Kf9kQilbMBvH+CWTdbyrW1OaWcdGhSyAd92snjleab8ziqa6cVw0l+RV8wGfNtGWR1sH9Oa9XpkKkOb4ZCr+M5PDbjIdt6Rpc3k3WupnA345Rt02vPMU34uw529lvJT0LedHqa92XTSs0sTlZmpglbSb7m1m/bdu07P5lJ+NkJEOTtxOT3LVH42wmPtN8OUc19Jyy57feVXvhGe/fSE307quRORXU9BW+myjbCzmG2Q60r6yrWVX3ZJy690I6yWrHI+p6SvevNVfvdm6vRsIzxduDZFVknvWH85Zp+iXWBLB1uwitoeyD9Fy6+8pK1ST67Ked4pWoaGmcJs7YX8U7T8ILSolXP/KVqGUHSadhfVc4qWIxQVtcdcXadoGUJxSVul3JKWI5QWtVXJLmhZAhxa0goa4MCSVs4ABxa0cgY4pKR/F7H3EQAOLGnlDBBQ0FYH4MCitiIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD86wd97bYkIJ3XLgAAAABJRU5ErkJggg==",
+     "aceptado": true,
+     "observaciones": null
+    }
+   }
+  ]
+ },
+ {
+  "nro_referencia": "H00000005",
+  "departamento": "Salto",
+  "estado": "cerrada",
+  "creado_en": "2026-12-01T03:08:36.874716+00:00",
+  "cerrado_en": "2026-12-01T03:08:43.589061+00:00",
+  "borrador": {
+   "nro_caso": "2026-07219",
+   "nro_sgsp": "40951110",
+   "fecha": "2026-11-26",
+   "hora": "18:20:00",
+   "unidad_solicitante": "Brigada Antidrogas - Jefatura de Salto",
+   "direccion": "Calle Uruguay 1180, Salto",
+   "observaciones": "Allanamiento con orden judicial. Incautación de arma de fuego y munición. Se fijó la ubicación de cada objeto antes de su levantamiento. DATOS FICTICIOS - EJEMPLO ACADÉMICO.",
+   "custodio_grado": "Cabo",
+   "custodio_nombre": "Ximena Píriz",
+   "custodio_ci": "45669023",
+   "custodio_aclaracion": "X. Píriz",
+   "custodio_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADGElEQVR42u3dQXKjMBAFUN8g98hRcv/7JNusMDIt0G+9V5XVODVIan0asJ3XCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADI8PX98/v/x4wAUaHVMcCOxiiogcjg6hBeZ8YopIHI4EoOr6OxCGggKrSOXpc+zjOvUx3A8uGcHtKjxy2kgahwTg3pHcYINA7nK7/fdZwCGojomhMDrGKcQhq4NZArQ6c6wKqOt3KcAhqYGmyz3io3IwivHv/qJyFAMN/2HubK2wjVP6uMERDOj32opOJB3GhnfOe4BTQwJdieOKbZY3jipCSkgeFwSjyu1Id4AhqI7eTedbPp3+uhiwaiA6L7ly4JaSD6EnuXb8RTkUBsMHT9nmUhDUR2z06YgDBgqasDMwK6Z4Q0oHvmk5C2TqB7RkgDumc+DWnrBrpnBDWge0ZIA7rnpkFtVrDxrRMLB7UZwaWzcEZII6AR0AhphLS1wfqiUNA9Y++hSLAmTsTt6lctCwSbFntv8XBW05uHQpeCUMxCums4q+tNi6RTQShie69DOI/+Ow3DodsfJlXA9l6HBunq63ioSCoX6EwIpxWEwrX/Uq/4zh67kF6wSKo73JHfTykIRUvyFd/IMc/ck+33UeUAR25BnPk/Pw32hJAWziTVwdU9NftquvXDyYpBvZukkQmd0XXrnNBFr5URdzSALfba1UFUdMYzJnfFxRHOpHXRM6+yK8J5tAHcKqSr7y1XT+pKC+SBCWkn7RnHVtHMVTeNLQtl5n2lbhtAOJPURc8OuNF3ZNk3F89sO3Yo290LI7pTPVuLd9WsfTMppHf+UMi2DyqI6aKv1uidNWvPFIZ0l49VVz4MFc6s1ESkBLPbGc5sZZ2/0CUhpCvfTWUlwkN6lw2geEkIaDWqYNp+h61wplMTYQZpHdKCmZSQVqdsEdDux5F0ladOEdSKHk0ErLcRzAopIW2WABYLaTMDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwOL+APmBF9L5dOUlAAAAAElFTkSuQmCC",
+   "participantes": [
+    {
+     "rol": "fijacion",
+     "grado": "Cabo",
+     "nombre": "Ximena Píriz",
+     "ci": "4566902",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADMUlEQVR42u3dS1LkMBAEUN+Ae3AU7n8fiGDVi6bDpiUrq/ReBOthyql02fyOAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPj18fn1/fhhIgBhxfzsw5QAwopZUQOElPPZ8jZBgJvK+Z0yB2BCQc8sdgBuKOdXRW2q3J1fk0A5K2ma5hdiwz0q4F55UDm/0H77UNIo5z8+YZeOhEdDJY1yVtCE50VJ46Z/eFlOblaUNJ7IbNEE38iVNKOKuWx+HACSM6Kk2bKYbdFUuYEraf5TzG2yIvyk37xllDOF3DYjwk96KSppOdz2tyMKPxVu2nKqkLf9fnnhJz0L3kcr5W2vu+CTvD0raa8uDM1QZKBABhxghWyQBuXa+1wZ+GpCKdtO2Kj05LRuIbtmSrrdYVB2SrpyMZtkSEm7aHMPw8x/1zLBlTyaUODFmXGHNe11N7bq10GO1p19mjzeKOn3XmnMmleX+cuRJxMXa3DZKurrh2H0rDrNXaEoZxdvQqnuXtIjbmwKTbG4ybHsEd+BGDuvrnNWMG5wKOqIMhn1aslcMTeU9KQDcWVebn6YF0r65gPx6msDO34x1uO6csZBe/v/NfumtvN3yihpBY2DFncglHPGrM0HJW17dvgWzKHL04p8oKSVZqu5d/kpWVlESdtY2uTmSvlWKGlZ5JbD5n0fM3Mz8tcZyCIOm+2ZAbkZ9coiMaeyiJK2sZTJzex3yUnXXxZZeuBsz4wu6k7FKIsoaRtLi5LulgVZREnbWAgvaFcCJW1jISgTsoiStrEQmgtZREnbWAjMhiyipG0shOZDFlHSNhYCMyKLKGkbC6HlKYsoaRsLChrqPFKaOKtzKYs4DLZnQotUFlHSDgSBmbQsUP4wOBB03aJlESWtnAm8wcsjStqBIHCLlkWUtANB6BYtjyhph4HAkpZHlPTA7RtmFLQp0r6kr/xBUdNjdUnLI1uW9GPgK/41cfqXtDyyfUkrZ1bm0NMcXChqE2J1ScskDolDQIEnOpMC8DQHwJmSNhkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADI8gN7P0yYX2P/QAAAAABJRU5ErkJggg=="
+    },
+    {
+     "rol": "fotografo",
+     "grado": "Agente",
+     "nombre": "Emiliano Caballero",
+     "ci": "5288431",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADRklEQVR42u3dy1FjQRAEQDzAD0zBf38guOugx/tM1XRmBLcNENPVtaMViz4+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACPH59f3z9+EkAEILWkkDBBe0kgZwi6YoF04ClDRhz6ZefTilmfN3Okqa4GK2sDLglBQ04cUsI7Mz4MSUNKFPZS3s/ln4759BSbOomC3s3HI2cwVNSTHLyOwdV9JKmofKWUZk4uyzJyeppAksZhmZWc5mrqC5qZxlhCvnZe5KmvBylpG5u2zmSprwYn719U1izg7rBQVNQTnLyNwdNnMlTXg5W9a5u6sXlDQlM5GPmfkw89DbmhNRiJZVRnSCUqBkDvIxcxbmbgkpeSYjG/N2VCcoaUrOXi5mZkQnuMU595Izl4uZGTF3Je28C85aJmZmRB8oaWddVNAyMW8XzV0wlHPRYza9WTuoCwREOStognfP7AVFQSvprfbl7FuPJf6HJbNX0spZQVeX8tF30m55x209oKTHnKW/YOYV85kSN3uUtIC7RZ8s56tv1zKMklZsCvpEOV9R7uaPknbzsKSLilmWEVaBVtDyLtMIrYKeMXc5V9DCK8hu0QX5lmYlbVBKzPemnO0+BuVMlLRylnHDcnv2PSpne49wC63vU37lACEX1o1u0XLr/Axr0dd/+vEoaHl1MUHoDxbzE49pakjbf32qYpF/JR1Uznc8rsnhbH13GIWipA3rxoEdLd07S1pB97w7uXL2rISbB3Zm0a5eUoHMvkU3/4pPO0/dwK5atCs+jyBmnkP7716WBypLOqnsLX3OLXqXX4qvpKks6ade4Hv3c1v8jIJWzEqaxSW94sfkjryVkak+X9JKedYzZwJuPe8uYMKNTODW3JjMQkkT9NR0xWCVc2ZBm4NcEFrSSY/R5J5dRsUsFwSWtVPpn6dcoKRhw0VUzvtfxJwIlJW0YlbSQOAiKmfZAMIW0QuBnmEBASXtRxhR0lBa0k5LSQNhJe2E5EIOADYraeUOEFjSbt8AgSXtn0cAFpb0q+L1GgZAUEl7gRmgrKSdFEBYUTsZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAVL9lhGk+1XH+WgAAAABJRU5ErkJggg=="
+    },
+    {
+     "rol": "planimetrico",
+     "grado": "Oficial Principal",
+     "nombre": "Lucía Fernández",
+     "ci": "4007613",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADe0lEQVR42u3dy1XrUAwFUHdAH5RC//3ANJM42L4fffZe683IC9GVTkRwwnEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAaV/fP7+v/1QEIGA4C2qA4OEspAGChPNZaKsWwOZwfvc1KgawIaBHfB0AC8NZSANsCuhZgQ5X+0qPwYOwNUCsCGc9hsG4OQCGhxXhrM+wPW+4PXwKYSGN7XljyKP/PvWPHkNAC2gChrM+QzgPHDaVZXQ4z+hZaBPQhocVT+gWAQyILZrAvafHsD0LaYIuBnoMAW142gbnrGuQR/5/egzhLKQF86Cgnhn2ThEBbYDaB/PTKy/8UhqCBKd3f+UL5hW3y7ZoQLntWUjnCueRm/eo+xHSCOhNoeAU8gXz05dIqvQzHNWa2SeT1QnmO0G96jE6cQT0oo1LmM+pdcWw1CMIaEEtmPU19GhiQS2YhTQUaGABdL02+hsSDrEwqh3OFhDQvII6WA10uZBG49oghbM+B01rmxbOeh1NK6iFs36HnQPd8Uf/aoEmnPsFtCdlzdouqDPWxZD2qpP3AWhUQZ2kPs6y12LiDVuaVFgnanYD2af3z/pSSGvS9oEtnPV/lJ68E+JozvJB7SzNQNRw9uRdKHBUY+6AOEtzsPv71R8aU0jbAm3RZjb+j77RC+ig69TQWfYIaOc8KJgzBLWDrjM0zrJHHVsE9KgHmPlD4z0T16qns6xfxzYzO+uvFN/5GgctoIWzczSzAx/s1dCNFNKuh6w3RM6yfj3bzezTy1Su3jZCMArnesPtPOvXtOUZP7nI+26xdgWkdxLVHSbnWbuurWf2vw9+ZMCtDErvxa8/3M60djC2n9tPBZgRcLMD06dZ9RhuZ1o7HM3tse+j+maHvmCuv0U727oBaXYvhvSq+83wfbN/wJxx7aB0vkFeFrh6nz6Y2xZte64d0uY48cssQtlgO/O98ymcNYJQtkXbnoPPZuYnAiYGtQr13qL1Qay5zBD+wIJANcC1lifhDIW2aEOcI6j9HgmabdEGuW5QqyQk36INc82wVjlIvkUbaICgW7RwBgi4RdueAYJu0cIZIGBI254BAga0cAYIGNIuxQIIEtKvISycAYIFtDcxACQJadUBCBjUKgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKf+APDTbcQ+BWnbAAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "coleccion",
+     "grado": "Subcomisario",
+     "nombre": "Sofía Olivera",
+     "ci": "5446296",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADI0lEQVR42u3dS1IjQQwFQN+Ae3AU7n8f2LIggrb7lUtSZUbMbgbskvRa4+/jAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwBM+Pr++//rjZICWATY9nIU00Dq8ugfYlfsnpIG24dU1wP67D0IaaBlg3UP66m0X0kDpAEv8vY7h3Pk+MngonYQ+eKYXOgXYqxuxkEZAI8CKXXyENCOal7N7oMNjtXdvn/nAFs2IAEv9jNSTkalwFdLYoml7cU48RJJ+aV96uzcf2KJpe2G+8yqJdFCveOjFEoMtmtb1vhKkicDd9TptM4ItmtYX5FUPWaz+2QIaWzRH1Hl1gO58G7oZwRbNiIvw6vDc9dZzIY0tGvVtcIbOEVs0wllIg0FWU4Q0BhpB4mxB46mlOpoVNB7q56ydNRoPdat+5s4djYd6OXs0nm9CFg7cmRUnU7NOx4W0hhTOqImaNAhqLaHp1EZtLJLFD2bC7zP8pGrlRPYH89F1eOdn8554+Jqtd80sav5XPzZEFMNGJqT7brGWlcFhcuVnTS+WRlS/7g8xWFQGhvTu76Uz3KhhbnHa9WXFLDjQV/7ttOJpSCHdvS8TIe0hjWIhkwp2Q03Fep7Wl3cCVjgXCulUMSYUU0Paoqfdh2dnWzhvDOnfh73yS0ZtW6hrnQvMq8uaztkU0que9e1cXI1pi558259d1nRNoZA2DLZnW/T8C4s3mTQL6q6/w4bF9BrvenewTjEMtivU2SKFkLY9oyehbaMZBFu0meH4gK7YcIbB0uC2YSCKBrVhsEVbZjAQBZ81Ngz6sULtvZKC8iG988PHVcYWfUK/w7LGtT3TpQdeDWa9SPuwtj1TdYsWzAjwwz8vhJpbtODFEIWHycmS6AfBDI/813k5Ue72hGCG4EAYJFJ9IZwhOBiGiVRvCGcIDohhItUjwhmCIW2gSPWTXoLgUBko7vST1y7Dm4bKSZHqJ6cEwaFyQqT6yelAcKicDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhf0APtQ0eLdCRW4AAAAASUVORK5CYII="
+    },
+    {
+     "rol": "embalaje",
+     "grado": "Agente",
+     "nombre": "Tatiana Nieves",
+     "ci": "5410287",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADFUlEQVR42u3dQW4bMQwFUN+g98hRev/7uPugMCyJ0pDUe0A2LQokms8/tOt2Xi8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABo6M/P3/fvL6cCkKyYlTRA8nJW0gBJynnk9wE4UNCzJQ7AA+WspAESl/OnonaSAEkK2jYNkLScP5W0ogYIKujIovcRPYAE27OiBq4quWrbs6LmZIacDEsF5MZi6Nh7g3dCLG2HynnsDKWK0VdfToqvwvPp1xV0ne+FfPPlxk7o1pc9QBm/NwPHyOwoaZaKJGuAsobasDGaAyXNUolEBSjqfTibPZ3mS0nz3zDseMk2W87VN/qIM+bOcnZjJzxAs9v3SlH7dAmd50tuhCf8bYrRco4q8q6vVLh7vkZmTJkL0FTxrpRqp8+MGqA75ysyN54GpJzDQhRZqF0+0G+AzNfu+ZIvd/f2264tmozX2HwJ0JYQOXVbtPkyX9jgFDTmCwFCSWO2ECAFTZnZcl1Rzq4HyhmFgC0a5Yxydl1QzigBbNFEFbPrhxApaMwVQoSS5puZcs0QIgWNmUKIyHD9nIa5EnghwhZt6x+cKyl1uIpZZt9yl+tnlE4hEiJeVR58232+zJVNWjlTphhu+o/izZVCEyDKXN9uD+81W0raz0Cboph9ILBz57oLIECWiW/fengib5VL2my5EALE0lsLM1+n81Z9viRP2QkQR0t6pWRnMldtviw/RV9CChDZS3rkz5ycjYrzJW1KTznzeLmfWFzMF1dcHAFid1Fn+UtG2zOlQqScOfVWya6smS9Cg+vuzs1Fbb4oEVp3dywmfUvafDV+CXgicMKDJcj2TFBJR15sd3fMl/ki6TYtPJgt80XCl27u7ijqfSVtvgQu5F9gOVEwXyQKkbs7mC+Shkh4wHyRMETu7mC+SBgi4QHzRcIQeYwVxMxX5+cl8kBJCw/El3TXJ47zYIicEpgvEobI6cC+GXMyTAfIqQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwDH/AH+QPYQv44pHAAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "etiquetado",
+     "grado": "Oficial Ayudante",
+     "nombre": "Jorge Rodríguez",
+     "ci": "6443993",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAAC80lEQVR42u3dTW7qQBCFUXaQfWQp2f9+klEkJkhg98+t6nOkN3uBUHZ/GAL24wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAs8/X98/vqn+kABMZZqAGCwyzSAJvjfOf/AbAwzq9+xgQBFsT56s+aJEBInEUaIDjOI28HgAlRFWiAwWEeGVSRBh0geKPY4FCrAdZs6EaZfV8mD3XibM2GbIyV921LQP6rZ+t18zPj6g0g0pDZBxM5OMwCDeJs6AXeT7JjgDUozsHDt4OAtXdsnO0kgHUXFmc7C2DNibMdBqw1usa50+OAKmvNJETt2Mfjm1g4ejbodsOu/rhcpxFxpvWwqwbNxXTRDI4Y9JWrh+8M4Dv3L9JohkGL9OIQ3rmYrgXDyrVkEgJ9VKiv3r5IoxkGbVaTIj3idkUaR8/ibHaDIz3y9mxXdMOgmXTU64K6OHo+5GWzBZwd6Znb3DZGNyYG2kVW62/HlUfNK+OPOAv0pAVm0WZszxXbQaTRjYAjMkOuG2kLC3FutNgNuUeoLTDEueli91IXCw37TYOjaXHGfoA4B0baosT+gDhvjvTzIJ2KEpHGPhIcagNm5CsxxJlJkTYlRBr7Q9CATYM7T/AmYx8wGbBI27569bsDFm3grBLn5u1QEGphDpqZDxHAgTEyj/1nK/REC8QEp+Lj3zEzUQahPmbBVzoPjiiDSB8TgBlnkpw1M3EGjoj07HOxz7y8mTADbaOw6mpGo25XnIHWcdh1TdCRb5uIM1Ai0lc/r7zrj3niDCwJTuUo7/w4nDgDLSNdJcp3Iy3MQKlIV/9Sxju/u6NmoFSgO0Wryrk9AJE+Ks6fRtoeBkRHunO0hBkoG2jRAggMqTgDBAbVS36ASYFOPxscgKNocQaoH2lxBgiMtDgDbAj0pxddNT2ADZH+D7AvaACERlqcAYqE2oQAgkJtGgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzf0BbOEBNCcVb6YAAAAASUVORK5CYII="
+    }
+   ],
+   "personas": [
+    {
+     "rol": "victima",
+     "nombre": "María Benítez",
+     "ci": "5814567"
+    },
+    {
+     "rol": "indagado",
+     "nombre": "Laura Castro",
+     "ci": "1110009"
+    },
+    {
+     "rol": "denunciante",
+     "nombre": "Laura Castro",
+     "ci": "4423819"
+    }
+   ],
+   "evidencias": [
+    {
+     "cantidad": 1,
+     "descripcion": "Revólver calibre .38, numeración limada, cargado con 5 cartuchos"
+    },
+    {
+     "cantidad": 23,
+     "descripcion": "Cartuchos calibre .38 sin percutir, en caja de cartón"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Balanza digital de precisión con restos de sustancia blanca"
+    }
+   ]
+  },
+  "traspasos": [
+   {
+    "creado_en": "2026-12-01T03:08:46.967618+00:00",
+    "entrada": {
+     "tipo": "laboratorio",
+     "laboratorio": "Laboratorio de Balística",
+     "fecha": "2026-11-27",
+     "hora": "10:00:00",
+     "entrega_grado": "Cabo",
+     "entrega_nombre": "Ximena Píriz",
+     "entrega_dependencia": "Policía Científica Salto",
+     "entrega_aclaracion": "X. Píriz",
+     "entrega_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADLklEQVR42u3dS1bcMBAF0N5B9sFSsv/9JEMm0BjLJdXn3nMyCifQ0qtn2TTh9QIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA2f58/P238scKAiQrZmUNUKCYFTVAUDlHlL3VBlgo00r/PsCIcu7yuaDqLFoJjhWmkob3c2E1OFqUShq+ngXzQIortlBiBpUziW+nhBPFLP9pN+TEpmQLhICimElZzrs3KGswhBXlTMpyPvUOisxrJTl0KUPFXCQkp0+02cMhvOw4FJ3+WuxQscLZsYFVAiLIdLljVc6NiiZ6IyuFxGmHiDvWXfsrR00LJmpTqwUlwzdPDVivct5VnrLTvGCe3tiqQTl9K2rQ+pVz9GFIZoYUy1MbXD0sO772d2tk4Gbdsd7dXzkpGJZORd+1oO/eFkt5n4yslqtyHlooq5veJTC7nhVOWU8Homsl+9t3XsnGoNPzakl3C0z0s8Kp6yoX10rX9yeEJeSkp6Dj7kwkvt+B6G5J24mhYXkXmjsfM72kn/6GkNT3OxD9pqjtgoK+fWU3lHF3Fga0/7whLGElPeHUdPfZcZZ32GD9aXo1n3zLleWZvIJwesbVnIXS3fUjvXbEvOFqzg93EVf+zt6bN1zNOVTSOx/92H8FjbCwUNIyYN5weiZZUcuBgkZYhAVZcCHEUKI8rLGVQFiQCRdADCNKBPOGQUSRWFeEBdnAmuL0jEKxniAsyIgDEcKCnHgtLnYoZxTLdzk//f+NmzmEBXl53f9lqS5yGDacog8W808fp6CHl2KGZ2CCQpfsrJ6Kd8ymmWt2y6WgUdKxxbyzqM1cs4KOCIpypnKGdsyKueNIYQsJFUv6xB1nVOFLzsDyPnnbhoxGPq/N8q6Llc9j7hT25V8yKiRkLehM71d+6iRt7gxHmvd4oqSjspxp1pQzpU8dKOknspt9ziJP3gwpbCtC9vKqkterX68ZBEreyVW/w/NIERhT0p1fq0QAyivh65QCoEyJeZ0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACf/gNMxjX6v4EH3gAAAABJRU5ErkJggg==",
+     "recibe_grado": "Oficial Principal",
+     "recibe_nombre": "Rosana Methol",
+     "recibe_dependencia": "Laboratorio de Balística",
+     "recibe_aclaracion": "R. Methol",
+     "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAAD4UlEQVR42u3cUW4bSQwEUN8g9/BRcv/72L9GIMFKa7qHRb4H5Gc3m0VYzVKPZPvjAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApvrz+ffr5y8TAShYzooami65SfQpZ3lC0wU3mbzsfvvnQKPbl+XOK+dnv8fEoFk5W+zcclbQ0GTJVwuAuuWspKFhOVvuHtk9+m9MDxotuILOL2c5OjSCb7zklju7nO1pkdBOLpIPlmbewEywxp7fUfCElKRP/+c97cg1u5y90BYr511BvPr/dRA8IlOrnGVYJLRdJbnytZcORI9ydovOL2clXWjZdr3yrnz670D0KGjLfd/T8Y4/36RvXrSrQl79c5R0r3J2iz5fzDvfpjTxjSGeeky6+tNjB+Psi5pH5MxSPvVBvwQK3ISuugGffIvEol6zrLs/i5BcnawVdNjt+Z2l2nFglPT6wr77AmvBZ9+Y5Vf09rzyZ5z4gMIBee09x9VF3j1j+V1XzIkXPjYN864v0VPSvy/su2V+er4WfE/WCnrg7XnlcXriob1rae9+O8SCzzvn8is6yCrfATi1pK/+qpgKP4/FlmY+Kcqv8BJUeE9sWkmfehqy4MpZfgY47kD7O7pFd8pZdg6/kh7yd7OxmTnLz+DcMhu/2LpFZ+csO4MbW2hT3l+fvuTJOStoQxt3K/Ph55ysOuSspA1szNJP//LB9Kwm/txzfTPo9jj54Ez+BpzUD8eu+mXPlJIXK8Xs7G7I693ilp1CMpPi340lu4zze8XPQPHlkm7PBCy9cs7Oy3bpHrfnprOx7NkFLSklbThN56Ocs19QJaSDHJ6mM1LOmcsuLzMymOZzUs6Zlw6Z4fAMK2hp5D31SAQL33TZZJX5xCE3HJ7mBS2n3NnJDUvffG6yyp2f3LDwjZdOVvkvrKaPpW9e0KauoHFQKbR8ssqdp+xwaIYUtGnn7YDsWD6YDk79RZdVbkHLDuXc/BYtq/wXV5NGOTcsaHlll7TssOyNS1peuXshO5Rz44KWWfZ+yA6LPqCgTTYvPzvHfx8UhyVnyWWWfZGRHcp5QEGbaF5J2zmUc/NbmNzyC9o0Uc4Nb9Fyyy1pe4dyVtAULWnZWXSv4I1LWn65BS07S+6ADCloE8wradk5IMrZDYyCOcrOAfl65fc4IJm3aPnV379n2cjOAXl4AP79dw6IJyD27+DPjOwfDw+Icu75BGRiuTtoSg6Iw9GsoGXYYwdNB29pNMnN43HPPAFPQAB4PAbweAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPT0DRAj2NLQ5D/pAAAAAElFTkSuQmCC",
+     "aceptado": true,
+     "observaciones": null
+    }
+   }
+  ]
+ },
+ {
+  "nro_referencia": "F00000006",
+  "departamento": "Rivera",
+  "estado": "cerrada",
+  "creado_en": "2026-12-01T03:08:49.768054+00:00",
+  "cerrado_en": "2026-12-01T03:12:24.770703+00:00",
+  "borrador": {
+   "nro_caso": "2026-05530",
+   "nro_sgsp": "40968342",
+   "fecha": "2026-11-30",
+   "hora": "11:05:00",
+   "unidad_solicitante": "Seccional 2ª - Jefatura de Rivera",
+   "direccion": "Av. Sarandí 640, Rivera",
+   "observaciones": "Hurto en domicilio. Ingreso por ventana del dormitorio forzada con herramienta. Faltantes denunciados: notebook, televisor y alhajas. DATOS FICTICIOS - EJEMPLO ACADÉMICO.",
+   "custodio_grado": "Agente",
+   "custodio_nombre": "Leonardo Da Rosa",
+   "custodio_ci": "51230048",
+   "custodio_aclaracion": "L. Da Rosa",
+   "custodio_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADZUlEQVR42u3dUU7sMAwF0NkB+2Ap7H8/8D8ClDZOajvnSHw90Js69k3aGcHrBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdX18fn2/f6kKQMJwFtIAicNZSAMkCefRfwPgoXD+7XtUDOCBgI74PgA2hvP796scu3oOjh8Ww8XucNZLsCBsDRZRwayXIDhkDRWzAf1XaKsUBISsoWImnPUSLA5XQ0VUrwlpCA5WQ8XMyVk/weIhMFREhLNewtAsGABDRUQ46ycMzaLmN1RE9plewtAUOJ1zZp/pJQxN0f+HM/pMH2FohDQX1nP0yx0ZXBysrpsC/cLZKVqBjhqq7id3+oWzU7QCCeemp3j6bK56R0ALZiFN0jsfvaNArcLZBkK3Wdc3CiScvV79VGCTt1IKZE0OuoWmRi/pGwWyFl6/fvI66y+kSmhS16Gf3IFZTAQ0Dl1C2ilaqLke/SSkLSo2Rxu+ORbShspAuS661t1HNw2VTdG1mV8hbag4d0M0XPfDyJ+UEtKGymboGhMGsz/M+n+dNI5CqLMNP0U4j9TuhBoLaUMlnF1rmlv3kaA+LbSEtKFSXxt+qno8+Yv19ZJCqK0NydoHhLQaOuWhrq75wWDxqQb9ZKdSU0O1eN3Nkzl6pBBuwYRU12uf6WmzoJ8e2/m9iaGpOp96Ij8CZwb002NNujukK24AmqlWDWZ62wFFP6Vs1tWniMqndM1UpwZ3Atjdo1N0ypCOeFSyepPQSEJ6xXoJZ/3UNuBXnmiEs4HauV6CWT8dG9KjP5N1QAxtnXpYKyGtmBdOG1dDN1tIG/haA2W99BOve2/C7HiUMvI6/QrIngNlvdyVMRB+Ec/znn5D0vPIeiFtrfQTN8Jw9646+xlv4VxvoKyXfmLikceuwZv5Xb3eya8ZitZLSJMk+CM3COHcIxytmYAmcUhHP/PWIHXC0ZrpJ5I+QnHyrTlUK96nsApO0SQPaRXKG9IrNldrL6ApEtIqU+cOJyKorb2QBhaF9OjPjfw/Ki+ggcmQnv1Zd05n9pFqQMGTuEo5RQMFT+M4RQMGFadoAJszAEIagCsBLaQBhDQAd0JaNQCShrRKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA1fwA5ct51HM35pMAAAAASUVORK5CYII=",
+   "participantes": [
+    {
+     "rol": "fijacion",
+     "grado": "Agente",
+     "nombre": "Leonardo Da Rosa",
+     "ci": "5123004",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAAD10lEQVR42u3dQVbjSgwF0OyAfbAU9r8fGDGExHGVrSfde05P+vzfjUvSsxxI+vEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACDJx+fX9+8vpwFQLJiFtFoCxQfaYKslUGyo//o9ssNZHSF4qF8JbnJusq/WGQgLZ4OtlkDxoTbY6ggUHWrDnVNLdTSnDBxqjdJrgNUxq66+FySghfSg7UodM4NZ3YSz7WvI4686Zm3MQlpA276GhLOAzn0pQ0gbbMPd/CarjrXD+ej/5yQNti262U1WQOcFsxkU0IZ7YA3VMSeY1c9ga44B27Mb7f3BbFFiazE1R3Y4q2He1mxRMtyaY1ANhXRmMKuf7VlzDAhnNbwmnBNnm0YBrUEy62fA9wd0en8QXjzNkbs9q2GPhUX9BLQtuvHAq1/2HKifgNYgApoX6nTXOaqhcLZFN97I1C+7/9VPQAvpxgOvdtl9b/4EtAZp/LisdvnnpoYaR0g3DGcD3qPf1U9AC+nGZ6du+eelhga99BaoZoZ78iKihu7sQrrxsKtZ9jmpn+YR0o3PSb1yt2eEs5Bufj7qlX8TUz/NI6Qbn4taZd/A1E/zCOnGg65O2U8X6qcwQtoWpm6ygI5DP7l5bGHqpn6254hGn9hAaQFtyDMDT+0Mk+G3hamb+tGxENNCOvF6bdHZQad2hkgA2MLUTe3oWIQpr0e7id7TTyu+7vTeHBHS1X9etUMDdW2kTjVKC+azZ692hszLA81f6uh2E00M53e+/i49OS6gK32gTafD7xjSbqLXh/M7/033+bJFG5by17X68XfaYFT+UKdnX9ORmndefh7dVfpQdS8HrH0MVqf+S8qzunf9fsion+ao8q+VON914bzzpqA+tb6GO3pBSA9o0ElvkV79I1L//Vk7znXKU07qP0w8LZxt0Y0HokII7P4zdvzc7JSnnKuvdeXfOWm2xr1p5YoLnhjOOx5jr3xCmfiUc9U1e+u5kC7TLJPD+d0zPntmZ897+o3UN10F9IiQ9rnJx894x7vHJr6xoWJImwc3uTIXrBmPB++uz1+Y+saGakHtbG3RJZrHoB8b/Cpbm5rtu2E6WwFdIqSF8/mQ3v13qtm127SzFdIlAtqg3/8YfXZ7V5m127TzFdAlQloj2t7dVM1E2hP/iAvXiDZ3Z+jGJ6RvakDhDO+HtNOqkVWjLlwjwszPwxDStgSAJSHdOqeEMyCrAi9cSwBJIe2EAIqFtFMBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIvwAhinmZNdwNBAAAAAASUVORK5CYII="
+    },
+    {
+     "rol": "fotografo",
+     "grado": "Agente",
+     "nombre": "Paula Machado",
+     "ci": "5260118",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADlklEQVR42u3b0U0kOxAF0MmAPAiF/POBBBCie2x31a1zpP1a6emNr+vaHtjXCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA/fXx+ff/2x8oAFCxnJQ1QuJyVtBcRUGCQr/wdXkTAQ+WspL2IgALDvKLI6fUikiU0vz0raC8ihjypbIyet2eD7cBlSDEr6n7DbLAzM5WjclbUIbdnBZ134MpyUDmvKHcrW/v2bLDz8pRjeDk/WfScvT0b7NyClqVyPv7fZX9By6v3a8hhq5wNfFg5G2yHLYEntY2SWdDy6j+TcrQRDH1YQcvLYUvgUNsoOTnKK+fSJEcbwdAHHrTyyphJORpqp3noQWu4M7KUoY1g4AMPWnllHbRW2lDbLGFrqaSzcrTabs8GPuygk1n/tZWfobZZFDRF11WGhlpBB6+hAe+/pvIz0DZL8Nop6d5rKT9DraCHFLTsehal7GwIp3nwkCnpjIKWnYF2moeumZLuXZBysyFslPA1U9J9Z1FuBlpJDxgsJd03P5kpQBtlwFop6f6Hq3QMtI0SnKeS7rnHZWag3aKHvYRk2bOgZWZTKOhBryF59phDmRloJT3wsJVnn9xkpvAU9MAsFXTfg9UsGmgFHVx20we94+dX0MpOSQ9ak8nD3n0GzaEFVtDhwzL1RqbkiL5xSTFnPaaVlXIOCnD1F/MJm8Pmzhv0SaWloIPL+Z1gUzaGzZ055BOKSzkPKOe7AacV9ORNnl7Qqz7Xrpeoy8Xwcr6y4SYOtF/Pyvz8Kz/brpeo3JTz5Y039bZlnziATr9E7VlDd2sTThvqHZ+p0nO48v9T1ZKuOhduz24LpZ5z3Qq60hpOzHJFgb7zsty9psp5YDlPH+iT67dzPScfsqsKdNVL1O2ZLaFNHep3P+N/1mv376Mr5nv5dPntJuU84PlmQ6wfrhU/nF3xHalCfv6FceJ1JEnl7DVyIIc7xaCQ95d0xYuNfId/tcH1NV39rzKvPsHlX/OCs/NrR8kpZ2v7wE/un/4BIzVnVN5OfS4Mxc6iVMwKWkGHlLPAzq716bKUtZKWf9Mbm8BqlLRVYmfJ2mdubNzIxcqwu6Dtt4YFbaUgv6TNvBsbULSkzT7Ag5cv5QzQpKS9mgGKlbSvNQEalbQVAihW0lYFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4ARL/tiTGO6UmAAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "planimetrico",
+     "grado": "Oficial Principal",
+     "nombre": "Luis Gómez",
+     "ci": "5068765",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADCUlEQVR42u3c623rMAwGUG+QPTpK99+nGaBAYEWiRZHnAPffRZPw8Vl1k1wXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAh3n9/P6N/FMxgM1BLKgBDghjIQ2wKZRnH0P1ASaDOfIxdQLgZjg//di6AQeHiErEh/Pu56ErUODXbhWqdXrVWygQzIK65q0FfYWJUMwYzpa5VhDqK0wG4pPPY+T/62aNWwl6iiVN9AGDle+p1dka4aenWNKBcIsI6lU/T0jXDD39RDAPLkBUqM4uopCuG9D6SctwjrpF8kTAW+getdFThHNQUO/4g6OFrnW7QD8RzJtC2lILOf1EOCd7H7OFdnrWUwRz46G20LXqoJ8IZidHNRDS8MztBPXpXYuKr99sc2QYC2Yh3SHMzDlHhrKBtdBdXreZx2nZQjs96yfcD2YVstQCWkiTKJxVxkILZz0lWTirioUW0GN7Y8IxZMLLRcj+YLgQYC5AO3tqNwWFARDSXleSffLuKSyT2js9JwvpTF+Xi4Dg8jHoDgH9qR4jASykBQN6IZyDg3rViVhIFx5QTT3/V2LzXy+kVz2Gyh8cfBqpJ15DnqCO+vmqfuCQaqDZcXrucxFQlcMWTfPMjufdK6hV5JCB1TTL5fRsjkhaIM0yO2ar7xzpT+JF0yTLJZzNUeQfJY+cgwxPXDhbLgFtjmZmqfSnGnc/eQEtpM0WI6Ha7mPnu16ABRLUTs+sCN7S97N3B7TRFNIu/swEdauiWCBWLpbTMxVmqlVIWyCnaRd/mFgsC8SJJx+zhVO0cCbhadp8IaQtEElP02YLIS2cSXiaNl+0XSanGzKHtHDGKdoCkTCovQULi7RogVSU1SFtvrBIXy6A0w2RIW22sERfLpBwJiqozRZMLIQFYkVI3/02M9XDAt1cDMvD6pBu/UU5ELVAKkbUnKkSTIS0SvHUbQ9gIKhVBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/3hQZH1wloD0jAAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "coleccion",
+     "grado": "Cabo",
+     "nombre": "Alejandro Cuadro",
+     "ci": "4398554",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADV0lEQVR42u3d0U3kQBAE0M2APAiF/POBBBBrY8+4u/o96b5OK3anpstjDnyvFwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzz8fn1/dsfKwNQsJyV9Nw9YEWgQTkbWBdnoOCpybC6OMsdCt/SGtY55Xzk74Ai5aykXZzlDg8O6MrX4OIMLC5nJe3iLHvYOKBPFDwuzsDCITOoLs6yh4IDalBnX5xlD8UH9O6yp1f2ChoKn54Nqouz7KHwgBpU2cs+Z1/IMuz0bEhlL/usYlbUYScogyp72ecVs6IOOUHt/hrInrXfzlDSYScoJynZy75fOa94DcVPN4KUvVWvXc67X0/BIRXknNOz7HPL2Wk68FQjQNlb/ZxydpIOHVIhzjk9yz67nJV02LAIcN6FWUlnl7OMDSmyp8EJ10k6YEgEOK+cZZ9fzkrakNI8+0rvQzkraUOqpN05yf7P8lr1o2pPl6SSbn5yEZzsFfP9RV3pZ5OVdMCQCm7eOk/L/r8PI7r6K9jV7pjMerOBENzc0+qU3M+W5pnC7vK0OSXdfEgFN+8COCH3K/t75Wlb3gpacHIfn/2K/4y38/OZzXrTW0nBzVzT5NxXfrbO62bWGxa04OauZWLu9vLxuwGL0XBQbexZBZGUuX1sjWI3vuBmnt6SMrd/zXr0RlHSM0+jCZnbt2Z9xG2jkp5XEEkFbSea9VGnERvfCdR7t3ednpW0U4hhVTDW0Ae9UtIGIfcWsePnsS8dLMd/SEWdX84dC89e1F02y5uS9vhKv4mnVHAFUtTL3vPR9z3pwuQBQNjMivrRUl79nGB72oEIm6V0WScW88SH3Xtf2MSK+pETvWLutb/NG8q5SVEr071ZmjkUdHhRK2Ylbd6wWQKLWjHP3e+yxkYp+q0PxTx738ubVrd7iSXtJymU9LuvKwGUc/GitnqzZkD2KOcGZW2lZs6C/FHOUHAmzB2nTnZWBfaUtLnj1C23lYF9JWr2OFTMNgjsLVKzx6GCtipwfnaUM61u18DhZm/RA3BTSStngM1FrZwBGp6m/bsPQJGS9tuiAA1L2moBFCtqqwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALDDDxQVedSRi9K8AAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "embalaje",
+     "grado": "Agente",
+     "nombre": "Ana Pérez",
+     "ci": "2221196",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADBUlEQVR42u3bS04jQRAEUN+Ae3AU7n8f2CLLQIuuT2TlexKrWeCqyoj+mHk8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuOjt/ePz+afd4o0BKMGUPnhVyi2LuuVVCbhUhMnl3KK72j46gHKOK8Arv19JbzwMsakdZjtV9zx3FuB/fp+SFnQBvvGz+nM6tbFZX3Wmd3+Pkt4YenEau8czC3nVGZqbtRmfubejzq7NDMxY5NUgCdveO967pTe7MF3c92V7xXmmlH2rkvZuqW4xz/hcs54KlPT810Ej93fWOSlp75biy3n0648VT08jP6u5GV/OIwtwx9wp6WJX2hPLucNdvrnZV84jZm/XX4Z4bzWxOATtjPJZ/brF3Mzdh7tPb7Ky8CBmPzYL21l7sepLvu5zs/MVVsoXuG1Leuf7TOXsQmXPMtad/tc1bb84XH0A3d8rKmf7lrzu9D97bPsfWrxTUjT2znordpcdMXzWHLaH1moO5ElhCZyZsU57ZJMFDhc6F3P75FHFILnYWR8YSIFzwbM2lJjAmRfrAsNpTS581kTzgj5lSAXO3rqYo6QFTkmbFVDS7p7tsYJG8IoPrcApNuWMklbO5sSTFihpoXMH6rND4ZIWOhdEc4KSVhYoaFDSClpJK2coXtJCZ++VM4IYOuSCp/hOeAqE4wZd8FwgzQiElrTgKUDlDIElLXzuos0HhJa08CnDKk960C4EwucuWjlDYBiET0ErZwh9vBVAJa2cIbCkhdAc/FbM5gI2hlMIzYByhsBHTEFU0soZQktaEGvNgWKGJndQAmkGlDOEBlQge8+AcobQgApl3/NXzDA5oKNCald7lbRyhvCSFs5+Jf2qmJ0/hJW0cJ53/n+dpWKGAiUtpGeX9Pcz/enfnTsElrSQ9ilpxQyFSlpQFbVdggJ3UnbLExXgLgqAKyVtdwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIMgXnDBFDj3qe+QAAAAASUVORK5CYII="
+    },
+    {
+     "rol": "etiquetado",
+     "grado": "Oficial Ayudante",
+     "nombre": "Andrés Suárez",
+     "ci": "4130296",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADVUlEQVR42u3cQW7jMBAEQP8g/8hT8v//OMdcAlmyKWlmugrY02YBh81pUkI2jwcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADE+fr+ef73x8oAFCxnJd0jK6sCoeWsBHpkZXVg+MAf/XtqHaRWCYYO/bslzr0HqXwgtJzf+Vquz0pJQ2g5K+keWSlpCC5oJX1vVvIB5bz73yoBTzrAjTcyBdD/ILWSEDD0CsCTDlD49qyk+xykShoCb88KoM9BKiMIvD0rAAcpUHTotwpACdQ/SGUEw4f+VQEogfoHqZxg8NArgBkHqaxgcDm7TffKSlFDaEFvlYBE7rs9e/IB5fyyACTTJyt5weCBV9L9spIXBA6Xoe9T0JU/FyhnQ2895AV5N1RD32sd5AULi7nDIKUPfae8FHTWbHJi+F02QPKGlVfubFpH5dzue1DO8kor5z17wHorZkOvnN2iL3ylsaeo3bSHhq+glbO8emS84oaNcnYrk5tb9Ilro5yDw3crU87y6jGfY4s54bRJumUqZ3lZj8anddp7m5Tw5SYvWQ+5iSSVtIKWmbxk3bqgt75O+IZeZvKS9YUlnbJwaeEraHlN7SSGDUpi+FN+RjjxP97oF6IWMX3j++y+Z71iIX1uAy+z8Bk7+rsxlHP4BvJuzxOP7/36Yk76AQQl7SYWU3Z+t3W/32v96R+tGl7Q8vLEI7Nzy/mdEtemwSVtI3jikVmdzydbp7ybWPO1kFn9QlO0NpBNpKBlVvB1gLlS0gbdEw8FS9r7YwXtlFfQMjtQjFf+lIS5UtIGPfTgMvzHSvrqH2WTj+E36MGHl8zqlrSZCi7o1ae9jaSg00r6k1ckCjp486y4DdhI88tQZrVm00yFboQzH8tsJAXN2tu3mQrZBEcL2G/Fui4jn8V8mikb4bni3dmeMrfyvW6tcqt/ibJiHqmWbCYr3uvmKrv+lyjYtZmsUL+ClF3tubI6LNlMVmbNeipoACWtnAGqlrSCBnizpM98N+n1FMCJJe2/DQMMK2kFDXBDgStngMJlrZwBit+ot77GqgEUKGrlDNCgpK0QQMGitioAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAn1+7M3zYIoixUAAAAABJRU5ErkJggg=="
+    }
+   ],
+   "personas": [
+    {
+     "rol": "victima",
+     "nombre": "Persona Ficticia Tres",
+     "ci": "32109876"
+    },
+    {
+     "rol": "indagado",
+     "nombre": "María Benítez",
+     "ci": "2618874"
+    },
+    {
+     "rol": "testigo",
+     "nombre": "Florencia Medina",
+     "ci": "5644060"
+    }
+   ],
+   "evidencias": [
+    {
+     "cantidad": 1,
+     "descripcion": "Destornillador plano utilizado para forzar la ventana del dormitorio"
+    },
+    {
+     "cantidad": 2,
+     "descripcion": "Huellas dactilares latentes en el vidrio de la ventana"
+    },
+    {
+     "cantidad": 1,
+     "descripcion": "Caja vacía de notebook con número de serie, para cotejo"
+    },
+    {
+     "cantidad": 2,
+     "descripcion": "Moldes de huellas de calzado en el patio trasero"
+    }
+   ]
+  },
+  "traspasos": [
+   {
+    "creado_en": "2026-12-01T03:12:28.151725+00:00",
+    "entrada": {
+     "tipo": "funcionarios",
+     "laboratorio": null,
+     "fecha": "2026-11-30",
+     "hora": "17:30:00",
+     "entrega_grado": "Agente",
+     "entrega_nombre": "Leonardo Da Rosa",
+     "entrega_dependencia": "Policía Científica Rivera",
+     "entrega_aclaracion": "L. Rosa",
+     "entrega_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAAC70lEQVR42u3dUU7jMBSG0e6AfbAU9r8feEJCSIWksZ3/+p4jzSMzE+f6q1uq9vEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAp97ePz5//7EqAGFhFmqAAnEWaoCAOB+Jt5Vj1SHB6mBT/LMRbBw8e4PAOI/4ObgSZrGm7QZZ+bNwJriCjTjf9HcgzleevYk24izSBM6fl0WwQU5uEqvLXQ/oQo0NItIUerYl0tggXuqgyIwINW03iIGnymyINC03iIGnykyINO02iIGn2oO2maXVBjHwVHtGZV5pNXgGnp9zYK9A2MAZePNX7f6bWZYPWsrbmtwVp2f7BoLCaODNn/87BA+YSDs920PwqPOeU3fKDLoO2m6MxKESaadngaZ9mJMHSqSdnl0PpeN69QPMnfRxehZpJgZ69w8j9zkITs+uizaB3uXaTYTTs0izVbR3u1YTIGCuEYJDbUWcngUaRBrhcq0g0k7PIv36XrAfEGmcKG+8Zt9Ijkjj9BwY6S7v3kKkcXouc/1HAyzSiABOzwsPEK8EV6QRadyTiZEecRoWaQQBp+eBJ9rRL1OINNs8ncSD5cpIf6/P7F/02RsIA07PL0Z6xS/3RBqRxvoPCLVnmYgE1r3heok0QuFUaN3dKxBp682ISLtv3DaEqRvCl6ci0hjAGwdv589OsLlFGspGOukrykb/+zb23qG2Imwb6DPRmxnq0V847FPTnKahdKSvDPmIAK6Msg3cI9LuM1tEetRgn4nijJiKs73ivrNVoGcMsRMuyaE2X5SIdLVf8MGM+bNSREa6ymvc4FRNq0AbTOwlkSYw0gYS/o61leGWuBpEOBZqq8LSwBpAEGnCIm3wwEGGwEd7cQaRJiTS3koEIk2xSFspEGkCQ211QKQBRBoAkQbgSaSFGiA80kINEB5pwQYoEGqrAxAaaqsCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACQ4AsFIwi+539hAwAAAABJRU5ErkJggg==",
+     "recibe_grado": "Sargento",
+     "recibe_nombre": "Mónica Varela",
+     "recibe_dependencia": "Sección Rastros - Policía Científica",
+     "recibe_aclaracion": "M. Varela",
+     "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADOklEQVR42u3dS04rQQwF0OyAfbAU9r8fmDFAIuqurs911TkSwyjvle3b7iSQ1wsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBfH59f339/nAop/ehEMAj//DglUvrRCWEYDAWhvagfOXYY3GKSFMx6ka0buyWY3z3GqTN7UdCLbH07+PR20fbCrJ68+zxOnW3DufU5VYAVwawXKTcQLQMz6nnRj6PDWS9SZiBOe27ywzlpUQHbO3ph8bKgF8EWTcjmLKTBUFCkB/QiGApCL9AWBhDQBNdeP4KhUPPQbdUWDQJazYNrrh/B1qLm4QGtH8HWotZCGmzRCGj9CLZoNgg+IQ0GwkVYT4IBRtg9+TfrSwyxYXDxLRrSvvsQg4y6BoT0zL9ZDbZohHPBkHYhwECjnhdD+upjZlwsdB22aNSyMVRnbPK6D1sX6jgppK+EsJDG5oUaTg7pO48T0hhwbM+TQrolcIU08beECOgqvX3l5Yq7Z2l2ENII544h3ftNP7OjNyO2DQzBziHd6zmcuN6c2shOJrtWTmN9f6uHs1i+bTgdA4C62J5t0wgC4aQ3EdQGAPVxgdowqJ2K4Ued9KeQdvbOXa1sz7hSGnjUTCYoCO5YhLTtGSF9PQBX/X/8aUshLQcoWZjRv1iwMhD93WF3QrZnSob0iOBK+Y47wSykd6izXj20SCNCtPUrlGYNq046O6Sr9YHePbRQ75q2pbFbBmHU0AhmdglpPXxgSD8J0b+P671x9x5MXUPVOyp9fGBI9/hWi9GvWQtnZoa1cCaicKPf/Kt24cEcJfaLXj4wpEe+lJB28dEhVAxC750cGtK7v+6moan6UoKPfx5+9a9W9CffFK0rqBLSPpsvpF87fPZzp4sP+T0nmJla8KqFv/s5bZ1A+hYtlDXXtr/iauugckjrW821ZXgJZ6oHtJ7luAuQE6FCSOtbgAEhLZwBNtyihTNAaEgLZ4DAgBbOAIEhLZwBAkPa684AgQEtnAECQ1o4A4SE9Luve3NSAIsDWjgDFAlppwMQFtROAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgix9Xrj8GlGlvqQAAAABJRU5ErkJggg==",
+     "aceptado": true,
+     "observaciones": null
+    }
+   }
+  ]
+ },
+ {
+  "nro_referencia": "S00000007",
+  "departamento": "Montevideo",
+  "estado": "borrador",
+  "creado_en": "2026-12-01T03:25:03.948367+00:00",
+  "cerrado_en": null,
+  "borrador": {
+   "nro_caso": null,
+   "nro_sgsp": null,
+   "fecha": "2026-12-01",
+   "hora": "00:25:00",
+   "unidad_solicitante": null,
+   "direccion": null,
+   "observaciones": null,
+   "custodio_grado": null,
+   "custodio_nombre": null,
+   "custodio_ci": null,
+   "custodio_aclaracion": null,
+   "custodio_firma": null,
+   "participantes": [
+    {
+     "rol": "fijacion",
+     "grado": "Sargento",
+     "nombre": "Marta Silva",
+     "ci": "4312019",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADeElEQVR42u3dy20bQRBFUWXgPBSK889HXmlDQBZnpj+vus4BtLFhmOjpviyOJPLjAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+vrz+ffr+8tqAISF+fXL6gAExlmkAYLi/L8/B2BDoO/8PQAb4izSAMFxFmmATXEWaIDC07NIAwTH+fXfW0mAoDibogEmx/lpXAUaIGx6NkUDBMfZFA0QHGdTNMDAiM4IqUADraJX6XGaooHY6KUGauVjE2ggOs4pkdrxmEzRQOREmhDphCcMgQZibxfsCGPSNG+KBrYHOiFSqbdZKgTaJ8RAwziviHT6NyiTw+fzFuHgQO8OVZWwpD2ud76xK9LQYHqeFehKMUl5jO+EWKCh2fQ8MlRVp7wnj/fJxHt3QhZpaDI9zwxVxbW7c+9+9FelyR+YPD0/fQl9wv3RO9PrjjALNDScnu9G+qT7oj9Fc/TEO/pDCEQaDp+eR0yTpz3ZVfgpCoGGJtPzk2ny1DWt9CZTTgMcPj3fmSY9+ZmigQ0B8csS9gEQPjmJgL0ACCb2Q7tr5tqZmLAnCA2za2dawr4gOM6um0kJe4OgMFsZUxICTVicrYoDiD2COGN6RqD5Lc5WxMEDT+Ti7KWHQ4cnc8R5UZyrfICoq4dAG/raxjn9Q0RdQUS6RlOszMDYJb/XrwuOQNca9qzOpFsFqZ/y7OoxY79XGaCE2WaN2dguOp2m6Kq3G53RTZPErsV34ekU6EofLybMYS/1Vl4EF59OkX4nxEnnwdkMi/OKSHtXK7oF+s5+330unMvwzTnj4ggzVYaUp7cmRgwiu86Hs1lgY468SMLMSWdhdph3R9r5LPLSbuTmctGpGOhdYd4VTOe08Ms6cabLmUjav6v+f+e06IW8skmFmepnI/3H3QRaoG9FWpipcDau7N/EH9MTZ3F+e/P6BiAnRLrzuzs6s8WfXa+G2tWgSqSr7WGBNj0/2uSuBpUj3e2sO7sHTc9wcqQ7nnftOGx6Bs4489ohzkDgFK0dkxfLvV/QjBG/IWk1L8b26i+DWEEQaXFeGOj094oFagfaCg4OtTgDTyKtH4tCbZWAK9HVjwWxtiLA1fDqCEDgICfOAGGRdmsUoEigrRBAYKitCgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF39A8pvThp1i+F0AAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "fotografo",
+     "grado": "Agente",
+     "nombre": "Valentina Díaz",
+     "ci": "1789620",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADV0lEQVR42u3dS27DMAwFwNyg9+hRev/7tOguixbwR5IfqRmguyIIJPKZcRz79QIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhvr4/Pr+/bMSAGHBLKABgsNZQAMIZ6oWiYKBtb1nNTgVzIoHhDPh4ayIQDjzYDAf/X8rCAKah4NZSINwZnEgXy0ORQVje9NKCOWh55KFNJiemRDKowpCcYH+YUA4mwDA9ExQMJsCwPQsFB9a6IT3YRIAPVPiNMLKBU/68YhiA/0SH85PnFpI2GgTAeiV2FMaq0M6cZMVHeiT6KPeiuBMPQKbDECPxC/qzE1I/5m14gP9EX/EmxGiFe6BYUIAvbF9QJsSwPRsQW8s6shArXT0NSmAniixoLvelEgxgn4oFdAJk7iJAf7uzVm/adAL4eFy5/Uqb66iJK1XrzzabdQnYLsVPPlded3qR96VlxuaUky+K/5Mz5uEyopTIx2naA+11ZsrA3fUo+HsXng4nwndTkEz61yeoBbO7/s7ux7Ovo4aLBbORza6a7jM+LL1v9cT0nsEdNJBQjg3CugzR3tre/2gJaj1ZsKpFrtXtAB229i7X5KODHjNozdXhLTda1AAu2zqiAlYM+nP9FMv6kk4tm+2WfviY6lwRjhzY91X7YugrlMrVkJI8PBHwrRnO6oP0zPC2R6EhaKQNj0jnAkPQyFtekY4o24wPdtwTYaJzlojnBEcmJ45E8w2HSFtfRHOCBBMzwhnhLR1pWg4WxFMetYUR2HUGQIaTYNAsZYIZ1BzAppRjWKT2SlYOnwhrneFM7QKl073tda7GgRaBMzVp5qvfgK2/sXmslUdHgnQEQG+Mqj1r6aA8lP0lcBMD2k9vEE421y6Dwwj6/3JB/eanoUztJuiE58yY3rGxrJ9bSbV+4xJXtVoACg5RSfW+4iQ1sfCGcrXaWrN3w1pfazwofQUnV7vV0NaHyt6KD1MVAmxO5f9qRKg3EBR7Sqlo+/X1VdA+Sm6Yoid/XWj6gDKhXSXO9JVv3kTIKDbhPPRkFYRQLmQ7hZkwhkoG1idwxmg1Ud/4QwQHNJWCCAwqK0KAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAtP1PlSxbKfbSLAAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "planimetrico",
+     "grado": "Agente",
+     "nombre": "Valentina Díaz",
+     "ci": "2801018",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADr0lEQVR42u3dwXHjMAwFUHeQPlKK++8nufvgESWSAIH3ZvaU3YwNEn9BRbFeLwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgHt+ft9/n39UBSBhOAtpgOQBLaQBEoTzt9BWKYAE4Xz16wAEBbSQBkgazp9/V9UANgb07DAHYNP0bIoGSBzOpmiAxAFtigZIGs6maEjazJqy1ppGfw9gcjhrzN7Tsykakoezxuw9PZuiIVE4X/0aPaZnAQ0Jw1lIC2chjQYZvOwQ8ToFtIAW0JSbSEfD9cq14NlHVr/6K5wzfG8IDedvm3vk30b+VF6D9g1nUzSlwvlu8I4EuYBm9t6wB2g5ucyajJ82ot8sE86maITzYFDvaEi/uNDj5FbhUgocPU3cacwVAa1Je4WzkKbs9BwZ0tF3gbAumKMHBKuC6flBSEffR02Nqdn6Y3qe2Lg7GlqT9gxn64/pecLRd3UDuR7dOwitPwJ6Qkh3nO6Es5BGOGtoId3+EoK1R0AfFCZq1CugrT8C+tCgVpH64SykEc5CWjgfGtL2AAJaSAto0zSaxkYT0vaZkMb0LHDsM3sABLQGVSfvDeGshuWO7Z6eLaQRLpozaTj7nO179dMVCGh13BLOnlQT917d2idULHbjKXr18yK7hcrM9xvxIWEIaPU8LFCiH0XWMaRXnmoQKKboYq/3yaPI7IN1pxpdVzQALXDvuj6diHc/iqxLSF+tsZAW0BSeolcGiPC4V4fRU4o6F25WC9u3tquO4K6R3q9z5NPsNWvSJ5RYnb4np5n3NvsB1rN6P6mbehecoi1o3xrvug3MDrgWwO4116wCWo2XNbJgnnPamHVLnv1/eAE1Us+TkxDNHdJV95uJSkBbc1Pu0UFdsbePDejIF61J+21S4ezUJpwPeeGatFfNhbOQljOHFE+j9tis7qqw36LX/eg9Fx3QtnCtursfmYyDoIY1Pbdec592RsZJusS+2/kmNGu99RbKZAzpMnswomAat8aRUyAz+5Q1e29qWOHc8j9la0rmoC61L1c9NdmEVTOgrSk7Q/ruhzY59g4W3NY8P6StKVEBnuWKwBEhvfuaEvEBbU2JDuq2AT3y5gRyz1OT9SVzUJffn6OPvdewfaZoa03mkG6zP122MEULZ07OJoXQqG1C2rpzUj61L4LtUXudhTMVLnmAExMAjo0AQlo4AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB08w+wr6iSutjLLgAAAABJRU5ErkJggg=="
+    },
+    {
+     "rol": "coleccion",
+     "grado": "Oficial Ayudante",
+     "nombre": "Carolina Sosa",
+     "ci": "1585989",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADDklEQVR42u3dYVKDMBSF0e7AfbgU978fXYDMFJoE3n05Z8Z/2lYSvkak8HoBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPDf1/fP79GXLQNQMM5CDVA8ziIN2fu0rdJgIA009Fxw2TLN4vzp9wL1/hq2dZrG+ehnbEHI36dpNpAmANTfr22NjQfSRABxpuhAmgwgzvGHDqptsJmvy6QAgY4LcuX/os5+LSYGiHN8mCuEesXzmxwgzlFhPvv9XQbSJAGBLhvm0cfoMJAmCYhzZJjPPGb6QJos8EybxHlBTO+K9J3hFGiweo4O87vn6hBokQaLoegw3xHpJ4Ip0GAh1CbOqyLd8WwRYMNFUMXzlGf+E9I7PFg9C3ORSHf8QAyw0eq58jUzZp1n7Z0erJ7FucBrrPj7CDTYn24/hPBkpM9+lNw7Plg9i/NDkU6555hIg9Vz+1gkxlmgwT601btQ4p16RRqsnhFpsN/A6MrfFgGrZzZbDSQdnydnQdHxGu6wdNKN3nbMxGd0TokzDndMjrJgM3teCTTtd4ZVqxrB5pO5NWv+ijPbrVhmTGCxNger3WPUfCM+1E+/FqO2d5jPPJ5As1WovSZWjWmV6JtbUGTVRZ84jz6HOQVCbcxuGq8rc8RcggY7PXnj5KwhEGkKj48wQ7EQ2CLCfCXURgxEWpwBcUi9lVpyzKxOgfhIdzwmKsxAfKQ7nlEgzsBQNFJeU1rshBmIX0V3/GSbOAPxkZ51pTaHNACRLrTKrH6YRpyBFoFO/itAnIFWkV5178cKcTajgNhIr77WsTgDAl3ouSpcDc4sAqIj3eVO0+IMtIp0+huAOAMC7TkA7gtQ+jFucQZaRjr9ND5xBsoGetYHSZLPsHDcGWi3ik7+KLk4A20jnXwxpqOfFWegRaSTL2cqzkBkoFOv13w2uO4dCMRH+iha1cN29ZZawgxERzotbuIMbB/p5N/DKAMtQ23LAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsJM/iYgiYADz57UAAAAASUVORK5CYII="
+    },
+    {
+     "rol": "embalaje",
+     "grado": "Oficial Principal",
+     "nombre": "Carolina Sosa",
+     "ci": "1495854",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADnUlEQVR42u3dUVJiQQwFUHbgPlyK+9+P/lOlqO91+nZyTtV8ORaQdO4LzACPBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIz19v7x+fxHVQDCgllIAxwQ0EIaICCcv/uZSgFsCucrfweAos1ZSAOEb88CGiA4nIV0/rMf/7gLg8P5+XdVMT+YhTYIaA4LZ2ENDcNZSGeF852hrsLQIJwF9Nm9exXaKg1NAtpAnxfOd23mQPCQG+bzw1lIQ9MhN8h9Avq7oFZ9OHjIDXKfcN55m2DIF75+qcprezfhwgDC2SDrnd4e03e112hbtO1ZUATOq7oLZwFte7ZFB4ezugtnIW17FtJh4awqGi2gBbSQVlt2PC2qbrYD1ruWQkRduRDGCU+RHLTedRQm6smBwSyg5wytUFFLHmd+RKTD1r+Gq9+ROiW0hHPDYBYwArpbuEz9jGpz0iicHTzh3DGkp36RgO1ZMDt8Ajq6z6/Oe+eQNh+Hh7MDKKA7h/Rvz3vHkLbA2JoFjZpFBs5/zrvZYHsod36dTdfnBPRPj+HKme8yJ7bnsNCd/G3KDuKcelWc+Q7zYiYEs23B4EbPw9TzZB4OCWfBQ+c6rTz7J8+RWdh4AFXFobRZ1fT+5PcGmAXFFtLqo17us3BWDYdTfdRMZii0ugkaDg9oXRM0Dqm6mEX304FA/QS02ulvyIM0SELamXKenPfAgyxY1FFAq6H+hg62QZoV0hX30cWq92yO6++uB2uQZtS0+t2fzlTvWo7r766hNkjrwzA5mFfdV+eq74yOXeqqH7TtuTYYk8L5p58LZ8ub/gY0wiDtDcjq2626mDhXfWd1/FJX9eBtz5kvMdwVjlc/NP6O7+HT/V7zqreFRTBE+UH9lx6t+ND4K7+v4/1mVkAXNkKhzwzrHVu4ARbQeltYDIXuHd4r7ocBnhvSelvcCMXuGdirb3vVyyLkzq7eFl+1FJs7B9QA932pQW83XC0Vm1VbvEr12aL1dsPVUsFZFdIq1GeL1ttNV0sFZ0VIq0yPkNbbzY1QdFzo5YJwDhwIRQch7VlReCNUE2SDrTloi9YA6B/Q1R8LwM1XSlWEuSEtmAO3aI2AeSHt/64fskVrBAhpwRy4RWsICGk5ELhFawpAYEi7agKEPI0RzgDBIe31JoBDQlp1AAJDWlUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABKfQH24ZsANM2AdwAAAABJRU5ErkJggg=="
+    },
+    {
+     "rol": "etiquetado",
+     "grado": "Agente",
+     "nombre": "Jorge Rodríguez",
+     "ci": "6290073",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADNUlEQVR42u3dUW7bMBAEUN8g98hRcv/7JF8BDCMBJIsiZ5fvAf1q41jUcLpSWuvxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2MPH59f38y8rAhBWzIoaoEA5K2mAkHI+8nsATCznq38OgInlrKQBFhb0XaUOwIRyHvG1sOwSUXDpXs5KmpKFrKzZqaCfX8eKUq6UFTWdy9kUTYlifudrrS7Vy1lJE1nMo17PSqOgIaRMlTTdyllJs7ScK38f+Ct3VV8f4Z1WmEqaLtOzKZpW5bz6+2J6NkWjnE0ebDI9yzKtJ1jBpkuu5Jh2txfc7qBbQcsxrcpQSdOlKGWYliWopOlQkjJM2+AINx0yJMO0LT4lTfXsyDCtwyLgVM+NDLNFQftBDxVzrqBpHZKE/4Juk8m5kkY4Fpa0hw7IuqsxhDaspD0ZRs47vT95Fdo2x3M2zEIv54nv02BRPLhdN+OoJzKfeS2B3+PKqsJ7dfVnqmgX9Dse4SVtyjlhwPjvNeVVOS8N+ZHjHD1NCLxyThkwzl79SY+CXlbUr8d856WeklbOs47B7Qrl3KqkZ92Ds1Gyr5yqH497yU1DvPvGXfEAXOlbd6VkwMD0bMqy7iHFZcBAOWPtwyZIVwooCax/yOW8NaXcJbVyyM6ClVDKFAmecjZF2xuKmE0DKOimaAMLHLyl4Z94ycfOP9BSysSE8mqZKwJTtFKGBeV8d0nbDAo6qZDlkLKXrqPDbFMoaVMyDC7EEQG3QRS0UoabCnHkRw06O/vkZlUxO5Nst9HObgQbxxQ9s5ydObafgq58lrEzIz935g5sroePGjRFry9nZwgFPaConRE5Us6wcFPZRKboGblyRrChIGCKVs7YTBD4l75yRjlDYLaUMzYRBE7RyhnlDKEZk2VMNxCYM+WMyQYCsybH2DAQOEW774yChsDMKWdsFAicopUzyhlC8yfH2CAQmEEZxsaACTm88nQdK4lyhoCS9omHKGgILGnlzDabwUqQXNK/GfUQB4DQklbMAEVK2goBBBW11QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4G0/PqlGkOkUSZgAAAAASUVORK5CYII="
+    }
+   ],
+   "personas": [
+    {
+     "rol": "testigo",
+     "nombre": "Juan Pereira",
+     "ci": "5669643"
+    }
+   ],
+   "evidencias": []
+  },
+  "traspasos": []
+ },
+ {
+  "nro_referencia": "B00000008",
+  "departamento": "Maldonado",
+  "estado": "borrador",
+  "creado_en": "2026-12-02T12:29:26.606041+00:00",
+  "cerrado_en": null,
+  "borrador": {
+   "nro_caso": null,
+   "nro_sgsp": null,
+   "fecha": "2026-12-02",
+   "hora": "09:29:00",
+   "unidad_solicitante": null,
+   "direccion": null,
+   "observaciones": null,
+   "custodio_grado": null,
+   "custodio_nombre": null,
+   "custodio_ci": null,
+   "custodio_aclaracion": null,
+   "custodio_firma": null,
+   "participantes": [
+    {
+     "rol": "fijacion",
+     "grado": "Cabo",
+     "nombre": "Diego Martínez",
+     "ci": "4148827",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADvElEQVR42u3dy23jQBAFQGbgPByK88/HvvokiBoO2f26CvBtDaz68zSkLOk4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4xtf3z++rHxXq1UeV4NIwUJW64axP/fqoGjilDQtnferTRxVhSxCoVL2l1ivhzOBbGoarx1ILarc2cEozZIWXWkgLZ4ae0gxbn6UW0rV6qRLcegmtgj2WWlA7PTMgnA1d36UW0k7PDAhng9d3qYW00zMDwllA915qIe30THA4G8D+Sy2gBTRFg/nqF59UuGdoCmnhTLFg3vXCk2r3XGo9FNAUCOXdLzypvIBGTfkglO94wUkX+tZRoNgJwoLZQGbVUEjbB24KZwPpklhAC2cKBbOhtNRCWi8pFs4G01Lro14inA3mgLo5RdsBFsPZcFpqvdRLD0Y46+nggNbLwTUzBFnhLKCz6qWXw+uVGtBX3Svu+IljljovoPVz8OynDcFVbxrp/HGQljpn9vVSnSIe3Dvv6Dv7paxd62Kpc+rkFG3mI4bgVaieDe/u9bDQWXXSTzU6EgLpk9NxWjhb6rz66KX6HN3vt67cX078+iFLnVUf/VSbY0pAG1oEtIOlB+v/a6nVxazr5cxBMLDqM6ku+ulJ6+j2lmYDa6GnzI2ZN99tBsGgqtPEeuz80mHvmjXIThL6aG6KPIbOf800fq4rN0ro5NdqR2CkzM3q40h4L4AMKBzSmpNbr12hkXTVtfJY3qln9ZB2BV24URqTW7OdJ7u0ubnqDVqddl84NyiI5uTV7J0QXgnqxKVeqcHO3xHQg4uiOXkhfTZ0V/791L1cCdpK9bP/xYujOVm1u+JE/Or3Ej9j5exepty/F84NLnc0KGfAd3zjTfoHYD1ZAwFtyYXzkBruCI6J4XxnDSrsvv0vXCwNyhj0HeE5OZzvrMETdRXODYqmSRlPdHeEpznJ3Hs9LVw4Dcq5AtJL82NewhZOk/rWc/JtB/NjXuKfTTWpX9/cEzY/wnnYsqt0jb5N+4Z07tl789L8GVWVn7mUXAlkvZszP4J5cECr8H0hfdWP6tp74Rwe0ppWM6RVjZW9N1cBIa1pdYJadbhq781XoSUX0DDzyd2pOfgUrYGQcwUmmMNCWhMhN6RVqnFIayRkBrXKBAW0CgIUCmnPtgAFQ1o4AzwY0JO/Ow6gRUj/D2HhDFAwpIUzQIOQVh2AgkGtIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwHZ/0568LHCxJocAAAAASUVORK5CYII="
+    },
+    {
+     "rol": "fotografo",
+     "grado": "Subcomisario",
+     "nombre": "Ana Pérez",
+     "ci": "1714585",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADkklEQVR42u3d200jQRAFUGdAHoRC/vmYX4RsMdg9PVW3zpH2a9FqXY873eZ1uwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMDbPj6/7j//qAhAsWAW0gDFw1lIAxQK52d/p1oAF4Xzqx9Dv1uRCvXpmcoYhvvRj1W5noFs+fv3TqWEs5AeEMoWv28PVUw4C+nwE5fFr9tHvTIULzfakNQO5p0Pa/buoqA2EEK6YThXmAn21F1IG4h//VuqWucqLKTn3WL1LHTBBfTch6ue5t1k9c5AWOjgcHaK7n2T1TsDIaCDw1lP9/f0rNux/llwJ67wgNbT3vuof82G4ayGGYa8sNTTvrUV0sLZMoefZC1477oKaeEspMNDUk9711RIW27LHHyCtdz96ymkDYJlDn7g6Wn/WgppJy/LLKApXEsBXSycBbRF1lc9FdJOz5ZZQONGRIenowHIO+XoaU5PnaINgAEIDEM9dSMiJBQNQN7DTU/zbkT66UpMSN301I0IA6CXhWump3k3Iv10JSakXnrqgUvIE9ATWkDrZ4+A1tPhA6BbOYuip1l10s/BC+0Jnbck+pn5wNVTC01QP/U0Z+b100IbgKDl0M+seddPC20A9FM466mFNrj66f99zZwKaMvcfgAMQcZSpPTy94/offRnwnzbTQvttzoI6FbBfGRmk+babg4/gQrpzH4mhfOr4S2gBXTklVI/vYarw3nVSdtMCuh70muZdkJJOj13nMl3Zil9JoW0oi0LaW8NeC1ubmZT0YS0fga8FuE873anYMUCXaCZT+FsRhWrcFh3eAB431I466diCelFwbxyydM/sVT19+7ZH7mjSA2Deuf73ulhUfGXFtsf2aNIhUP6Ue1WfLfYu1+mlV7/7jcqZM/4hd4Z0mf8vIVJP6fhiqU+2q8pX58spBVnZFCffUqbFBg7Pxcw4RuaZJDTs7c9TrxOTwyN1d+lJ5gFtMJQ7qQ+5XDxSs2EsixSFJaFtBvg3tsNskhBEDgL37IwQRk3IgENYSGtWjLJ0wqKhbQKySVFAKcw9E9AA/Ip7qkjnAGn6IJPHeEMOEVf/IJ8pxngFF08pJ/9anetB1JO0a1yzZcbAVNCumW2CWcg8V2Bv94tiLwiAHR9V0C+ARQNadUBKBbSKgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAh30DWO2xnsIbl4wAAAAASUVORK5CYII="
+    },
+    {
+     "rol": "planimetrico",
+     "grado": "Oficial Principal",
+     "nombre": "Jorge Rodríguez",
+     "ci": "4361401",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADIUlEQVR42u3dS1JjMQwF0OyAfbAU9r8fGDGhisrLiz9X1jlVmTWdtCxfy2kCjwcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAyH59f378P1QAIC+a/D9XpsdYqA8XC2ebttc7WGgpMUjZuz3C21hC6Ya/8OZU7Y73v9gMQsGGF9JlrPbIvgM0b9p2vof5aW28I37BCut96C2nYuFnvbjqbtsdhbK2hWDjbtDXXfGfIA4uvqzbt+dOz9YaC4TxyOiN7ep7dQ8+ex/dpc9y0s+rvtll69dPMgHz1QzR6j61T7ozJJ31KI39dZr5VNuJh5Vl+tatwJbWCPW5jo3rr3X4X1JQN6tUNa1P0mJ5HhPTsQURQsz2or/7MjFVNajP0mZ7vDgIrQlRQGyjigjqhKW2Evs2e2J9C2kARH9ROQQHdvTcFda1Ma/H2h5NQw6cOEUmvS7cIZwGB+ocPNSojnAUEbjDBQa0qelVIo+5CWu3VXFCoO67awhmLIJyFNOosMFBv4aG+CAw3FnVEbYU06ixI1BTBoflRU7XE4jgE9S3edxYg6qu+QloNESBqK2BQO0GCugoZdUOQ2ASos5pZMAvm0FNrex1NbhPQs94pv7BDX2pytVRH/ftPMPu1dwgWQaHuBcJ51evWl5och5z+fRLOz4LbvkbAOOD07+JwvhPiK18HQkY40KJ/74TijCAVzoIGB5v+HRSKI6dp4SxscKjp38HPPSKkhbMmR60cmJP64J2QFs4NQ2fkQr/ybUezHsLZoVnh+V7tXeGsycuG8oywtiFM0bMPhCt9u/PDLxSdpJNDeURY2xCm6FXPs/OGyGEhvWpqndnswtkUnfhWinBm2jRc9d/lKmmKTglofUjbq9Yphw7rpmi9QPmp89RDSCf0nqL1AgSGtaqYogU0QOgULZwBQkNaOAMEBrTpGSAwpIUzQGBI+89igMUB7ZOjAEVDWjgDBIa0cAYICmmfHAUoFNIqBBAY0ioDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFz0A8vTPYSEUHx3AAAAAElFTkSuQmCC"
+    },
+    {
+     "rol": "coleccion",
+     "grado": "Oficial Ayudante",
+     "nombre": "Pablo Núñez",
+     "ci": "4801150",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADzklEQVR42u3dS07cUBAFUHaQfbAU9r+fZMQECYHT/lTde47EKBC1X1XdfjaN/fYGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwyZ/3j7+fX1YDYFgwf/2yOgDDgllIAwwL5+/+zYoBPBTOP32fVQO4OZyPfL/Vg8GnvmTV9+jPWD0YGM6Cujec7aJhSTgb0r5wFtIwLJx/G95WLqO+AhoChldId+6ev/4/VhSGDq+Q7gxnIQ2LhldI94WzgIYHBviMADC4c8P5ioBW67AGUdTM3ZUa94SzXXRwMBvgrN2zN+OuSxt20SXhrLi5A6zG+eFsFx0UzgY4f/dsN90XzgJ6eThP2WUJi+d3WNZ+3gwKaY3xaEO5xDJjqKx75u5ZQJc0xhWD6zr4vKGy7nnhLKBLGuPMwXUdfPZACeqccBbSRY3x6tD+z+A3BsWEYxXS162lgOa2SxN3DHxTUEw6TiGdU1P1K2qMV3fBr+6+7Z77doBmUEhrjBN3V1f8sq8hJKYen4Dev2bqVzboT3wSIzkoph+XkN591qF+hYN098fkBLQhN4N20Rrj5EseQiIvoA36vv5UN82h0cKPR0jvnj910xyONXxoBLSAxsDUNNrGYxHSO9dDzTSHYy4ZGCG9cx3UTHM4dgGtD/WccHZbTgGtBo5fQGsOa2BQ9GFIDYW0odBsAtoM6j3hbD12rkfiJ1F8kki9qhfcHwpkDEvyX0P6LL4erHzBwjlnYNIDuuGugz7i6QW7tBG6Puk3fbrq8WjTnjjjzNMLFs5ha9S0wzzr8WhTgtptBrxg4Ry+Vm2P7/rtsR69x7inZBdmy7QX67pzXtM1/iLtyBPcf6rfUyHtVrdesHAOX7fme6acvSu+u84NvzcQ0MK5uuna/6Dj7MsVHhRR2JdTHpMunPOGyn0rzr88cWdAp9fGCxbOtSGtpjvrbB4FtGYoeMNT152zo252XsI5PKTVdmed1c0uWiMUhLTa7nsjNJMCetxpuJD25iuk1U1IC+cRIe3zs0JaOAtojVAc0uq762zJTApojVAS0uq7K6Sd0Qpp4Ryy0xLQWfUVzgJaQBftptV4T0gL55ACG1whrcY59Z32MAAe3kVrhI6QVucd9RXOdtFOo8qCWo13hrTVKd9Fa4b8kFbjng0XQUXVEDm7LWdIELSLNrTZp8VOl2HpLtrg5oe0GsPCkDa4fUFthWDYkApnfWA1wCkvAGeFtFUCGBjSVgcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAY/4BrDbRSLbL8YMAAAAASUVORK5CYII="
+    },
+    {
+     "rol": "embalaje",
+     "grado": "Oficial Principal",
+     "nombre": "Jorge Rodríguez",
+     "ci": "4377956",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADXElEQVR42u3dW07jQBAFUO+AfbAU9r8f+EdgxU53vXyOND+IiUL79qU6k3GOAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCfHx+ff/+Y1UACpazogYoXs5KGqBAQZ8Vt5UCKFDOV78HgOByVtIAjQpaSQMUKWdTNEBCQUcUO3DxiGqTycLd6y87EFDONprpOaPgIX3K6FLONppcK2lGFFr3n8UmY9X19guektPmlHJW0qZnp0xal/PZ1yeUs41melbSjJguOpX01edpk8m3kqZ9eDuU9N3nZ5OZnlefPiE8vJWD6P2tZP3yVdKUCW/FIK54TjaXAWR1ScsTKeF9J4Cr3ymycjPYUAaQnUUtW4S/JHD3jmCrgrwy/DaSASSipOWLkPC+ErqrxXznPcwrA28TGUBM1IwJ787Szfg4IptHvqPL2hVj69Fv58sWGcdFm0dBRxa1K8b28O4o0Mzjoc0j354r7afnrKOhzcOEayZnCIP1etS1mnhjL0zPKGjlPOj5e/eIsrFulCm2ztdo5+1QFbTpWUmjnIvkzH+UUTCO0CjngntVVk3PSsFaKuaCBS2jpmdraT2Vc8E9K5umZ2wE5VywpGXS9MzDC0OOaw4CcijUKGk5Lpgx+RNslLQMF8uY3Ak2G46jWNMdJS0tyhnrbj2d2DB1KBXraB1RziiX0mtoJVDOKOhCx2s5RjmjpN8oZh/YC0UmGp5bNtGfCynLKGcU9IKMrc6gLKOcUdI3Mrbqe195HKnh8NE4yNq6jK28h7HE0LLolLMpunLGov8eD3uZIPofREwZpuhpA8A7k7dc07akhdgU3eF0dvVx5Jr2RS3EpujI7EeVvVxTetpQ0KboqcPG2WN7WYMxJS3IpuiuJ0H3MWb8VCTECnp3OUe/hKKcGTFJC7KSrnSam/4cMUUrZ45d966QFQgqVJtOVpQzFN94VtUUrZyhYEFbUVnxSxxsPBplRUYgaQK28RS0cgaTEc2y4nVnSCppG09WXr1vhYyAgiYhK39df+UMiSVt8+HGQlCwpG0+/itj5QwJm+7s68iLbEChycgG5CwvVgQSS9rqABQraqsBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8GQ/XNpsQv1dA4gAAAAASUVORK5CYII="
+    },
+    {
+     "rol": "etiquetado",
+     "grado": "Cabo",
+     "nombre": "Ana Pérez",
+     "ci": "6881771",
+     "firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADGklEQVR42u3cUU4jMRAE0NyAe3AU7n8fEL+RQJnYHle335P2l0081ZVOGPJ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD08PH59f37z0kAhBa0kgYILmhFDRBe0k4EQEnDn+/k5BD+GRSnwc5ylkOwSRNazHIItmhCytmyAEqaAuWspEFJUyBXShoUNMGZUtKgpAnOkiyCwWBxhkZyJItgKAgs5+ef52RBSRNUzrIIBoPQcpZFMBSE50UWwWAQtjnLIhgMwsv5+f9z8rBpCKmZizsLWg5BSRNSzLZoGdM/SpoCwyKD52ZNBylp17jAgMjg2cV8NYdH5UVJG5Kkx+rK1Z7zqxm7ks1jt24lfVYxpz9uV7FmHkZ+9qptW0kTP4wVH7+ree/HDLuK+d3H7aIaFNdOQbd8oZ5ZfKkbuUHHux8lXT4PI0WtK5Q0B5Wzkt5zdlc2ah85GH4Ovz5yt+eFzS/qDAuuiy06PA/KWRmgwDzH8LNSykoaxeW5OiOUtGGUOXlAIFBWS5+37JlHhMK5K2l5QDhw3kpaHhAQZ92wqGUChOTlrW7lrU5S51zkAWF5s5hXfrOXtDkfeUBgJpbzrG8JkzTnpKARmgkfZ4wWtXJW0sqZJeE5qZxnlrpyVl7KGQG6sZxHPhIxiDLoRRtb9I3DoZyVtOeEIIVvLsrZtqmcESiDLoOeB/QKlXKWw6T8ySCGQzm3zaFyhobD4SpaFHYWswzSYjhGw20w5DCplOWPFlv0yL3FhkNBJxaz/FF+ON79ww/3H8uhYoaFwzHj+zAMh3dzPsqAyQU9+0+uXR053FXOrghthkPAqbhFyy3tS1rIqbhFyyxlh2PkqzqdJOlbtMzSuqQVM1W3aLmlVUm/cm+yU6NCScstbUtaOVO5oOWWo0raCVGppGWXI4raiXB39pQzQMMtWjkDBJa0d38ANxX0yFfUOkmAgC1aOQMElrRyBthc0s/l61ZQgKCCdp8+QLGSdkoAYUXtVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANvsBeMk3fLSp/DMAAAAASUVORK5CYII="
+    }
+   ],
+   "personas": [
+    {
+     "rol": "victima",
+     "nombre": "Gonzalo Méndez",
+     "ci": "1815097"
+    },
+    {
+     "rol": "testigo",
+     "nombre": "María Benítez",
+     "ci": "4241099"
+    },
+    {
+     "rol": "denunciante",
+     "nombre": "Florencia Medina",
+     "ci": "4164226"
+    }
+   ],
+   "evidencias": []
+  },
+  "traspasos": []
+ }
+]
