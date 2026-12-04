@@ -81,8 +81,6 @@ def borrador_completo(**cambios: Any) -> dict[str, Any]:
         "hora": "21:30",
         "unidad_solicitante": "URPM",
         "direccion": "Av. Roosevelt 1234, Maldonado",
-        "victima_nombre": "Persona Ficticia",
-        "victima_ci": "1.234.567-8",
         "observaciones": "Datos de prueba",
         "custodio_grado": "Cabo",
         "custodio_nombre": "Ana Pérez",
@@ -92,6 +90,10 @@ def borrador_completo(**cambios: Any) -> dict[str, Any]:
         "participantes": [
             {"rol": rol, "grado": "Agente", "nombre": "Luis Gómez", "ci": "3456789", "firma": FIRMA}
             for rol in ROLES
+        ],
+        "personas": [
+            {"rol": "victima", "nombre": "Persona Ficticia", "ci": "1.234.567-8"},
+            {"rol": "testigo", "nombre": "Testigo Ficticio", "ci": "2345678"},
         ],
         "evidencias": [{"cantidad": 1, "descripcion": "Arma blanca tipo cuchillo, mango negro"}],
     }

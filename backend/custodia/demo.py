@@ -17,7 +17,13 @@ from sqlalchemy.orm import Session
 from .config import ZONA_HORARIA, Settings
 from .db import crear_engine, inicializar
 from .models import Cadena, Departamento, Evento, RolEscena
-from .schemas import CadenaBorrador, EvidenciaEntrada, ParticipanteEntrada, TraspasoEntrada
+from .schemas import (
+    CadenaBorrador,
+    EvidenciaEntrada,
+    ParticipanteEntrada,
+    PersonaEntrada,
+    TraspasoEntrada,
+)
 from .services import cerrar_cadena, crear_cadena, guardar_borrador, registrar_traspaso
 
 
@@ -70,6 +76,22 @@ EVIDENCIAS = [
 CALLES = ["Av. Roosevelt", "Calle 20", "Av. Italia", "Rambla Costanera", "Av. Artigas", "Calle Sarandí"]
 
 
+PERSONAS = [
+    "Juan Pereira", "María Benítez", "Roberto Acosta", "Laura Castro", "Gonzalo Méndez", "Paula Ríos",
+    "Federico Ramos", "Natalia Vega", "Sebastián Torres", "Florencia Medina",
+]  # fmt: skip
+
+
+def personas_ficticias(rng: random.Random) -> list[PersonaEntrada]:
+    """Víctima casi siempre; indagado, testigo y denunciante según el caso."""
+    probabilidades = {"victima": 0.8, "indagado": 0.5, "testigo": 0.6, "denunciante": 0.7}
+    roles = [rol for rol, prob in probabilidades.items() if rng.random() < prob]
+    return [
+        PersonaEntrada(rol=rol, nombre=rng.choice(PERSONAS), ci=str(rng.randint(1_000_000, 6_999_999)))
+        for rol in roles
+    ]
+
+
 def _persona(rng: random.Random) -> tuple[str, str, str]:
     return rng.choice(GRADOS), rng.choice(NOMBRES), str(rng.randint(1_000_000, 6_999_999))
 
@@ -109,8 +131,7 @@ def cargar(session: Session, cantidad: int = 18) -> None:
             hora=time(momento.hour, momento.minute),
             unidad_solicitante=rng.choice(["URPM", "Seccional 1ª", "Seccional 10ª", "DIPN"]),
             direccion=f"{rng.choice(CALLES)} {rng.randint(100, 3999)}, {departamento.nombre}",
-            victima_nombre="Persona Ficticia" if rng.random() > 0.4 else None,
-            victima_ci="1234567" if rng.random() > 0.5 else None,
+            personas=personas_ficticias(rng),
             observaciones="Datos de demostración. Escena preservada con cinta perimetral.",
             custodio_grado=grado,
             custodio_nombre=nombre,

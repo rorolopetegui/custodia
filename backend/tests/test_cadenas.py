@@ -66,7 +66,8 @@ def test_guardar_borrador_normaliza_datos(client: TestClient, departamento_id: C
 
     assert respuesta.status_code == 200, respuesta.text
     cadena = respuesta.json()
-    assert cadena["victima_ci"] == "12345678"
+    assert cadena["personas"][0] == {"rol": "victima", "nombre": "Persona Ficticia", "ci": "12345678"}
+    assert [p["rol"] for p in cadena["personas"]] == ["victima", "testigo"]
     assert cadena["nro_caso"] is None
     assert cadena["nro_sgsp"] is None
     assert cadena["participantes"][0]["firma"].startswith("data:image/png")
@@ -210,3 +211,36 @@ def test_listado_con_busqueda_y_filtros(client: TestClient, departamento_id: Cal
     )
     assert client.get("/api/cadenas", params={"q": "%"}).json()["total"] == 0
     assert "custodio_firma" not in todas["items"][0]
+
+
+def test_personas_vinculadas_exigen_nombre_y_cedula(
+    client: TestClient, departamento_id: Callable[[str], int]
+) -> None:
+    ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
+    personas = [
+        {"rol": "indagado", "nombre": "Sin Cédula"},
+        {"rol": "denunciante", "nombre": " ", "ci": "3456789"},
+    ]
+    assert client.put(f"/api/cadenas/{ref}", json=borrador_completo(personas=personas)).status_code == 200
+
+    respuesta = client.post(f"/api/cadenas/{ref}/cerrar")
+
+    assert respuesta.status_code == 422
+    assert [(e["campo"], e["mensaje"]) for e in respuesta.json()["errores"]] == [
+        ("personas.0.ci", "Indagado: falta la cédula"),
+        ("personas.1.nombre", "Denunciante: falta el nombre completo"),
+    ]
+
+
+def test_personas_vinculadas_son_opcionales(
+    client: TestClient, departamento_id: Callable[[str], int]
+) -> None:
+    ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
+    client.put(f"/api/cadenas/{ref}", json=borrador_completo(personas=[]))
+    assert client.post(f"/api/cadenas/{ref}/cerrar").status_code == 200
+
+
+def test_rol_de_persona_invalido(client: TestClient, departamento_id: Callable[[str], int]) -> None:
+    ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
+    personas = [{"rol": "otro", "nombre": "X"}]
+    assert client.put(f"/api/cadenas/{ref}", json=borrador_completo(personas=personas)).status_code == 422
