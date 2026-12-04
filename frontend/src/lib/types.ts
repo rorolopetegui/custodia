@@ -39,9 +39,13 @@ export interface Evidencia {
   descripcion: string
 }
 
+export type TipoTraspaso = 'funcionarios' | 'laboratorio'
+
 export interface Traspaso {
   id: number
   orden: number
+  tipo: TipoTraspaso
+  laboratorio: string | null
   fecha: string
   hora: string
   entrega_grado: string | null

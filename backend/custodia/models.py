@@ -102,6 +102,13 @@ ETIQUETAS_ROL_PERSONA: dict[RolPersona, str] = {
 }
 
 
+class TipoTraspaso(enum.StrEnum):
+    FUNCIONARIOS = "funcionarios"
+    """Entre funcionarios (traslado, depósito, fiscalía...)."""
+    LABORATORIO = "laboratorio"
+    """Recepción de la evidencia en un laboratorio."""
+
+
 class TipoEvento(enum.StrEnum):
     CADENA_CREADA = "cadena_creada"
     BORRADOR_GUARDADO = "borrador_guardado"
@@ -272,6 +279,8 @@ class Traspaso(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     cadena_id: Mapped[int] = mapped_column(ForeignKey("cadena.id", ondelete="CASCADE"), index=True)
     orden: Mapped[int] = mapped_column(Integer)
+    tipo: Mapped[TipoTraspaso] = mapped_column(_enum(TipoTraspaso), default=TipoTraspaso.FUNCIONARIOS)
+    laboratorio: Mapped[str | None] = mapped_column(String(120))
     fecha: Mapped[date] = mapped_column(Date)
     hora: Mapped[time] = mapped_column(Time)
 

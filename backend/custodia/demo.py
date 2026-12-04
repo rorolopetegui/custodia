@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from .config import ZONA_HORARIA, Settings
 from .db import crear_engine, inicializar
-from .models import Cadena, Departamento, Evento, RolEscena
+from .models import Cadena, Departamento, Evento, RolEscena, TipoTraspaso
 from .schemas import (
     CadenaBorrador,
     EvidenciaEntrada,
@@ -73,6 +73,7 @@ EVIDENCIAS = [
     "Billetera de cuero marrón con documentación a nombre ficticio",
     "Fragmentos de vidrio transparente recolectados junto a la ventana",
 ]
+LABORATORIOS_DEMO = ["Laboratorio Biológico", "Laboratorio de Balística"]
 CALLES = ["Av. Roosevelt", "Calle 20", "Av. Italia", "Rambla Costanera", "Av. Artigas", "Calle Sarandí"]
 
 
@@ -151,6 +152,8 @@ def cargar(session: Session, cantidad: int = 18) -> None:
             for paso in range(rng.randint(0, 3)):
                 g, nom, _ = _persona(rng)
                 rechazado = paso == 1 and n % 3 == 1
+                destino = rng.choice(["Depósito de Evidencias", "Fiscalía Letrada", *LABORATORIOS_DEMO])
+                laboratorio = destino if destino in LABORATORIOS_DEMO else None
                 registrar_traspaso(
                     session,
                     cadena,
@@ -163,14 +166,9 @@ def cargar(session: Session, cantidad: int = 18) -> None:
                         entrega_firma=firma_ficticia(rng.random()),
                         recibe_grado=g,
                         recibe_nombre=nom,
-                        recibe_dependencia=rng.choice(
-                            [
-                                "Depósito de Evidencias",
-                                "Laboratorio Biológico",
-                                "Fiscalía Letrada",
-                                "Balística",
-                            ]
-                        ),
+                        tipo=TipoTraspaso.LABORATORIO if laboratorio else TipoTraspaso.FUNCIONARIOS,
+                        laboratorio=laboratorio,
+                        recibe_dependencia=destino,
                         recibe_firma=firma_ficticia(rng.random()),
                         aceptado=not rechazado,
                         observaciones="Embalaje con precinto dañado" if rechazado else None,
