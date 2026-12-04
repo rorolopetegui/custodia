@@ -3,13 +3,7 @@
 export type EstadoCadena = 'borrador' | 'cerrada'
 
 export type RolEscena =
-  | 'fijacion'
-  | 'fotografo'
-  | 'planimetrico'
-  | 'coleccion'
-  | 'embalaje'
-  | 'etiquetado'
-  | 'preservacion'
+  'fijacion' | 'fotografo' | 'planimetrico' | 'coleccion' | 'embalaje' | 'etiquetado'
 
 export type TipoEvento =
   | 'cadena_creada'

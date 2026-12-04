@@ -162,7 +162,7 @@ function pie(l: Lienzo, pagina: number, total: number, generado: string) {
   })
 }
 
-/** Filas de participantes en el orden del formulario: una por rol (vacía si no aplica). */
+/** Filas de participantes en el orden del formulario: una por rol (vacía si falta). */
 type FilaParticipante = { rol: string; p: Participante | null }
 
 function filasParticipantes(participantes: Participante[]): FilaParticipante[] {
@@ -172,7 +172,7 @@ function filasParticipantes(participantes: Participante[]): FilaParticipante[] {
       ? delRol.map((p) => ({ rol: etiquetaRol(valor), p }))
       : [{ rol: etiquetaRol(valor), p: null }]
   })
-  return filas.slice(0, 10)
+  return filas.slice(0, 9)
 }
 
 function paginaEscena(l: Lienzo, cadena: CadenaDetalle) {

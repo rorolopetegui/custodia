@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from .config import ZONA_HORARIA, Settings
 from .db import crear_engine, inicializar
-from .models import Cadena, Departamento, Evento
+from .models import Cadena, Departamento, Evento, RolEscena
 from .schemas import CadenaBorrador, EvidenciaEntrada, ParticipanteEntrada, TraspasoEntrada
 from .services import cerrar_cadena, crear_cadena, guardar_borrador, registrar_traspaso
 
@@ -97,7 +97,7 @@ def cargar(session: Session, cantidad: int = 18) -> None:
         grado, nombre, ci = _persona(rng)
 
         participantes = []
-        for rol in rng.sample(["fijacion", "fotografo", "planimetrico", "coleccion", "embalaje"], 3):
+        for rol in RolEscena:
             g, nom, c = _persona(rng)
             participantes.append(
                 ParticipanteEntrada(rol=rol, grado=g, nombre=nom, ci=c, firma=firma_ficticia(rng.random()))

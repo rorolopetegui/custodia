@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from .config import ZONA_HORARIA
 from .db import CONTADOR_REFERENCIA
 from .models import (
+    ETIQUETAS_ROL,
     Cadena,
     Contador,
     Departamento,
@@ -125,6 +126,9 @@ def errores_de_cierre(cadena: Cadena) -> list[ErrorCampo]:
     exigir("custodio_ci", cadena.custodio_ci, "Falta la cédula del funcionario de custodia")
     exigir("custodio_firma", cadena.custodio_firma, "Falta la firma del funcionario de custodia")
     exigir("evidencias", cadena.evidencias, "Hay que registrar al menos una evidencia")
+    roles_cargados = {p.rol for p in cadena.participantes}
+    for rol, etiqueta in ETIQUETAS_ROL.items():
+        exigir("participantes", rol in roles_cargados, f"Falta el participante de {etiqueta}")
     for i, participante in enumerate(cadena.participantes):
         campo = f"participantes.{i}"
         exigir(f"{campo}.nombre", participante.nombre, f"Participante {i + 1}: falta el nombre")

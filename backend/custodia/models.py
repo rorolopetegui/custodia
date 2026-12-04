@@ -72,7 +72,17 @@ class RolEscena(enum.StrEnum):
     COLECCION = "coleccion"
     EMBALAJE = "embalaje"
     ETIQUETADO = "etiquetado"
-    PRESERVACION = "preservacion"
+
+
+ETIQUETAS_ROL: dict[RolEscena, str] = {
+    RolEscena.FIJACION: "Fijación",
+    RolEscena.FOTOGRAFO: "Fotógrafo",
+    RolEscena.PLANIMETRICO: "Planimétrico",
+    RolEscena.COLECCION: "Colección",
+    RolEscena.EMBALAJE: "Embalaje",
+    RolEscena.ETIQUETADO: "Etiquetado",
+}
+"""Todas las tareas son obligatorias. La preservación la hace el funcionario de custodia de la escena."""
 
 
 class TipoEvento(enum.StrEnum):
