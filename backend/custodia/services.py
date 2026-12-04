@@ -20,6 +20,7 @@ from .models import (
     Participante,
     PersonaVinculada,
     TipoEvento,
+    TipoTraspaso,
     Traspaso,
     Usuario,
     ahora_utc,
@@ -169,15 +170,14 @@ def registrar_traspaso(
 
     entrega = " ".join(filter(None, [datos.entrega_grado, datos.entrega_nombre]))
     recibe = " ".join(filter(None, [datos.recibe_grado, datos.recibe_nombre]))
+    destino = (
+        f"{datos.laboratorio}, recepción en laboratorio"
+        if datos.tipo is TipoTraspaso.LABORATORIO
+        else datos.recibe_dependencia
+    )
     if datos.aceptado:
-        tipo, detalle = (
-            TipoEvento.TRASPASO_ACEPTADO,
-            f"{entrega} entregó a {recibe} ({datos.recibe_dependencia})",
-        )
+        tipo, detalle = TipoEvento.TRASPASO_ACEPTADO, f"{entrega} entregó a {recibe} ({destino})"
     else:
-        tipo, detalle = (
-            TipoEvento.TRASPASO_RECHAZADO,
-            f"{recibe} ({datos.recibe_dependencia}) rechazó la entrega de {entrega}",
-        )
+        tipo, detalle = TipoEvento.TRASPASO_RECHAZADO, f"{recibe} ({destino}) rechazó la entrega de {entrega}"
     _registrar_evento(session, cadena, tipo, usuario, detalle[:300])
     return traspaso

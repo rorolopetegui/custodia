@@ -50,19 +50,23 @@ def inicializar(engine: Engine) -> None:
 
 def _migrar(engine: Engine) -> None:
     """Columnas agregadas después del primer despliegue (create_all no altera tablas existentes)."""
-    columnas = {c["name"] for c in inspect(engine).get_columns("evento")}
-    if "usuario_id" not in columnas:
-        try:
-            with engine.begin() as conexion:
-                conexion.execute(
-                    text("ALTER TABLE evento ADD COLUMN usuario_id INTEGER REFERENCES usuario(id)")
-                )
-        except DBAPIError:
-            # Otra instancia la agregó al mismo tiempo.
-            pass
+    _agregar_columna(engine, "evento", "usuario_id", "INTEGER REFERENCES usuario(id)")
+    _agregar_columna(engine, "traspaso", "tipo", "VARCHAR(30) NOT NULL DEFAULT 'funcionarios'")
+    _agregar_columna(engine, "traspaso", "laboratorio", "VARCHAR(120)")
     # La preservación dejó de ser un rol de participante: la hace el funcionario de custodia.
     with engine.begin() as conexion:
         conexion.execute(text("DELETE FROM participante WHERE rol = 'preservacion'"))
+
+
+def _agregar_columna(engine: Engine, tabla: str, columna: str, definicion: str) -> None:
+    if columna in {c["name"] for c in inspect(engine).get_columns(tabla)}:
+        return
+    try:
+        with engine.begin() as conexion:
+            conexion.execute(text(f"ALTER TABLE {tabla} ADD COLUMN {columna} {definicion}"))
+    except DBAPIError:
+        # Otra instancia la agregó al mismo tiempo.
+        pass
 
 
 def crear_sessionmaker(engine: Engine) -> sessionmaker[Session]:

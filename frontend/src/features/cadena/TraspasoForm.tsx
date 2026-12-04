@@ -1,5 +1,5 @@
 import { clsx } from 'clsx'
-import { ArrowRightLeft, Check, X } from 'lucide-react'
+import { ArrowRightLeft, Check, FlaskConical, Users, X } from 'lucide-react'
 import { useState } from 'react'
 import { Controller, useForm, useWatch, type FieldPath } from 'react-hook-form'
 
@@ -7,10 +7,12 @@ import { CampoFirma } from '@/components/CampoFirma'
 import { Alerta, Boton, Campo, Input, Select, Textarea } from '@/components/ui'
 import { ApiError } from '@/lib/api'
 import { useRegistrarTraspaso } from '@/lib/consultas'
-import { ahoraEnUruguay, GRADOS } from '@/lib/formato'
-import type { CadenaDetalle, TraspasoEntrada } from '@/lib/types'
+import { ahoraEnUruguay, GRADOS, LABORATORIOS } from '@/lib/formato'
+import type { CadenaDetalle, TipoTraspaso, TraspasoEntrada } from '@/lib/types'
 
 interface FormularioTraspaso {
+  tipo: TipoTraspaso
+  laboratorio: string
   fecha: string
   hora: string
   entrega_grado: string
@@ -32,6 +34,8 @@ function valoresIniciales(cadena: CadenaDetalle): FormularioTraspaso {
   const ultimo = [...cadena.traspasos].reverse().find((t) => t.aceptado)
   const { fecha, hora } = ahoraEnUruguay()
   return {
+    tipo: 'funcionarios',
+    laboratorio: '',
     fecha,
     hora,
     entrega_grado: (ultimo ? ultimo.recibe_grado : cadena.custodio_grado) ?? '',
@@ -69,10 +73,19 @@ export function TraspasoForm({ cadena, onRegistrado, onCancelar }: TraspasoFormP
     formState: { errors },
   } = useForm<FormularioTraspaso>({ defaultValues: valoresIniciales(cadena) })
   const aceptado = useWatch({ control, name: 'aceptado' })
+  const tipo = useWatch({ control, name: 'tipo' })
+  const enLaboratorio = tipo === 'laboratorio'
 
   const enviar = handleSubmit(async ({ aceptado, ...resto }) => {
     setErrorGeneral(null)
-    const datos = { ...resto, aceptado: aceptado === 'si' } as TraspasoEntrada
+    // En una recepción en laboratorio, la dependencia del receptor es el laboratorio.
+    const datos = {
+      ...resto,
+      laboratorio: resto.tipo === 'laboratorio' ? resto.laboratorio : null,
+      recibe_dependencia:
+        resto.tipo === 'laboratorio' ? resto.laboratorio : resto.recibe_dependencia,
+      aceptado: aceptado === 'si',
+    } as TraspasoEntrada
     try {
       await registrar.mutateAsync(datos)
       onRegistrado()
@@ -107,9 +120,42 @@ export function TraspasoForm({ cadena, onRegistrado, onCancelar }: TraspasoFormP
         <Campo etiqueta="Nombre y apellido" obligatorio error={errors[`${lado}_nombre`]?.message}>
           {(a) => <Input {...a} {...register(`${lado}_nombre`, obligatorio)} autoComplete="off" />}
         </Campo>
-        <Campo etiqueta="Dependencia" obligatorio error={errors[`${lado}_dependencia`]?.message}>
-          {(a) => <Input {...a} {...register(`${lado}_dependencia`, obligatorio)} />}
-        </Campo>
+        {lado === 'recibe' && enLaboratorio ? (
+          <Campo
+            etiqueta="Laboratorio destinatario"
+            obligatorio
+            error={errors.laboratorio?.message}
+          >
+            {(a) => (
+              <Select
+                {...a}
+                {...register('laboratorio', {
+                  validate: (v, valores) =>
+                    valores.tipo !== 'laboratorio' || v !== '' || 'Elegí el laboratorio',
+                })}
+              >
+                <option value="">Elegir…</option>
+                {LABORATORIOS.map((l) => (
+                  <option key={l}>{l}</option>
+                ))}
+              </Select>
+            )}
+          </Campo>
+        ) : (
+          <Campo etiqueta="Dependencia" obligatorio error={errors[`${lado}_dependencia`]?.message}>
+            {(a) => (
+              <Input
+                {...a}
+                {...register(`${lado}_dependencia`, {
+                  validate: (v, valores) =>
+                    (lado === 'recibe' && valores.tipo === 'laboratorio') ||
+                    v.trim() !== '' ||
+                    'Campo obligatorio',
+                })}
+              />
+            )}
+          </Campo>
+        )}
         <Campo etiqueta="Aclaración de firma">
           {(a) => <Input {...a} {...register(`${lado}_aclaracion`)} autoComplete="off" />}
         </Campo>
@@ -120,7 +166,7 @@ export function TraspasoForm({ cadena, onRegistrado, onCancelar }: TraspasoFormP
         rules={firmaObligatoria}
         render={({ field }) => (
           <CampoFirma
-            etiqueta="Firma *"
+            etiqueta={lado === 'recibe' && enLaboratorio ? 'Firma de recepción *' : 'Firma *'}
             valor={field.value}
             onChange={field.onChange}
             error={errors[`${lado}_firma`]?.message}
@@ -138,6 +184,32 @@ export function TraspasoForm({ cadena, onRegistrado, onCancelar }: TraspasoFormP
         </Alerta>
       )}
 
+      <fieldset>
+        <legend className="mb-2 text-sm font-medium text-slate-700">Tipo de traspaso</legend>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {(
+            [
+              { valor: 'funcionarios', texto: 'Entre funcionarios', icono: Users },
+              { valor: 'laboratorio', texto: 'Recepción en laboratorio', icono: FlaskConical },
+            ] as const
+          ).map(({ valor, texto, icono: Icono }) => (
+            <label
+              key={valor}
+              className={clsx(
+                'flex cursor-pointer items-center gap-3 rounded-lg p-4 text-sm font-medium ring-1 transition-colors',
+                tipo === valor
+                  ? 'bg-brand-50 text-brand-800 ring-2 ring-brand-500'
+                  : 'bg-white text-slate-700 ring-slate-300 hover:bg-slate-50',
+              )}
+            >
+              <input type="radio" value={valor} {...register('tipo')} className="sr-only" />
+              <Icono className="size-5" aria-hidden />
+              {texto}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Campo etiqueta="Fecha" error={errors.fecha?.message}>
           {(a) => <Input {...a} type="date" {...register('fecha', obligatorio)} />}
@@ -149,7 +221,10 @@ export function TraspasoForm({ cadena, onRegistrado, onCancelar }: TraspasoFormP
 
       <div className="grid gap-4 xl:grid-cols-2">
         {bloquePersona('entrega', 'Funcionario que entrega')}
-        {bloquePersona('recibe', 'Funcionario receptor')}
+        {bloquePersona(
+          'recibe',
+          enLaboratorio ? 'Funcionario receptor del laboratorio' : 'Funcionario receptor',
+        )}
       </div>
 
       <fieldset>

@@ -333,7 +333,11 @@ function paginaAnexo(l: Lienzo, cadena: CadenaDetalle, desde: number) {
 function bloqueTraspaso(l: Lienzo, cadena: CadenaDetalle, t: Traspaso, y: number) {
   const alto = 78
   l.caja(MARGEN, y, UTIL, alto)
-  l.barra(`TRASPASO ${t.orden} · ${t.aceptado ? 'EVIDENCIA ACEPTADA' : 'EVIDENCIA RECHAZADA'}`, y)
+  const enLaboratorio = t.tipo === 'laboratorio'
+  l.barra(
+    `${enLaboratorio ? 'RECEPCIÓN EN LABORATORIO' : 'TRASPASO'} ${t.orden} · ${t.aceptado ? 'EVIDENCIA ACEPTADA' : 'EVIDENCIA RECHAZADA'}`,
+    y,
+  )
 
   const fy = y + 8
   l.campo('FECHA', formatearFecha(t.fecha), MARGEN + 2, fy, 44, 11)
@@ -347,16 +351,18 @@ function bloqueTraspaso(l: Lienzo, cadena: CadenaDetalle, t: Traspaso, y: number
       x: MARGEN + 2,
       grado: t.entrega_grado,
       nombre: t.entrega_nombre,
+      etiquetaDep: 'DEPENDENCIA',
       dep: t.entrega_dependencia,
       acl: t.entrega_aclaracion,
       firma: t.entrega_firma,
     },
     {
-      titulo: 'FUNCIONARIO RECEPTOR',
+      titulo: enLaboratorio ? 'FUNCIONARIO RECEPTOR DEL LABORATORIO' : 'FUNCIONARIO RECEPTOR',
       x: MARGEN + UTIL / 2 + 1,
       grado: t.recibe_grado,
       nombre: t.recibe_nombre,
-      dep: t.recibe_dependencia,
+      etiquetaDep: enLaboratorio ? 'LABORATORIO' : 'DEPENDENCIA',
+      dep: t.laboratorio ?? t.recibe_dependencia,
       acl: t.recibe_aclaracion,
       firma: t.recibe_firma,
     },
@@ -368,7 +374,7 @@ function bloqueTraspaso(l: Lienzo, cadena: CadenaDetalle, t: Traspaso, y: number
     cy += 3
     l.campo('GRADO Y NOMBRE', nombreCompleto(c.grado, c.nombre), c.x, cy, ancho, 26)
     cy += 8
-    l.campo('DEPENDENCIA', c.dep, c.x, cy, ancho, 26)
+    l.campo(c.etiquetaDep, c.dep, c.x, cy, ancho, 26)
     cy += 8
     l.texto('FIRMA', c.x, cy + 4.3, { tamaño: 7.5, negrita: true })
     l.caja(c.x + 26, cy, ancho - 26, 14)

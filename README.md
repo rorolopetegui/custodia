@@ -6,10 +6,10 @@ Prototipo funcional (MVP) que digitaliza el **Registro de Cadena de Custodia de 
 
 ## Qué hace
 
-- **Registro de escena** llenable en tablet, PC o celular: datos del hecho, participantes por rol con firma manuscrita, evidencias, observaciones y funcionario de custodia.
+- **Registro de escena** llenable en tablet, PC o celular: datos del hecho, personas vinculadas (víctima, indagado, testigo del evento, denunciante), participantes de las seis tareas obligatorias con firma manuscrita, evidencias, observaciones y funcionario de custodia (quien preservó la escena).
 - **Nº de Referencia** autogenerado, único a nivel país: letra del departamento + 8 dígitos de un correlativo nacional (`B00000042`).
 - **Cierre del registro** con validaciones (Nº SGSP obligatorio, al menos una evidencia, firmas). Una vez cerrado, el registro no se puede modificar.
-- **Continuidad:** cada traspaso registra quién entrega, quién recibe, las dos firmas y si la evidencia se aceptó o se rechazó (con motivo). Los traspasos solo se agregan; nunca se editan ni se borran.
+- **Continuidad:** cada traspaso es entre funcionarios o una recepción en laboratorio, y registra quién entrega, quién recibe, las dos firmas y si la evidencia se aceptó o se rechazó (con motivo). Los traspasos solo se agregan; nunca se editan ni se borran.
 - **PDF imprimible** (A4) con el diseño del formulario oficial y sus hojas de continuidad.
 - **Ingreso con cédula y contraseña.** Los usuarios nuevos entran con `cambiame123` y tienen que cambiarla en el primer ingreso.
 - **Dos tipos de usuario:** oficial (registra cadenas y traspasos) y administrador (además ve el panel y gestiona usuarios: alta, edición, baja lógica y reseteo de contraseña).
@@ -89,7 +89,8 @@ La integración continua (`.github/workflows/ci.yml`) corre lint, formato, tests
 3. En **Settings → Environment Variables**, agregar `SECRET_KEY` con un valor largo y aleatorio (por ejemplo `openssl rand -hex 32`). Firma las sesiones: sin ella la API no arranca en Vercel.
 4. Volver a desplegar. Las tablas y los departamentos se crean solos en el primer arranque.
 5. Crear el primer administrador apuntando a la base de Neon, desde `backend/`: `DATABASE_URL=<url de Neon> ../.venv/bin/python -m custodia.crear_admin --ci <cédula> --nombre <nombre> --apellido <apellido>`. Los demás usuarios se crean desde la app.
-6. (Opcional) Cargar datos de demo apuntando a la base de Neon: `DATABASE_URL=<url de Neon> ../.venv/bin/python -m custodia.demo`, desde `backend/`.
+6. Si la base tiene datos de antes de diciembre de 2026, adaptarlos una vez: `DATABASE_URL=<url de Neon> ../.venv/bin/python -m custodia.backfill` (idempotente; pensado para datos ficticios).
+7. (Opcional) Cargar datos de demo apuntando a la base de Neon: `DATABASE_URL=<url de Neon> ../.venv/bin/python -m custodia.demo`, desde `backend/`.
 
 ## API
 

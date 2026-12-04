@@ -244,3 +244,33 @@ def test_rol_de_persona_invalido(client: TestClient, departamento_id: Callable[[
     ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
     personas = [{"rol": "otro", "nombre": "X"}]
     assert client.put(f"/api/cadenas/{ref}", json=borrador_completo(personas=personas)).status_code == 422
+
+
+def test_recepcion_en_laboratorio(client: TestClient, departamento_id: Callable[[str], int]) -> None:
+    ref = crear_cerrada(client, departamento_id("Maldonado"))
+
+    sin_laboratorio = client.post(f"/api/cadenas/{ref}/traspasos", json=traspaso(tipo="laboratorio"))
+    assert sin_laboratorio.status_code == 422
+
+    cadena = client.post(
+        f"/api/cadenas/{ref}/traspasos",
+        json=traspaso(
+            tipo="laboratorio",
+            laboratorio="Laboratorio Biológico",
+            recibe_dependencia="Laboratorio Biológico",
+            recibe_nombre="Ana Rodríguez",
+        ),
+    ).json()
+    recepcion = cadena["traspasos"][0]
+    assert (recepcion["tipo"], recepcion["laboratorio"]) == ("laboratorio", "Laboratorio Biológico")
+    assert cadena["custodio_actual"] == "Ana Rodríguez"
+
+
+def test_traspaso_entre_funcionarios_ignora_laboratorio(
+    client: TestClient, departamento_id: Callable[[str], int]
+) -> None:
+    ref = crear_cerrada(client, departamento_id("Maldonado"))
+    cadena = client.post(
+        f"/api/cadenas/{ref}/traspasos", json=traspaso(laboratorio="Laboratorio Químico")
+    ).json()
+    assert (cadena["traspasos"][0]["tipo"], cadena["traspasos"][0]["laboratorio"]) == ("funcionarios", None)

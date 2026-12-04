@@ -40,6 +40,17 @@ export const describirPersona = (p: {
   ci: string | null
 }) => `${etiquetaRolPersona(p.rol)}: ${p.nombre ?? ''}${p.ci ? ` · CI ${p.ci}` : ''}`
 
+/** Laboratorios de Policía Científica que reciben evidencias. */
+export const LABORATORIOS = [
+  'Laboratorio Biológico',
+  'Laboratorio Químico',
+  'Laboratorio de Balística',
+  'Laboratorio de Informática Forense',
+  'Laboratorio de Dactiloscopía',
+  'Laboratorio de Documentología',
+  'Laboratorio de Toxicología',
+]
+
 export const GRADOS = [
   'Agente',
   'Cabo',

@@ -14,7 +14,7 @@ from pydantic import (
     model_validator,
 )
 
-from .models import EstadoCadena, RolEscena, RolPersona, TipoEvento, TipoUsuario
+from .models import EstadoCadena, RolEscena, RolPersona, TipoEvento, TipoTraspaso, TipoUsuario
 from .seguridad import PASSWORD_INICIAL
 
 FIRMA_PREFIJO = "data:image/png;base64,"
@@ -166,6 +166,8 @@ class CadenaBorrador(_Entrada):
 
 
 class TraspasoEntrada(_Entrada):
+    tipo: TipoTraspaso = TipoTraspaso.FUNCIONARIOS
+    laboratorio: Texto120
     fecha: date
     hora: time
     entrega_grado: Texto40
@@ -183,6 +185,11 @@ class TraspasoEntrada(_Entrada):
 
     @model_validator(mode="after")
     def _rechazo_con_motivo(self) -> Self:
+        if self.tipo is TipoTraspaso.LABORATORIO:
+            if not self.laboratorio:
+                raise ValueError("Indicá el laboratorio destinatario")
+        else:
+            self.laboratorio = None
         if not self.aceptado and not self.observaciones:
             raise ValueError("Si se rechaza la evidencia hay que indicar el motivo en observaciones")
         return self
@@ -258,6 +265,8 @@ class EvidenciaSalida(_Salida):
 class TraspasoSalida(_Salida):
     id: int
     orden: int
+    tipo: TipoTraspaso
+    laboratorio: str | None
     fecha: date
     hora: time
     entrega_grado: str | None
