@@ -64,11 +64,22 @@ def _corrimiento(casos: list[dict[str, Any]]) -> timedelta:
     return timedelta(days=(datetime.now(ZONA_HORARIA).date() - ultimo).days)
 
 
-def cargar_casos(session: Session, usuario: Usuario | None = None) -> int:
-    """Carga los casos de prueba en una base sin cadenas. Devuelve cuántas cadenas cargó."""
-    if session.scalar(select(func.count(Cadena.id))):
-        raise ReglaDeNegocioError("Ya hay cadenas cargadas: borrá los datos antes de cargar los de prueba")
+def cargar_casos(session: Session, usuario: Usuario | None = None, indice: int | None = None) -> int:
+    """Carga los casos de prueba y devuelve cuántos hay en total.
+
+    Sin `indice` carga todos en una base sin cadenas. Con `indice` carga solo ese caso, para hacerlo
+    en pedidos cortos y en orden: el caso N se carga cuando ya hay exactamente N cadenas.
+    """
     casos = _casos()
+    existentes = session.scalar(select(func.count(Cadena.id))) or 0
+    if indice is None and existentes:
+        raise ReglaDeNegocioError("Ya hay cadenas cargadas: borrá los datos antes de cargar los de prueba")
+    if indice is not None and existentes != indice:
+        raise ReglaDeNegocioError(
+            "Ya hay cadenas cargadas: borrá los datos antes de cargar los de prueba"
+            if indice == 0
+            else "Las cadenas cambiaron durante la carga: borrá los datos y volvé a cargarlos"
+        )
     corrimiento = _corrimiento(casos)
     ahora = datetime.now(ZONA_HORARIA)
 
@@ -76,7 +87,7 @@ def cargar_casos(session: Session, usuario: Usuario | None = None) -> int:
         return min(datetime.fromisoformat(valor) + corrimiento, ahora)
 
     departamentos = {d.nombre: d for d in session.scalars(select(Departamento))}
-    for caso in casos:
+    for caso in casos if indice is None else casos[indice : indice + 1]:
         cadena = crear_cadena(session, departamentos[caso["departamento"]], usuario)
         borrador = CadenaBorrador.model_validate(caso["borrador"])
         borrador.fecha = date.fromisoformat(caso["borrador"]["fecha"]) + corrimiento

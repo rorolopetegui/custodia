@@ -138,7 +138,11 @@ export const api = {
       request<Usuario>(`/api/admin/usuarios/${id}/resetear-password`, { method: 'POST' }),
     borrarDatos: () =>
       request<{ cadenas: number }>('/api/admin/datos-prueba/borrar', { method: 'POST' }),
-    cargarDatos: () =>
-      request<{ cadenas: number }>('/api/admin/datos-prueba/cargar', { method: 'POST' }),
+    /** Carga un caso de prueba; responde el total de casos. */
+    cargarCaso: (indice: number) =>
+      request<{ cadenas: number }>('/api/admin/datos-prueba/cargar', {
+        method: 'POST',
+        params: { indice },
+      }),
   },
 }
