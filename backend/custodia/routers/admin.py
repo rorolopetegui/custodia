@@ -8,9 +8,10 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy import func, select
 
 from ..config import ZONA_HORARIA
-from ..deps import SesionDep, requerir_admin
+from ..datos_prueba import borrar_todo, cargar_casos
+from ..deps import AdminDep, SesionDep, requerir_admin
 from ..models import Cadena, Departamento, EstadoCadena, Evento, Evidencia, TipoEvento, Traspaso
-from ..schemas import EventoSalida, Pagina, ResumenAdmin
+from ..schemas import DatosPruebaSalida, EventoSalida, Pagina, ResumenAdmin
 
 router = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Depends(requerir_admin)])
 
@@ -113,3 +114,19 @@ def listar_eventos(
         .offset(offset)
     ).all()
     return {"items": items, "total": total}
+
+
+@router.post("/datos-prueba/borrar", response_model=DatosPruebaSalida)
+def borrar_datos(session: SesionDep) -> dict[str, int]:
+    """Deja el sistema vacío para usarlo desde cero (los usuarios se mantienen)."""
+    cadenas = borrar_todo(session)
+    session.commit()
+    return {"cadenas": cadenas}
+
+
+@router.post("/datos-prueba/cargar", response_model=DatosPruebaSalida)
+def cargar_datos(session: SesionDep, usuario: AdminDep) -> dict[str, int]:
+    """Carga los casos de prueba. Solo con el sistema vacío."""
+    cadenas = cargar_casos(session, usuario)
+    session.commit()
+    return {"cadenas": cadenas}

@@ -136,5 +136,9 @@ export const api = {
       request<Usuario>(`/api/admin/usuarios/${id}`, { method: 'PUT', body: datos }),
     resetearPassword: (id: number) =>
       request<Usuario>(`/api/admin/usuarios/${id}/resetear-password`, { method: 'POST' }),
+    borrarDatos: () =>
+      request<{ cadenas: number }>('/api/admin/datos-prueba/borrar', { method: 'POST' }),
+    cargarDatos: () =>
+      request<{ cadenas: number }>('/api/admin/datos-prueba/cargar', { method: 'POST' }),
   },
 }

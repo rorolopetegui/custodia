@@ -375,3 +375,7 @@ class ResumenAdmin(BaseModel):
     totales: Totales
     por_departamento: list[ConteoDepartamento]
     actividad_diaria: list[ActividadDiaria]
+
+
+class DatosPruebaSalida(BaseModel):
+    cadenas: int

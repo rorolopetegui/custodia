@@ -1,10 +1,11 @@
-import { ChevronRight, FileStack, Plus, Search } from 'lucide-react'
+import { ChevronRight, FileStack, Plus, ScanLine, Search } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import { EstadoInsignia } from '@/components/EstadoInsignia'
 import { Paginador } from '@/components/Paginador'
 import { Alerta, Boton, Cargando, Input, Select, Vacio } from '@/components/ui'
+import { Dialogo } from '@/components/ui/Dialogo'
 import { useUsuario } from '@/features/sesion/contexto'
 import { useDepartamentoActual } from '@/lib/almacenamiento'
 import { useCadenas, useCrearCadena, useDepartamentos } from '@/lib/consultas'
@@ -20,6 +21,7 @@ export function CadenasPage() {
   const [departamentoActual] = useDepartamentoActual(usuario)
   const { data: departamentos } = useDepartamentos()
   const crear = useCrearCadena()
+  const [escanear, setEscanear] = useState(false)
 
   const [busqueda, setBusqueda] = useState('')
   const [estado, setEstado] = useState<EstadoCadena | ''>('')
@@ -58,19 +60,48 @@ export function CadenasPage() {
             Registros de escena y su continuidad, de todos los departamentos.
           </p>
         </div>
-        <Boton
-          tamaño="lg"
-          icono={<Plus className="size-5" aria-hidden />}
-          onClick={nuevaCadena}
-          cargando={crear.isPending}
-          disabled={departamentoActual === null}
-          title={
-            departamentoActual === null ? 'Elegí tu departamento arriba a la derecha' : undefined
-          }
-        >
-          Nueva cadena
-        </Boton>
+        <div className="flex flex-wrap gap-2">
+          {/* Solo ilustrativo: muestra una funcionalidad posible, no está implementada. */}
+          <Boton
+            tamaño="lg"
+            variante="secundario"
+            icono={<ScanLine className="size-5" aria-hidden />}
+            onClick={() => setEscanear(true)}
+          >
+            Escanear
+            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[0.65rem] font-semibold tracking-wide text-amber-800 uppercase">
+              Próximamente
+            </span>
+          </Boton>
+          <Boton
+            tamaño="lg"
+            icono={<Plus className="size-5" aria-hidden />}
+            onClick={nuevaCadena}
+            cargando={crear.isPending}
+            disabled={departamentoActual === null}
+            title={
+              departamentoActual === null ? 'Elegí tu departamento arriba a la derecha' : undefined
+            }
+          >
+            Nueva cadena
+          </Boton>
+        </div>
       </div>
+
+      <Dialogo
+        abierto={escanear}
+        titulo="Escanear formulario en papel"
+        textoConfirmar="Entendido"
+        onConfirmar={() => setEscanear(false)}
+        onCerrar={() => setEscanear(false)}
+      >
+        <p>
+          Próximamente: sacar una foto o subir el PDF escaneado de un formulario de cadena de
+          custodia (y sus hojas de continuidad) para que el sistema reconozca los datos y precargue
+          un borrador, que el funcionario revisa antes de cerrar.
+        </p>
+        <p className="mt-2">Esta funcionalidad todavía no está disponible.</p>
+      </Dialogo>
 
       {departamentoActual === null && (
         <Alerta tipo="aviso" titulo="Elegí tu departamento">
