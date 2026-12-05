@@ -129,10 +129,11 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
   const participantes = useFieldArray({ control, name: 'participantes' })
   const personas = useFieldArray({ control, name: 'personas' })
   const evidencias = useFieldArray({ control, name: 'evidencias' })
-  // El funcionario de custodia es quien hizo la preservación (el primero, si hay varios).
-  const custodio = useWatch({ control, name: 'participantes' }).find(
+  // El funcionario de custodia es quien hizo la preservación: la primera fila con datos, si hay varias.
+  const preservacion = useWatch({ control, name: 'participantes' }).filter(
     (p) => p.rol === 'preservacion',
   )
+  const custodio = preservacion.find((p) => p.nombre || p.ci || p.firma) ?? preservacion[0]
 
   const ocupado = guardar.isPending || cerrar.isPending
 
