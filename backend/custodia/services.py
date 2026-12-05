@@ -118,8 +118,12 @@ def guardar_borrador(
 
 
 def sincronizar_custodio(cadena: Cadena) -> None:
-    """El funcionario de custodia de la escena es quien hizo la preservación (el primero, si hay varios)."""
-    preservacion = next((p for p in cadena.participantes if p.rol is RolEscena.PRESERVACION), None)
+    """El funcionario de custodia de la escena es quien hizo la preservación.
+
+    Si hay varias filas de preservación, se toma la primera que tenga datos (no una vacía).
+    """
+    filas = [p for p in cadena.participantes if p.rol is RolEscena.PRESERVACION]
+    preservacion = next((p for p in filas if p.nombre or p.ci or p.firma), filas[0] if filas else None)
     cadena.custodio_grado = preservacion.grado if preservacion else None
     cadena.custodio_nombre = preservacion.nombre if preservacion else None
     cadena.custodio_ci = preservacion.ci if preservacion else None

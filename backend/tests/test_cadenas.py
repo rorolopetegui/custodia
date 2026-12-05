@@ -154,6 +154,18 @@ def test_custodio_es_quien_hizo_la_preservacion(
     assert cadena["custodio_aclaracion"] == "A. Pérez"
 
 
+def test_custodio_salta_la_preservacion_vacia(
+    client: TestClient, departamento_id: Callable[[str], int]
+) -> None:
+    ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
+    participantes = borrador_completo()["participantes"]
+    participantes.insert(6, {"rol": "preservacion"})
+
+    cadena = client.put(f"/api/cadenas/{ref}", json=borrador_completo(participantes=participantes)).json()
+
+    assert (cadena["custodio_nombre"], cadena["custodio_ci"]) == ("Ana Pérez", "45678901")
+
+
 def test_sin_preservacion_no_hay_custodio(client: TestClient, departamento_id: Callable[[str], int]) -> None:
     ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
     participantes = [p for p in borrador_completo()["participantes"] if p["rol"] != "preservacion"]
