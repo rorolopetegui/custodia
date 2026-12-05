@@ -155,11 +155,7 @@ class CadenaBorrador(_Entrada):
     unidad_solicitante: Texto120
     direccion: Texto200
     observaciones: Texto4000
-    custodio_grado: Texto40
-    custodio_nombre: Texto120
-    custodio_ci: Ci
     custodio_aclaracion: Texto120
-    custodio_firma: Firma
     participantes: list[ParticipanteEntrada] = Field(default_factory=list, max_length=30)
     personas: list[PersonaEntrada] = Field(default_factory=list, max_length=30)
     evidencias: list[EvidenciaEntrada] = Field(default_factory=list, max_length=200)

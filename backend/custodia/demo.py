@@ -121,7 +121,8 @@ def cargar(session: Session, cantidad: int = 18) -> None:
 
         participantes = []
         for rol in RolEscena:
-            g, nom, c = _persona(rng)
+            # Quien hizo la preservación es el funcionario de custodia de la escena.
+            g, nom, c = (grado, nombre, ci) if rol is RolEscena.PRESERVACION else _persona(rng)
             participantes.append(
                 ParticipanteEntrada(rol=rol, grado=g, nombre=nom, ci=c, firma=firma_ficticia(rng.random()))
             )
@@ -134,11 +135,7 @@ def cargar(session: Session, cantidad: int = 18) -> None:
             direccion=f"{rng.choice(CALLES)} {rng.randint(100, 3999)}, {departamento.nombre}",
             personas=personas_ficticias(rng),
             observaciones="Datos de demostración. Escena preservada con cinta perimetral.",
-            custodio_grado=grado,
-            custodio_nombre=nombre,
-            custodio_ci=ci,
             custodio_aclaracion=nombre.split()[0][0] + ". " + nombre.split()[-1],
-            custodio_firma=firma_ficticia(rng.random()),
             participantes=participantes,
             evidencias=[
                 EvidenciaEntrada(cantidad=rng.randint(1, 3), descripcion=d)

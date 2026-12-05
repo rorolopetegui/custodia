@@ -53,9 +53,6 @@ def _migrar(engine: Engine) -> None:
     _agregar_columna(engine, "evento", "usuario_id", "INTEGER REFERENCES usuario(id)")
     _agregar_columna(engine, "traspaso", "tipo", "VARCHAR(30) NOT NULL DEFAULT 'funcionarios'")
     _agregar_columna(engine, "traspaso", "laboratorio", "VARCHAR(120)")
-    # La preservación dejó de ser un rol de participante: la hace el funcionario de custodia.
-    with engine.begin() as conexion:
-        conexion.execute(text("DELETE FROM participante WHERE rol = 'preservacion'"))
 
 
 def _agregar_columna(engine: Engine, tabla: str, columna: str, definicion: str) -> None:

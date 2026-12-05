@@ -90,7 +90,9 @@ def test_errores_de_validacion_en_espanol(client: TestClient, departamento_id: C
 
 def test_firma_debe_ser_png(client: TestClient, departamento_id: Callable[[str], int]) -> None:
     ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
-    respuesta = client.put(f"/api/cadenas/{ref}", json=borrador_completo(custodio_firma="<script>"))
+    participantes = borrador_completo()["participantes"]
+    participantes[0]["firma"] = "<script>"
+    respuesta = client.put(f"/api/cadenas/{ref}", json=borrador_completo(participantes=participantes))
     assert respuesta.status_code == 422
 
 
@@ -133,13 +135,39 @@ def test_todas_las_tareas_son_obligatorias(client: TestClient, departamento_id: 
     assert [(e["campo"], e["mensaje"]) for e in respuesta.json()["errores"]] == [
         ("participantes", "Falta el participante de Planimétrico")
     ]
-    assert len(ROLES) == 6
+    assert len(ROLES) == 7
 
 
-def test_preservacion_ya_no_es_un_rol(client: TestClient, departamento_id: Callable[[str], int]) -> None:
+def test_custodio_es_quien_hizo_la_preservacion(
+    client: TestClient, departamento_id: Callable[[str], int]
+) -> None:
     ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
-    participantes = [{"rol": "preservacion", "nombre": "Primero en llegar", "ci": "1234567"}]
-    respuesta = client.put(f"/api/cadenas/{ref}", json=borrador_completo(participantes=participantes))
+    participantes = borrador_completo()["participantes"]
+    participantes.append({"rol": "preservacion", "nombre": "Segundo en llegar", "ci": "1234567"})
+
+    cadena = client.put(f"/api/cadenas/{ref}", json=borrador_completo(participantes=participantes)).json()
+
+    assert cadena["custodio_grado"] == "Cabo"
+    assert cadena["custodio_nombre"] == "Ana Pérez"
+    assert cadena["custodio_ci"] == "45678901"
+    assert cadena["custodio_firma"] == participantes[6]["firma"]
+    assert cadena["custodio_aclaracion"] == "A. Pérez"
+
+
+def test_sin_preservacion_no_hay_custodio(client: TestClient, departamento_id: Callable[[str], int]) -> None:
+    ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
+    participantes = [p for p in borrador_completo()["participantes"] if p["rol"] != "preservacion"]
+
+    cadena = client.put(f"/api/cadenas/{ref}", json=borrador_completo(participantes=participantes)).json()
+    assert cadena["custodio_nombre"] is None
+
+    errores = client.post(f"/api/cadenas/{ref}/cerrar").json()["errores"]
+    assert [e["mensaje"] for e in errores] == ["Falta el participante de Preservación"]
+
+
+def test_no_acepta_custodio_aparte(client: TestClient, departamento_id: Callable[[str], int]) -> None:
+    ref = crear(client, departamento_id("Maldonado"))["nro_referencia"]
+    respuesta = client.put(f"/api/cadenas/{ref}", json=borrador_completo(custodio_nombre="Usuario Logueado"))
     assert respuesta.status_code == 422
 
 

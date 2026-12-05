@@ -19,6 +19,7 @@ from .models import (
     Evidencia,
     Participante,
     PersonaVinculada,
+    RolEscena,
     TipoEvento,
     TipoTraspaso,
     Traspaso,
@@ -111,8 +112,18 @@ def guardar_borrador(
     ]
     cadena.personas = [PersonaVinculada(orden=i, **p.model_dump()) for i, p in enumerate(datos.personas)]
     cadena.evidencias = [Evidencia(orden=i, **e.model_dump()) for i, e in enumerate(datos.evidencias)]
+    sincronizar_custodio(cadena)
     cadena.actualizado_en = ahora_utc()
     _registrar_evento(session, cadena, TipoEvento.BORRADOR_GUARDADO, usuario)
+
+
+def sincronizar_custodio(cadena: Cadena) -> None:
+    """El funcionario de custodia de la escena es quien hizo la preservación (el primero, si hay varios)."""
+    preservacion = next((p for p in cadena.participantes if p.rol is RolEscena.PRESERVACION), None)
+    cadena.custodio_grado = preservacion.grado if preservacion else None
+    cadena.custodio_nombre = preservacion.nombre if preservacion else None
+    cadena.custodio_ci = preservacion.ci if preservacion else None
+    cadena.custodio_firma = preservacion.firma if preservacion else None
 
 
 def errores_de_cierre(cadena: Cadena) -> list[ErrorCampo]:
@@ -126,9 +137,6 @@ def errores_de_cierre(cadena: Cadena) -> list[ErrorCampo]:
     exigir("nro_sgsp", cadena.nro_sgsp, "Falta el Nº SGSP")
     exigir("nro_caso", cadena.nro_caso, "Falta el Nº de caso")
     exigir("direccion", cadena.direccion, "Falta la dirección del hecho")
-    exigir("custodio_nombre", cadena.custodio_nombre, "Falta el funcionario de custodia de la escena")
-    exigir("custodio_ci", cadena.custodio_ci, "Falta la cédula del funcionario de custodia")
-    exigir("custodio_firma", cadena.custodio_firma, "Falta la firma del funcionario de custodia")
     exigir("evidencias", cadena.evidencias, "Hay que registrar al menos una evidencia")
     roles_cargados = {p.rol for p in cadena.participantes}
     for rol, etiqueta in ETIQUETAS_ROL.items():

@@ -2,7 +2,7 @@ import type { EstadoCadena, RolEscena, RolPersona, TipoEvento, TipoUsuario } fro
 
 const ZONA = 'America/Montevideo'
 
-/** Tareas en la escena. Todas son obligatorias; la preservación la hace el funcionario de custodia. */
+/** Tareas en la escena. Todas son obligatorias; quien hizo la preservación es el funcionario de custodia. */
 export const ROLES: { valor: RolEscena; etiqueta: string; ayuda: string }[] = [
   {
     valor: 'fijacion',
@@ -17,6 +17,11 @@ export const ROLES: { valor: RolEscena; etiqueta: string; ayuda: string }[] = [
     valor: 'etiquetado',
     etiqueta: 'Etiquetado',
     ayuda: 'Identifica el indicio con nombre, letra y número',
+  },
+  {
+    valor: 'preservacion',
+    etiqueta: 'Preservación',
+    ayuda: 'Preserva la escena: el primero que llegó. Es el funcionario de custodia',
   },
 ]
 

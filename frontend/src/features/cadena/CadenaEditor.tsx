@@ -4,15 +4,25 @@ import {
   Controller,
   useFieldArray,
   useForm,
+  useWatch,
   type FieldPath,
   type UseFormSetError,
 } from 'react-hook-form'
 import { useBlocker } from 'react-router-dom'
 
 import { CampoFirma } from '@/components/CampoFirma'
-import { Alerta, Boton, Campo, Input, Seccion, Select, Textarea, Vacio } from '@/components/ui'
+import {
+  Alerta,
+  Boton,
+  Campo,
+  Dato,
+  Input,
+  Seccion,
+  Select,
+  Textarea,
+  Vacio,
+} from '@/components/ui'
 import { Dialogo } from '@/components/ui/Dialogo'
-import { useUsuario } from '@/features/sesion/contexto'
 import { ApiError } from '@/lib/api'
 import { useCerrarCadena, useGuardarBorrador } from '@/lib/consultas'
 import {
@@ -20,17 +30,11 @@ import {
   etiquetaRolPersona,
   formatearHora,
   GRADOS,
+  nombreCompleto,
   ROLES,
   ROLES_PERSONA,
 } from '@/lib/formato'
-import type {
-  CadenaBorrador,
-  CadenaDetalle,
-  ErrorCampo,
-  RolEscena,
-  RolPersona,
-  Usuario,
-} from '@/lib/types'
+import type { CadenaBorrador, CadenaDetalle, ErrorCampo, RolEscena, RolPersona } from '@/lib/types'
 
 import { EncabezadoCadena } from './EncabezadoCadena'
 
@@ -42,11 +46,7 @@ interface FormularioCadena {
   unidad_solicitante: string
   direccion: string
   observaciones: string
-  custodio_grado: string
-  custodio_nombre: string
-  custodio_ci: string
   custodio_aclaracion: string
-  custodio_firma: string | null
   participantes: {
     rol: RolEscena
     grado: string
@@ -59,24 +59,6 @@ interface FormularioCadena {
 }
 
 const PATRON_CI = { value: /^[\d.\-\s]{6,11}$/, message: 'Cédula inválida (6 a 8 dígitos)' }
-
-/** En una cadena recién creada, el funcionario de custodia arranca siendo quien la registra. */
-function custodioInicial(c: CadenaDetalle, usuario: Usuario) {
-  if (c.custodio_nombre || c.custodio_ci) {
-    return {
-      custodio_grado: c.custodio_grado ?? '',
-      custodio_nombre: c.custodio_nombre ?? '',
-      custodio_ci: c.custodio_ci ?? '',
-      custodio_aclaracion: c.custodio_aclaracion ?? '',
-    }
-  }
-  return {
-    custodio_grado: usuario.grado && GRADOS.includes(usuario.grado) ? usuario.grado : '',
-    custodio_nombre: `${usuario.nombre} ${usuario.apellido}`,
-    custodio_ci: usuario.ci,
-    custodio_aclaracion: `${usuario.nombre[0] ?? ''}. ${usuario.apellido}`,
-  }
-}
 
 const participanteVacio = (rol: RolEscena) => ({ rol, grado: '', nombre: '', ci: '', firma: null })
 
@@ -96,7 +78,7 @@ function participantesConTodasLasTareas(participantes: CadenaDetalle['participan
   return [...cargados, ...faltantes].sort((a, b) => orden(a.rol) - orden(b.rol))
 }
 
-function aFormulario(c: CadenaDetalle, usuario: Usuario): FormularioCadena {
+function aFormulario(c: CadenaDetalle): FormularioCadena {
   return {
     nro_caso: c.nro_caso ?? '',
     nro_sgsp: c.nro_sgsp ?? '',
@@ -105,8 +87,7 @@ function aFormulario(c: CadenaDetalle, usuario: Usuario): FormularioCadena {
     unidad_solicitante: c.unidad_solicitante ?? '',
     direccion: c.direccion ?? '',
     observaciones: c.observaciones ?? '',
-    ...custodioInicial(c, usuario),
-    custodio_firma: c.custodio_firma,
+    custodio_aclaracion: c.custodio_aclaracion ?? '',
     participantes: participantesConTodasLasTareas(c.participantes),
     personas: c.personas.map((p) => ({ rol: p.rol, nombre: p.nombre ?? '', ci: p.ci ?? '' })),
     evidencias: c.evidencias.map((e) => ({ cantidad: e.cantidad, descripcion: e.descripcion })),
@@ -126,7 +107,6 @@ function aplicarErrores(errores: ErrorCampo[], setError: UseFormSetError<Formula
 }
 
 export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
-  const usuario = useUsuario()
   const guardar = useGuardarBorrador(cadena.nro_referencia)
   const cerrar = useCerrarCadena(cadena.nro_referencia)
   const [confirmarCierre, setConfirmarCierre] = useState(false)
@@ -144,11 +124,15 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
     setError,
     clearErrors,
     formState: { errors, isDirty },
-  } = useForm<FormularioCadena>({ defaultValues: aFormulario(cadena, usuario) })
+  } = useForm<FormularioCadena>({ defaultValues: aFormulario(cadena) })
 
   const participantes = useFieldArray({ control, name: 'participantes' })
   const personas = useFieldArray({ control, name: 'personas' })
   const evidencias = useFieldArray({ control, name: 'evidencias' })
+  // El funcionario de custodia es quien hizo la preservación (el primero, si hay varios).
+  const custodio = useWatch({ control, name: 'participantes' }).find(
+    (p) => p.rol === 'preservacion',
+  )
 
   const ocupado = guardar.isPending || cerrar.isPending
 
@@ -185,7 +169,7 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
     setErroresServidor(null)
     try {
       const actualizada = await guardar.mutateAsync(aBorrador(valores))
-      reset(aFormulario(actualizada, usuario))
+      reset(aFormulario(actualizada))
       setGuardadoOk(true)
       return true
     } catch (error) {
@@ -403,6 +387,11 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <p className="text-sm font-semibold text-slate-900">
                     {etiquetaRol(campo.rol)} <span className="text-red-500">*</span>
+                    {campo.rol === 'preservacion' && (
+                      <span className="ml-2 font-normal text-slate-500">
+                        Es el funcionario de custodia de la escena
+                      </span>
+                    )}
                   </p>
                   {cantidadDelRol(campo.rol) > 1 && (
                     <Boton
@@ -552,50 +541,26 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
 
       <Seccion
         titulo="Funcionario de custodia de la escena"
-        descripcion="Responsable de la escena. Es quien realizó la preservación."
+        descripcion="Es el funcionario que hizo la preservación: sus datos y su firma se toman de esa fila en Participantes en la escena."
       >
-        <div className="grid gap-5 lg:grid-cols-2">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Campo etiqueta="Grado">
-              {(a) => (
-                <Select {...a} {...register('custodio_grado')}>
-                  <option value="">Sin especificar</option>
-                  {GRADOS.map((g) => (
-                    <option key={g}>{g}</option>
-                  ))}
-                </Select>
-              )}
-            </Campo>
-            <Campo etiqueta="Nombre y apellido" obligatorio error={errors.custodio_nombre?.message}>
-              {(a) => <Input {...a} {...register('custodio_nombre')} autoComplete="off" />}
-            </Campo>
-            <Campo etiqueta="Cédula" obligatorio error={errors.custodio_ci?.message}>
-              {(a) => (
-                <Input
-                  {...a}
-                  {...register('custodio_ci', { pattern: PATRON_CI })}
-                  inputMode="numeric"
-                  autoComplete="off"
-                />
-              )}
-            </Campo>
-            <Campo etiqueta="Aclaración de firma">
-              {(a) => <Input {...a} {...register('custodio_aclaracion')} autoComplete="off" />}
-            </Campo>
-          </div>
-          <Controller
-            control={control}
-            name="custodio_firma"
-            render={({ field }) => (
-              <CampoFirma
-                etiqueta="Firma *"
-                valor={field.value}
-                onChange={field.onChange}
-                error={errors.custodio_firma?.message}
+        <dl className="grid items-end gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <Dato etiqueta="Nombre">{nombreCompleto(custodio?.grado, custodio?.nombre)}</Dato>
+          <Dato etiqueta="Cédula" mono>
+            {custodio?.ci}
+          </Dato>
+          <Campo etiqueta="Aclaración de firma">
+            {(a) => <Input {...a} {...register('custodio_aclaracion')} autoComplete="off" />}
+          </Campo>
+          <Dato etiqueta="Firma">
+            {custodio?.firma && (
+              <img
+                src={custodio.firma}
+                alt="Firma del funcionario de custodia"
+                className="h-12 w-auto max-w-40 rounded bg-white object-contain"
               />
             )}
-          />
-        </div>
+          </Dato>
+        </dl>
       </Seccion>
 
       {/* Barra de acciones fija: siempre a mano en tablet */}

@@ -3,7 +3,13 @@
 export type EstadoCadena = 'borrador' | 'cerrada'
 
 export type RolEscena =
-  'fijacion' | 'fotografo' | 'planimetrico' | 'coleccion' | 'embalaje' | 'etiquetado'
+  | 'fijacion'
+  | 'fotografo'
+  | 'planimetrico'
+  | 'coleccion'
+  | 'embalaje'
+  | 'etiquetado'
+  | 'preservacion'
 
 export type RolPersona = 'victima' | 'indagado' | 'testigo' | 'denunciante'
 
@@ -103,11 +109,7 @@ export type CadenaBorrador = Pick<
   | 'unidad_solicitante'
   | 'direccion'
   | 'observaciones'
-  | 'custodio_grado'
-  | 'custodio_nombre'
-  | 'custodio_ci'
   | 'custodio_aclaracion'
-  | 'custodio_firma'
   | 'participantes'
   | 'personas'
   | 'evidencias'
