@@ -2,8 +2,9 @@
 
 Pensado para los datos ficticios del prototipo. Es idempotente: se puede correr más de una vez.
 
-- Participantes: cada cadena queda con las seis tareas obligatorias (las que faltan se completan con
-  funcionarios ficticios y su firma). Las filas de "preservación" las borra `inicializar`.
+- Participantes: cada cadena queda con las siete tareas obligatorias. La preservación que falta se
+  completa con el funcionario de custodia de la escena (es la misma persona); las demás, con
+  funcionarios ficticios y su firma.
 - Personas vinculadas: la víctima de las columnas viejas pasa a la lista y se suman indagados,
   testigos y denunciantes ficticios. Después se eliminan las columnas viejas.
 - Continuidad: los traspasos a un laboratorio pasan a ser "recepción en laboratorio".
@@ -48,11 +49,19 @@ def _borrar_columnas_viejas(engine: Engine) -> None:
 
 
 def completar_participantes(cadena: Cadena, rng: random.Random) -> int:
-    """Agrega un funcionario ficticio por cada tarea que falta y ordena las filas por tarea."""
+    """Agrega un funcionario por cada tarea que falta y ordena las filas por tarea."""
     roles = list(RolEscena)
     cargados = {p.rol for p in cadena.participantes}
     nuevos = [
         Participante(
+            rol=rol,
+            grado=cadena.custodio_grado,
+            nombre=cadena.custodio_nombre,
+            ci=cadena.custodio_ci,
+            firma=cadena.custodio_firma,
+        )
+        if rol is RolEscena.PRESERVACION
+        else Participante(
             rol=rol,
             grado=rng.choice(GRADOS),
             nombre=rng.choice(NOMBRES),
