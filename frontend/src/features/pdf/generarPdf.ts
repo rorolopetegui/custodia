@@ -24,18 +24,23 @@ const LINEA: [number, number, number] = [71, 85, 105]
 const FONDO: [number, number, number] = [236, 241, 247]
 const FILAS_EVIDENCIA = 12
 const TRASPASOS_POR_HOJA = 3
-// Logo del Ministerio del Interior y Policía Científica (1200 × 248 px).
-const LOGO_URL = '/logo-mi-dnpc.jpg'
-const LOGO_ALTO = 13
-const LOGO_ANCHO = (LOGO_ALTO * 1200) / 248
+// Logos del encabezado: Ministerio del Interior (888 × 248 px) e insignia de Policía Científica
+// (360 × 344 px, PNG con transparencia).
+const LOGO_MINISTERIO = { url: '/logo-ministerio.jpg', alto: 13, ancho: (13 * 888) / 248 }
+const LOGO_CIENTIFICA = { url: '/logo-cientifica.png', alto: 15, ancho: (15 * 360) / 344 }
+
+interface Logos {
+  ministerio: string | null
+  cientifica: string | null
+}
 
 class Lienzo {
   readonly doc: JsPdf
-  readonly logo: string | null
+  readonly logos: Logos
 
-  constructor(doc: JsPdf, logo: string | null) {
+  constructor(doc: JsPdf, logos: Logos) {
     this.doc = doc
-    this.logo = logo
+    this.logos = logos
   }
 
   texto(
@@ -129,10 +134,10 @@ class Lienzo {
   }
 }
 
-/** Descarga el logo y lo devuelve como data URL; si falla, el PDF sale con el encabezado en texto. */
-async function cargarLogo(): Promise<string | null> {
+/** Descarga un logo y lo devuelve como data URL; si falla, el PDF sale sin esa imagen. */
+async function cargarLogo(url: string): Promise<string | null> {
   try {
-    const respuesta = await fetch(LOGO_URL)
+    const respuesta = await fetch(url)
     if (!respuesta.ok) return null
     const imagen = await respuesta.blob()
     return await new Promise((resolver, rechazar) => {
@@ -147,12 +152,19 @@ async function cargarLogo(): Promise<string | null> {
 }
 
 function encabezado(l: Lienzo, titulo: string, cadena: CadenaDetalle) {
-  // Logo del Ministerio y de Científica arriba a la izquierda.
-  if (l.logo) {
-    l.doc.addImage(l.logo, 'JPEG', MARGEN, 5, LOGO_ANCHO, LOGO_ALTO, 'logo', 'FAST')
+  // Logos del Ministerio y de Científica arriba a la izquierda.
+  const { ministerio, cientifica } = l.logos
+  if (ministerio) {
+    const { ancho, alto } = LOGO_MINISTERIO
+    l.doc.addImage(ministerio, 'JPEG', MARGEN, 5, ancho, alto, 'ministerio', 'FAST')
   } else {
     l.texto('MINISTERIO DEL INTERIOR', MARGEN, 10, { tamaño: 8, negrita: true, color: GRIS })
     l.texto('Dirección Nacional de Policía Científica', MARGEN, 14, { tamaño: 7.5, color: GRIS })
+  }
+  if (cientifica) {
+    const { ancho, alto } = LOGO_CIENTIFICA
+    const x = MARGEN + LOGO_MINISTERIO.ancho + 3
+    l.doc.addImage(cientifica, 'PNG', x, 4, ancho, alto, 'cientifica', 'FAST')
   }
   l.texto(titulo, ANCHO / 2, 25, { tamaño: 11, negrita: true, alinear: 'center' })
   // Nº de Referencia (correlativo) destacado, en la esquina superior derecha.
@@ -512,14 +524,18 @@ function hojasDerivacion(l: Lienzo, cadena: CadenaDetalle, t: Traspaso) {
 
 export async function generarPdf(cadena: CadenaDetalle): Promise<void> {
   // Carga diferida: jsPDF solo se descarga cuando alguien pide un PDF.
-  const [{ jsPDF }, logo] = await Promise.all([import('jspdf'), cargarLogo()])
+  const [{ jsPDF }, ministerio, cientifica] = await Promise.all([
+    import('jspdf'),
+    cargarLogo(LOGO_MINISTERIO.url),
+    cargarLogo(LOGO_CIENTIFICA.url),
+  ])
   const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true })
   doc.setProperties({
     title: `Cadena de custodia ${cadena.nro_referencia}`,
     subject: 'Registro de Cadena de Custodia de Evidencias Físicas',
     creator: 'Cadena de Custodia Digital (prototipo)',
   })
-  const l = new Lienzo(doc, logo)
+  const l = new Lienzo(doc, { ministerio, cientifica })
 
   paginaEscena(l, cadena)
   for (let desde = FILAS_EVIDENCIA * 2; desde < cadena.evidencias.length; desde += 40) {
