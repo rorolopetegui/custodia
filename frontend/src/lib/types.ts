@@ -19,6 +19,8 @@ export type TipoEvento =
   | 'cadena_cerrada'
   | 'traspaso_aceptado'
   | 'traspaso_rechazado'
+  | 'cadena_modificada'
+  | 'modificacion_revertida'
 
 export interface Departamento {
   id: number
@@ -47,6 +49,13 @@ export interface Evidencia {
 
 export type TipoTraspaso = 'funcionarios' | 'laboratorio'
 
+/** Indicio o evidencia derivado a un laboratorio, con el estudio que se pide. */
+export interface IndicioDerivado {
+  cantidad: number
+  descripcion: string
+  estudio: string | null
+}
+
 export interface Traspaso {
   id: number
   orden: number
@@ -66,6 +75,7 @@ export interface Traspaso {
   recibe_firma: string
   aceptado: boolean
   observaciones: string | null
+  indicios: IndicioDerivado[]
   creado_en: string
 }
 
@@ -95,6 +105,7 @@ export interface CadenaDetalle extends CadenaResumen {
   personas: Persona[]
   evidencias: Evidencia[]
   traspasos: Traspaso[]
+  modificaciones: Modificacion[]
   paginas_continuidad: number
   creado_en: string
   cerrado_en: string | null
@@ -114,6 +125,8 @@ export type CadenaBorrador = Pick<
   | 'personas'
   | 'evidencias'
 >
+
+export type CadenaModificacion = CadenaBorrador & { motivo: string }
 
 export type TraspasoEntrada = Omit<Traspaso, 'id' | 'orden' | 'creado_en'>
 
@@ -153,6 +166,17 @@ export interface UsuarioDatos {
   dependencia: string | null
   telefono: string | null
   email: string | null
+}
+
+/** Cambio al registro de escena de una cadena cerrada. */
+export interface Modificacion {
+  id: number
+  ocurrido_en: string
+  motivo: string
+  cambios: { campo: string; antes: string | null; despues: string | null }[]
+  usuario: UsuarioResumen | null
+  revertida_en: string | null
+  revertida_por: UsuarioResumen | null
 }
 
 export interface Evento {

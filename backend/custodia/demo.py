@@ -20,6 +20,7 @@ from .models import Cadena, Departamento, Evento, RolEscena, TipoTraspaso
 from .schemas import (
     CadenaBorrador,
     EvidenciaEntrada,
+    IndicioDerivadoEntrada,
     ParticipanteEntrada,
     PersonaEntrada,
     TraspasoEntrada,
@@ -73,7 +74,10 @@ EVIDENCIAS = [
     "Billetera de cuero marrón con documentación a nombre ficticio",
     "Fragmentos de vidrio transparente recolectados junto a la ventana",
 ]
-LABORATORIOS_DEMO = ["Laboratorio Biológico", "Laboratorio de Balística"]
+LABORATORIOS_DEMO = {
+    "Laboratorio Biológico": "Búsqueda de material biológico y perfil genético (ADN)",
+    "Departamento de Balística Forense": "Pericia balística: identificación de arma y cotejo",
+}
 CALLES = ["Av. Roosevelt", "Calle 20", "Av. Italia", "Rambla Costanera", "Av. Artigas", "Calle Sarandí"]
 
 
@@ -169,6 +173,15 @@ def cargar(session: Session, cantidad: int = 18) -> None:
                         recibe_firma=firma_ficticia(rng.random()),
                         aceptado=not rechazado,
                         observaciones="Embalaje con precinto dañado" if rechazado else None,
+                        indicios=[
+                            IndicioDerivadoEntrada(
+                                cantidad=e.cantidad,
+                                descripcion=e.descripcion,
+                                estudio=LABORATORIOS_DEMO[laboratorio],
+                            )
+                            for e in datos.evidencias
+                            if laboratorio
+                        ],
                     ),
                 )
                 if not rechazado:

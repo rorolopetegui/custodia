@@ -161,6 +161,18 @@ class CadenaBorrador(_Entrada):
     evidencias: list[EvidenciaEntrada] = Field(default_factory=list, max_length=200)
 
 
+class CadenaModificacion(CadenaBorrador):
+    """Cambio al registro de escena de una cadena cerrada: el registro completo más el motivo."""
+
+    motivo: Obligatorio2000
+
+
+class IndicioDerivadoEntrada(_Entrada):
+    cantidad: int = Field(ge=1, le=100_000)
+    descripcion: Obligatorio2000
+    estudio: Texto2000
+
+
 class TraspasoEntrada(_Entrada):
     tipo: TipoTraspaso = TipoTraspaso.FUNCIONARIOS
     laboratorio: Texto120
@@ -178,14 +190,18 @@ class TraspasoEntrada(_Entrada):
     recibe_firma: FirmaObligatoria
     aceptado: bool
     observaciones: Texto2000
+    indicios: list[IndicioDerivadoEntrada] = Field(default_factory=list, max_length=200)
 
     @model_validator(mode="after")
     def _rechazo_con_motivo(self) -> Self:
         if self.tipo is TipoTraspaso.LABORATORIO:
             if not self.laboratorio:
                 raise ValueError("Indicá el laboratorio destinatario")
+            if not self.indicios:
+                raise ValueError("Indicá qué indicios o evidencias se derivan al laboratorio")
         else:
             self.laboratorio = None
+            self.indicios = []
         if not self.aceptado and not self.observaciones:
             raise ValueError("Si se rechaza la evidencia hay que indicar el motivo en observaciones")
         return self
@@ -258,6 +274,12 @@ class EvidenciaSalida(_Salida):
     descripcion: str
 
 
+class IndicioDerivadoSalida(_Salida):
+    cantidad: int
+    descripcion: str
+    estudio: str | None
+
+
 class TraspasoSalida(_Salida):
     id: int
     orden: int
@@ -277,6 +299,7 @@ class TraspasoSalida(_Salida):
     recibe_firma: str
     aceptado: bool
     observaciones: str | None
+    indicios: list[IndicioDerivadoSalida]
     creado_en: datetime
 
 
@@ -306,6 +329,7 @@ class CadenaDetalle(CadenaResumen):
     personas: list[PersonaSalida]
     evidencias: list[EvidenciaSalida]
     traspasos: list[TraspasoSalida]
+    modificaciones: list["ModificacionSalida"]
     paginas_continuidad: int
     creado_en: datetime
     cerrado_en: datetime | None
@@ -333,6 +357,22 @@ class UsuarioSalida(UsuarioResumen):
     activo: bool
     debe_cambiar_password: bool
     creado_en: datetime
+
+
+class Cambio(BaseModel):
+    campo: str
+    antes: str | None
+    despues: str | None
+
+
+class ModificacionSalida(_Salida):
+    id: int
+    ocurrido_en: datetime
+    motivo: str
+    cambios: list[Cambio]
+    usuario: UsuarioResumen | None
+    revertida_en: datetime | None
+    revertida_por: UsuarioResumen | None
 
 
 class EventoSalida(_Salida):
@@ -375,3 +415,6 @@ class ResumenAdmin(BaseModel):
 
 class DatosPruebaSalida(BaseModel):
     cadenas: int
+
+
+CadenaDetalle.model_rebuild()

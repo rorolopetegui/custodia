@@ -24,6 +24,8 @@ from .models import (
     EstadoCadena,
     Evento,
     Evidencia,
+    IndicioDerivado,
+    Modificacion,
     Participante,
     PersonaVinculada,
     TipoEvento,
@@ -42,7 +44,8 @@ def borrar_todo(session: Session) -> int:
     Devuelve cuántas cadenas había. Los usuarios y los departamentos se mantienen.
     """
     cantidad = session.scalar(select(func.count(Cadena.id))) or 0
-    for modelo in (Evento, Traspaso, Evidencia, Participante, PersonaVinculada, Cadena):
+    modelos = (Evento, Modificacion, IndicioDerivado, Traspaso, Evidencia, Participante, PersonaVinculada)
+    for modelo in (*modelos, Cadena):
         session.execute(delete(modelo))
     session.execute(update(Contador).where(Contador.nombre == CONTADOR_REFERENCIA).values(valor=0))
     return cantidad

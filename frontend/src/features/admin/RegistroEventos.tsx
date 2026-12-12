@@ -5,8 +5,10 @@ import {
   FilePlus2,
   History,
   Lock,
+  PencilLine,
   Save,
   Search,
+  Undo2,
   UserRound,
   type LucideIcon,
 } from 'lucide-react'
@@ -32,6 +34,8 @@ const ESTILO: Record<TipoEvento, { icono: LucideIcon; clase: string }> = {
     clase: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
   },
   traspaso_rechazado: { icono: Ban, clase: 'bg-red-50 text-red-700 ring-red-200' },
+  cadena_modificada: { icono: PencilLine, clase: 'bg-amber-50 text-amber-800 ring-amber-200' },
+  modificacion_revertida: { icono: Undo2, clase: 'bg-orange-50 text-orange-800 ring-orange-200' },
 }
 
 const formatoDia = new Intl.DateTimeFormat('es-UY', {

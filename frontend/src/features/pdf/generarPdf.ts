@@ -12,7 +12,8 @@ import {
 import type { CadenaDetalle, Participante, Traspaso } from '@/lib/types'
 
 // PDF A4 con el diseño del "Registro de Cadena de Custodia de Evidencias Físicas":
-// página 1 = registro de escena; luego hojas de continuidad con 3 traspasos cada una.
+// página 1 = registro de escena; luego hojas de continuidad con 3 traspasos cada una y, al final,
+// una hoja de derivación por cada recepción en laboratorio (indicios y estudios pedidos).
 
 const ANCHO = 210
 const MARGEN = 12
@@ -23,12 +24,18 @@ const LINEA: [number, number, number] = [71, 85, 105]
 const FONDO: [number, number, number] = [236, 241, 247]
 const FILAS_EVIDENCIA = 12
 const TRASPASOS_POR_HOJA = 3
+// Logo del Ministerio del Interior y Policía Científica (1200 × 248 px).
+const LOGO_URL = '/logo-mi-dnpc.jpg'
+const LOGO_ALTO = 13
+const LOGO_ANCHO = (LOGO_ALTO * 1200) / 248
 
 class Lienzo {
   readonly doc: JsPdf
+  readonly logo: string | null
 
-  constructor(doc: JsPdf) {
+  constructor(doc: JsPdf, logo: string | null) {
     this.doc = doc
+    this.logo = logo
   }
 
   texto(
@@ -122,28 +129,41 @@ class Lienzo {
   }
 }
 
+/** Descarga el logo y lo devuelve como data URL; si falla, el PDF sale con el encabezado en texto. */
+async function cargarLogo(): Promise<string | null> {
+  try {
+    const respuesta = await fetch(LOGO_URL)
+    if (!respuesta.ok) return null
+    const imagen = await respuesta.blob()
+    return await new Promise((resolver, rechazar) => {
+      const lector = new FileReader()
+      lector.onload = () => resolver(lector.result as string)
+      lector.onerror = () => rechazar(lector.error)
+      lector.readAsDataURL(imagen)
+    })
+  } catch {
+    return null
+  }
+}
+
 function encabezado(l: Lienzo, titulo: string, cadena: CadenaDetalle) {
-  l.texto('MINISTERIO DEL INTERIOR', ANCHO / 2, 14, {
-    tamaño: 8,
-    negrita: true,
-    alinear: 'center',
-    color: GRIS,
-  })
-  l.texto('Dirección Nacional de Policía Científica', ANCHO / 2, 18, {
-    tamaño: 7.5,
-    alinear: 'center',
-    color: GRIS,
-  })
+  // Logo del Ministerio y de Científica arriba a la izquierda.
+  if (l.logo) {
+    l.doc.addImage(l.logo, 'JPEG', MARGEN, 5, LOGO_ANCHO, LOGO_ALTO, 'logo', 'FAST')
+  } else {
+    l.texto('MINISTERIO DEL INTERIOR', MARGEN, 10, { tamaño: 8, negrita: true, color: GRIS })
+    l.texto('Dirección Nacional de Policía Científica', MARGEN, 14, { tamaño: 7.5, color: GRIS })
+  }
   l.texto(titulo, ANCHO / 2, 25, { tamaño: 11, negrita: true, alinear: 'center' })
-  // Nº de Referencia destacado, arriba a la derecha.
-  l.caja(ANCHO - MARGEN - 38, 8, 38, 11)
-  l.texto('Nº DE REFERENCIA', ANCHO - MARGEN - 19, 11.5, {
+  // Nº de Referencia (correlativo) destacado, en la esquina superior derecha.
+  l.caja(ANCHO - MARGEN - 38, 5, 38, 11)
+  l.texto('Nº DE REFERENCIA', ANCHO - MARGEN - 19, 8.5, {
     tamaño: 6,
     negrita: true,
     alinear: 'center',
     color: GRIS,
   })
-  l.texto(cadena.nro_referencia, ANCHO - MARGEN - 19, 16.8, {
+  l.texto(cadena.nro_referencia, ANCHO - MARGEN - 19, 13.8, {
     tamaño: 11,
     negrita: true,
     alinear: 'center',
@@ -385,6 +405,15 @@ function bloqueTraspaso(l: Lienzo, cadena: CadenaDetalle, t: Traspaso, y: number
 
   const oy = y + alto - 14
   l.texto('OBSERVACIONES', MARGEN + 2, oy + 1, { tamaño: 7.5, negrita: true })
+  if (t.indicios.length > 0) {
+    const cantidad = t.indicios.reduce((total, x) => total + x.cantidad, 0)
+    l.texto(
+      `INDICIOS DERIVADOS: ${cantidad} (detalle en la hoja de derivación)`,
+      ANCHO - MARGEN - 2,
+      oy + 1,
+      { tamaño: 7, negrita: true, alinear: 'right' },
+    )
+  }
   l.caja(MARGEN + 2, oy + 2.5, UTIL - 4, 10)
   l.texto(t.observaciones, MARGEN + 4, oy + 6.5, { ancho: UTIL - 8, tamaño: 7.5, maxLineas: 2 })
 }
@@ -411,16 +440,86 @@ function hojaContinuidad(
   )
 }
 
+/** Hoja(s) con los indicios derivados en una recepción en laboratorio y el estudio pedido. */
+function hojasDerivacion(l: Lienzo, cadena: CadenaDetalle, t: Traspaso) {
+  const cols = [MARGEN, MARGEN + 14, MARGEN + 110, ANCHO - MARGEN]
+  const anchoDesc = cols[2] - cols[1] - 3
+  const anchoEstudio = cols[3] - cols[2] - 3
+  const tamaño = 7.5
+  const interlinea = 3.4
+
+  const nuevaHoja = (continua: boolean) => {
+    l.doc.addPage()
+    encabezado(l, 'DERIVACIÓN DE INDICIOS Y/O EVIDENCIAS AL LABORATORIO', cadena)
+    let y = 31
+    l.campo('LABORATORIO', t.laboratorio, MARGEN, y, 120, 24)
+    l.campo('RECEPCIÓN Nº', String(t.orden), MARGEN + 124, y, UTIL - 124, 24)
+    y += 8
+    l.campo('FECHA', formatearFecha(t.fecha), MARGEN, y, 48, 13)
+    l.campo('HORA', formatearHora(t.hora), MARGEN + 51, y, 32, 11)
+    l.campo('Nº SGSP', cadena.nro_sgsp, MARGEN + 86, y, UTIL - 86, 16)
+    y += 8
+    l.campo(
+      'ENTREGA',
+      nombreCompleto(t.entrega_grado, t.entrega_nombre),
+      MARGEN,
+      y,
+      UTIL / 2 - 2,
+      18,
+    )
+    l.campo(
+      'RECIBE',
+      nombreCompleto(t.recibe_grado, t.recibe_nombre),
+      MARGEN + UTIL / 2 + 2,
+      y,
+      UTIL / 2 - 2,
+      15,
+    )
+    y += 10
+    l.barra(
+      continua ? 'INDICIOS DERIVADOS (CONTINUACIÓN)' : 'INDICIOS DERIVADOS Y ESTUDIOS SOLICITADOS',
+      y,
+    )
+    y += 6
+    l.caja(MARGEN, y, UTIL, 5.5)
+    l.texto('CANT.', cols[0] + 1.5, y + 3.8, { tamaño: 6.8, negrita: true })
+    l.texto('DESCRIPCIÓN DEL INDICIO', cols[1] + 1.5, y + 3.8, { tamaño: 6.8, negrita: true })
+    l.texto('ESTUDIO SOLICITADO', cols[2] + 1.5, y + 3.8, { tamaño: 6.8, negrita: true })
+    return y + 5.5
+  }
+
+  let y = nuevaHoja(false)
+  l.doc.setFont('helvetica', 'normal')
+  l.doc.setFontSize(tamaño)
+  for (const x of t.indicios) {
+    const lineasDesc: string[] = l.doc.splitTextToSize(x.descripcion, anchoDesc)
+    const lineasEstudio: string[] = x.estudio ? l.doc.splitTextToSize(x.estudio, anchoEstudio) : []
+    const lineas = Math.min(Math.max(lineasDesc.length, lineasEstudio.length, 1), 12)
+    const alto = lineas * interlinea + 2.6
+    if (y + alto > 280) {
+      y = nuevaHoja(true)
+      l.doc.setFont('helvetica', 'normal')
+      l.doc.setFontSize(tamaño)
+    }
+    l.caja(MARGEN, y, UTIL, alto)
+    cols.slice(1, -1).forEach((cx) => l.linea(cx, y, cx, y + alto))
+    l.texto(String(x.cantidad), (cols[0] + cols[1]) / 2, y + 4, { tamaño, alinear: 'center' })
+    l.texto(x.descripcion, cols[1] + 1.5, y + 4, { tamaño, ancho: anchoDesc, maxLineas: lineas })
+    l.texto(x.estudio, cols[2] + 1.5, y + 4, { tamaño, ancho: anchoEstudio, maxLineas: lineas })
+    y += alto
+  }
+}
+
 export async function generarPdf(cadena: CadenaDetalle): Promise<void> {
   // Carga diferida: jsPDF solo se descarga cuando alguien pide un PDF.
-  const { jsPDF } = await import('jspdf')
+  const [{ jsPDF }, logo] = await Promise.all([import('jspdf'), cargarLogo()])
   const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true })
   doc.setProperties({
     title: `Cadena de custodia ${cadena.nro_referencia}`,
     subject: 'Registro de Cadena de Custodia de Evidencias Físicas',
     creator: 'Cadena de Custodia Digital (prototipo)',
   })
-  const l = new Lienzo(doc)
+  const l = new Lienzo(doc, logo)
 
   paginaEscena(l, cadena)
   for (let desde = FILAS_EVIDENCIA * 2; desde < cadena.evidencias.length; desde += 40) {
@@ -435,6 +534,10 @@ export async function generarPdf(cadena: CadenaDetalle): Promise<void> {
       cadena.traspasos.slice(i, i + TRASPASOS_POR_HOJA),
       i / TRASPASOS_POR_HOJA + 1,
     )
+  }
+
+  for (const t of cadena.traspasos) {
+    if (t.indicios.length > 0) hojasDerivacion(l, cadena, t)
   }
 
   const generado = formatearFechaHora(new Date().toISOString())

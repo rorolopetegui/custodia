@@ -6,17 +6,25 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload, undefer
 
 from ..deps import HabilitadoDep, SesionDep, usuario_habilitado
-from ..errors import CierreInvalidoError
-from ..models import Cadena, Departamento, EstadoCadena, Participante, Traspaso
+from ..errors import CamposInvalidosError, CierreInvalidoError
+from ..models import Cadena, Departamento, EstadoCadena, Modificacion, Participante, Traspaso
 from ..schemas import (
     CadenaBorrador,
     CadenaCrear,
     CadenaDetalle,
+    CadenaModificacion,
     CadenaResumen,
     Pagina,
     TraspasoEntrada,
 )
-from ..services import cerrar_cadena, crear_cadena, guardar_borrador, registrar_traspaso
+from ..services import (
+    cerrar_cadena,
+    crear_cadena,
+    guardar_borrador,
+    modificar_cadena,
+    registrar_traspaso,
+    revertir_modificacion,
+)
 
 router = APIRouter(prefix="/api/cadenas", tags=["cadenas"], dependencies=[Depends(usuario_habilitado)])
 
@@ -35,6 +43,8 @@ def _consulta_detalle(nro_referencia: str) -> Select[tuple[Cadena]]:
             selectinload(Cadena.personas),
             selectinload(Cadena.evidencias),
             selectinload(Cadena.traspasos).undefer(Traspaso.entrega_firma).undefer(Traspaso.recibe_firma),
+            selectinload(Cadena.traspasos).selectinload(Traspaso.indicios),
+            selectinload(Cadena.modificaciones),
         )
         .execution_options(populate_existing=True)
     )
@@ -136,4 +146,34 @@ def agregar_traspaso(
         raise HTTPException(
             status.HTTP_409_CONFLICT, "Se registró otro traspaso al mismo tiempo. Volvé a intentar."
         ) from exc
+    return _obtener(session, nro_referencia)
+
+
+@router.post(
+    "/{nro_referencia}/modificaciones", response_model=CadenaDetalle, status_code=status.HTTP_201_CREATED
+)
+def modificar(
+    nro_referencia: NroReferencia, datos: CadenaModificacion, session: SesionDep, usuario: HabilitadoDep
+) -> Cadena:
+    """Modifica el registro de escena de una cadena cerrada. Queda registrado quién, qué y por qué."""
+    cadena = _obtener(session, nro_referencia)
+    errores = modificar_cadena(session, cadena, datos, usuario)
+    if errores:
+        session.rollback()
+        raise CamposInvalidosError("No se puede guardar la modificación", errores)
+    session.commit()
+    return _obtener(session, nro_referencia)
+
+
+@router.post("/{nro_referencia}/modificaciones/{modificacion_id}/revertir", response_model=CadenaDetalle)
+def revertir(
+    nro_referencia: NroReferencia, modificacion_id: int, session: SesionDep, usuario: HabilitadoDep
+) -> Cadena:
+    """Deja el registro de escena como estaba antes de la modificación (solo la última vigente)."""
+    cadena = _obtener(session, nro_referencia)
+    modificacion = session.get(Modificacion, modificacion_id)
+    if modificacion is None or modificacion.cadena_id != cadena.id:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No existe esa modificación en la cadena")
+    revertir_modificacion(session, cadena, modificacion, usuario)
+    session.commit()
     return _obtener(session, nro_referencia)

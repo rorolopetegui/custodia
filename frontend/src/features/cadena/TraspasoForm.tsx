@@ -1,10 +1,19 @@
 import { clsx } from 'clsx'
-import { ArrowRightLeft, Check, FlaskConical, Users, X } from 'lucide-react'
+import {
+  ArrowRightLeft,
+  Check,
+  ClipboardList,
+  FlaskConical,
+  Plus,
+  Trash2,
+  Users,
+  X,
+} from 'lucide-react'
 import { useState } from 'react'
-import { Controller, useForm, useWatch, type FieldPath } from 'react-hook-form'
+import { Controller, useFieldArray, useForm, useWatch, type FieldPath } from 'react-hook-form'
 
 import { CampoFirma } from '@/components/CampoFirma'
-import { Alerta, Boton, Campo, Input, Select, Textarea } from '@/components/ui'
+import { Alerta, Boton, Campo, Input, Select, Textarea, Vacio } from '@/components/ui'
 import { ApiError } from '@/lib/api'
 import { useRegistrarTraspaso } from '@/lib/consultas'
 import { ahoraEnUruguay, GRADOS, LABORATORIOS } from '@/lib/formato'
@@ -27,6 +36,8 @@ interface FormularioTraspaso {
   recibe_firma: string | null
   aceptado: 'si' | 'no'
   observaciones: string
+  /** Solo en la recepción en laboratorio: qué se deriva y qué estudio se pide. */
+  indicios: { cantidad: number; descripcion: string; estudio: string }[]
 }
 
 /** Quien entrega es quien tiene hoy la evidencia: el último receptor que aceptó o el custodio de la escena. */
@@ -50,6 +61,7 @@ function valoresIniciales(cadena: CadenaDetalle): FormularioTraspaso {
     recibe_firma: null,
     aceptado: 'si',
     observaciones: '',
+    indicios: [],
   }
 }
 
@@ -65,19 +77,30 @@ interface TraspasoFormProps {
 export function TraspasoForm({ cadena, onRegistrado, onCancelar }: TraspasoFormProps) {
   const registrar = useRegistrarTraspaso(cadena.nro_referencia)
   const [errorGeneral, setErrorGeneral] = useState<string | null>(null)
+  const [errorIndicios, setErrorIndicios] = useState<string | null>(null)
   const {
     register,
     control,
     handleSubmit,
+    getValues,
     setError,
     formState: { errors },
   } = useForm<FormularioTraspaso>({ defaultValues: valoresIniciales(cadena) })
+  const indicios = useFieldArray({ control, name: 'indicios' })
   const aceptado = useWatch({ control, name: 'aceptado' })
   const tipo = useWatch({ control, name: 'tipo' })
   const enLaboratorio = tipo === 'laboratorio'
 
+  // Se revisa también cuando fallan otros campos, para mostrar todos los errores juntos.
+  const faltanIndicios = () => {
+    const falta = getValues('tipo') === 'laboratorio' && getValues('indicios').length === 0
+    setErrorIndicios(falta ? 'Indicá qué indicios o evidencias se derivan al laboratorio' : null)
+    return falta
+  }
+
   const enviar = handleSubmit(async ({ aceptado, ...resto }) => {
     setErrorGeneral(null)
+    if (faltanIndicios()) return
     // En una recepción en laboratorio, la dependencia del receptor es el laboratorio.
     const datos = {
       ...resto,
@@ -85,6 +108,10 @@ export function TraspasoForm({ cadena, onRegistrado, onCancelar }: TraspasoFormP
       recibe_dependencia:
         resto.tipo === 'laboratorio' ? resto.laboratorio : resto.recibe_dependencia,
       aceptado: aceptado === 'si',
+      indicios:
+        resto.tipo === 'laboratorio'
+          ? resto.indicios.map((x) => ({ ...x, cantidad: Number(x.cantidad) }))
+          : [],
     } as TraspasoEntrada
     try {
       await registrar.mutateAsync(datos)
@@ -101,7 +128,7 @@ export function TraspasoForm({ cadena, onRegistrado, onCancelar }: TraspasoFormP
         setErrorGeneral('Error inesperado')
       }
     }
-  })
+  }, faltanIndicios)
 
   const bloquePersona = (lado: 'entrega' | 'recibe', titulo: string) => (
     <fieldset className="space-y-4 rounded-lg bg-slate-50/60 p-4 ring-1 ring-slate-200">
@@ -122,7 +149,7 @@ export function TraspasoForm({ cadena, onRegistrado, onCancelar }: TraspasoFormP
         </Campo>
         {lado === 'recibe' && enLaboratorio ? (
           <Campo
-            etiqueta="Laboratorio destinatario"
+            etiqueta="Laboratorio o departamento"
             obligatorio
             error={errors.laboratorio?.message}
           >
@@ -226,6 +253,119 @@ export function TraspasoForm({ cadena, onRegistrado, onCancelar }: TraspasoFormP
           enLaboratorio ? 'Funcionario receptor del laboratorio' : 'Funcionario receptor',
         )}
       </div>
+
+      {enLaboratorio && (
+        <fieldset className="space-y-4 rounded-lg bg-slate-50/60 p-4 ring-1 ring-slate-200">
+          <legend className="px-1 text-sm font-semibold text-slate-900">
+            Indicios y evidencias que se derivan *
+          </legend>
+          <p className="text-sm text-slate-500">
+            Cantidad y descripción de cada indicio, y el estudio que se le pide al laboratorio.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Boton
+              variante="secundario"
+              tamaño="sm"
+              icono={<Plus className="size-4" aria-hidden />}
+              onClick={() => {
+                setErrorIndicios(null)
+                indicios.append({ cantidad: 1, descripcion: '', estudio: '' })
+              }}
+            >
+              Agregar indicio
+            </Boton>
+            {cadena.evidencias.length > 0 && (
+              <Boton
+                variante="secundario"
+                tamaño="sm"
+                icono={<ClipboardList className="size-4" aria-hidden />}
+                onClick={() => {
+                  setErrorIndicios(null)
+                  indicios.append(
+                    cadena.evidencias.map((e) => ({
+                      cantidad: e.cantidad,
+                      descripcion: e.descripcion,
+                      estudio: '',
+                    })),
+                  )
+                }}
+              >
+                Copiar evidencias de la escena
+              </Boton>
+            )}
+          </div>
+          {errorIndicios && <p className="text-sm text-red-600">{errorIndicios}</p>}
+          {indicios.fields.length === 0 ? (
+            <Vacio icono={<FlaskConical className="size-6" />} titulo="Sin indicios">
+              Agregá los indicios uno por uno o copiá las evidencias de la escena y ajustalas.
+            </Vacio>
+          ) : (
+            <ol className="divide-y divide-slate-200">
+              {indicios.fields.map((campo, i) => {
+                const err = errors.indicios?.[i]
+                return (
+                  <li
+                    key={campo.id}
+                    className="grid gap-3 py-4 first:pt-0 last:pb-0 sm:grid-cols-[6rem_1fr_1fr_auto] sm:items-start"
+                  >
+                    <Campo etiqueta="Cantidad" error={err?.cantidad?.message}>
+                      {(a) => (
+                        <Input
+                          {...a}
+                          type="number"
+                          min={1}
+                          inputMode="numeric"
+                          {...register(`indicios.${i}.cantidad`, {
+                            valueAsNumber: true,
+                            min: { value: 1, message: 'Mínimo 1' },
+                            required: 'Campo obligatorio',
+                          })}
+                        />
+                      )}
+                    </Campo>
+                    <Campo
+                      etiqueta="Descripción del indicio"
+                      obligatorio
+                      error={err?.descripcion?.message}
+                    >
+                      {(a) => (
+                        <Textarea
+                          {...a}
+                          rows={2}
+                          {...register(`indicios.${i}.descripcion`, {
+                            validate: (v) =>
+                              v.trim() !== '' || 'Campo obligatorio (o quitá la fila)',
+                          })}
+                        />
+                      )}
+                    </Campo>
+                    <Campo etiqueta="Estudio solicitado" error={err?.estudio?.message}>
+                      {(a) => (
+                        <Textarea
+                          {...a}
+                          rows={2}
+                          placeholder="Ej.: búsqueda de huellas, perfil genético, pericia balística…"
+                          {...register(`indicios.${i}.estudio`)}
+                        />
+                      )}
+                    </Campo>
+                    <Boton
+                      variante="fantasma"
+                      tamaño="sm"
+                      className="sm:mt-7"
+                      icono={<Trash2 className="size-4" aria-hidden />}
+                      onClick={() => indicios.remove(i)}
+                      aria-label={`Quitar indicio ${i + 1}`}
+                    >
+                      <span className="sm:sr-only">Quitar</span>
+                    </Boton>
+                  </li>
+                )
+              })}
+            </ol>
+          )}
+        </fieldset>
+      )}
 
       <fieldset>
         <legend className="mb-2 text-sm font-medium text-slate-700">

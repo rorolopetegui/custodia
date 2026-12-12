@@ -1,4 +1,4 @@
-import { ArrowRightLeft, CheckCircle2, FileDown, ShieldCheck } from 'lucide-react'
+import { ArrowRightLeft, CheckCircle2, FileDown, PencilLine, ShieldCheck } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 import { Alerta, Boton, Dato, Seccion } from '@/components/ui'
@@ -12,7 +12,9 @@ import {
 } from '@/lib/formato'
 import type { CadenaDetalle } from '@/lib/types'
 
+import { CadenaEditor } from './CadenaEditor'
 import { EncabezadoCadena } from './EncabezadoCadena'
+import { HistorialModificaciones } from './HistorialModificaciones'
 import { LineaCustodia } from './LineaCustodia'
 import { TraspasoForm } from './TraspasoForm'
 
@@ -28,6 +30,8 @@ export function CadenaCerrada({ cadena }: { cadena: CadenaDetalle }) {
   const [registrando, setRegistrando] = useState(false)
   const [registrado, setRegistrado] = useState(false)
   const [generando, setGenerando] = useState(false)
+  const [modificando, setModificando] = useState(false)
+  const [modificada, setModificada] = useState(false)
   const formularioRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -43,21 +47,58 @@ export function CadenaCerrada({ cadena }: { cadena: CadenaDetalle }) {
     }
   }
 
+  if (modificando) {
+    return (
+      <CadenaEditor
+        cadena={cadena}
+        modificacion={{
+          onCancelar: () => setModificando(false),
+          onGuardada: () => {
+            setModificando(false)
+            setModificada(true)
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+          },
+        }}
+      />
+    )
+  }
+
   return (
     <div className="space-y-6">
       <EncabezadoCadena
         cadena={cadena}
         acciones={
-          <Boton
-            variante="secundario"
-            icono={<FileDown className="size-4" aria-hidden />}
-            onClick={() => void descargarPdf()}
-            cargando={generando}
-          >
-            Descargar PDF
-          </Boton>
+          <>
+            <Boton
+              variante="secundario"
+              icono={<PencilLine className="size-4" aria-hidden />}
+              onClick={() => {
+                setModificada(false)
+                setModificando(true)
+              }}
+            >
+              Modificar registro
+            </Boton>
+            <Boton
+              variante="secundario"
+              icono={<FileDown className="size-4" aria-hidden />}
+              onClick={() => void descargarPdf()}
+              cargando={generando}
+            >
+              Descargar PDF
+            </Boton>
+          </>
         }
       />
+
+      {modificada && (
+        <Alerta tipo="exito">
+          <span className="inline-flex items-center gap-1.5">
+            <CheckCircle2 className="size-4" aria-hidden /> Modificación guardada. Quedó registrada
+            en el historial de modificaciones.
+          </span>
+        </Alerta>
+      )}
 
       {registrando && (
         <div ref={formularioRef} className="scroll-mt-6">
@@ -189,6 +230,8 @@ export function CadenaCerrada({ cadena }: { cadena: CadenaDetalle }) {
               </Dato>
             </dl>
           </Seccion>
+
+          <HistorialModificaciones cadena={cadena} />
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
