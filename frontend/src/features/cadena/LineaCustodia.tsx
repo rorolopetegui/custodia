@@ -16,6 +16,7 @@ export function LineaCustodia({ cadena }: { cadena: CadenaDetalle }) {
       detalle: 'Funcionario de custodia de la escena',
       cuando: `${formatearFecha(cadena.fecha)} ${formatearHora(cadena.hora)}`,
       observaciones: null as string | null,
+      indicios: [] as CadenaDetalle['traspasos'][number]['indicios'],
     },
     ...cadena.traspasos.map((t) => ({
       clave: String(t.id),
@@ -26,6 +27,7 @@ export function LineaCustodia({ cadena }: { cadena: CadenaDetalle }) {
       detalle: `${t.laboratorio ?? t.recibe_dependencia} · entregó ${nombreCompleto(t.entrega_grado, t.entrega_nombre)}`,
       cuando: `${formatearFecha(t.fecha)} ${formatearHora(t.hora)}`,
       observaciones: t.observaciones,
+      indicios: t.indicios,
     })),
   ]
 
@@ -56,6 +58,19 @@ export function LineaCustodia({ cadena }: { cadena: CadenaDetalle }) {
               </div>
               <p className="text-sm text-slate-700">{paso.persona}</p>
               <p className="text-xs text-slate-500">{paso.detalle}</p>
+              {paso.indicios.length > 0 && (
+                <ul className="mt-2 space-y-1 rounded-md bg-slate-50 px-3 py-2 text-xs text-slate-600">
+                  {paso.indicios.map((x, j) => (
+                    <li key={j}>
+                      <span className="font-semibold text-slate-800">{x.cantidad} ×</span>{' '}
+                      {x.descripcion}
+                      {x.estudio && (
+                        <span className="block text-slate-500">Estudio: {x.estudio}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
               {paso.observaciones && (
                 <p
                   className={clsx(

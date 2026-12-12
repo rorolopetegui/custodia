@@ -4,6 +4,7 @@ import enum
 from datetime import UTC, date, datetime, time
 
 from sqlalchemy import (
+    JSON,
     Boolean,
     Date,
     DateTime,
@@ -117,6 +118,8 @@ class TipoEvento(enum.StrEnum):
     CADENA_CERRADA = "cadena_cerrada"
     TRASPASO_ACEPTADO = "traspaso_aceptado"
     TRASPASO_RECHAZADO = "traspaso_rechazado"
+    CADENA_MODIFICADA = "cadena_modificada"
+    MODIFICACION_REVERTIDA = "modificacion_revertida"
 
 
 class TipoUsuario(enum.StrEnum):
@@ -212,6 +215,9 @@ class Cadena(Base):
     traspasos: Mapped[list["Traspaso"]] = relationship(
         back_populates="cadena", cascade="all, delete-orphan", order_by="Traspaso.orden"
     )
+    modificaciones: Mapped[list["Modificacion"]] = relationship(
+        back_populates="cadena", cascade="all, delete-orphan", order_by="Modificacion.id"
+    )
 
     @property
     def custodio_actual(self) -> str | None:
@@ -303,6 +309,49 @@ class Traspaso(Base):
     creado_en: Mapped[datetime] = mapped_column(FechaHoraUTC(), default=ahora_utc)
 
     cadena: Mapped[Cadena] = relationship(back_populates="traspasos")
+    indicios: Mapped[list["IndicioDerivado"]] = relationship(
+        back_populates="traspaso", cascade="all, delete-orphan", order_by="IndicioDerivado.orden"
+    )
+
+
+class IndicioDerivado(Base):
+    """Indicio o evidencia que se deriva en una recepción en laboratorio, con el estudio pedido."""
+
+    __tablename__ = "indicio_derivado"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    traspaso_id: Mapped[int] = mapped_column(ForeignKey("traspaso.id", ondelete="CASCADE"), index=True)
+    orden: Mapped[int] = mapped_column(Integer)
+    cantidad: Mapped[int] = mapped_column(Integer)
+    descripcion: Mapped[str] = mapped_column(Text)
+    estudio: Mapped[str | None] = mapped_column(Text)
+
+    traspaso: Mapped[Traspaso] = relationship(back_populates="indicios")
+
+
+class Modificacion(Base):
+    """Cambio al registro de escena de una cadena ya cerrada.
+
+    Guarda quién lo hizo, el motivo, qué cambió y cómo estaba el registro antes, para poder revertirlo.
+    """
+
+    __tablename__ = "modificacion"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    cadena_id: Mapped[int] = mapped_column(ForeignKey("cadena.id", ondelete="CASCADE"), index=True)
+    usuario_id: Mapped[int | None] = mapped_column(ForeignKey("usuario.id"))
+    motivo: Mapped[str] = mapped_column(Text)
+    # Lista de {"campo", "antes", "despues"} en texto legible.
+    cambios: Mapped[list[dict[str, str | None]]] = mapped_column(JSON)
+    # Registro de escena completo antes del cambio, con el formato de CadenaBorrador.
+    escena_anterior: Mapped[dict[str, object]] = mapped_column(JSON, deferred=True)
+    ocurrido_en: Mapped[datetime] = mapped_column(FechaHoraUTC(), default=ahora_utc)
+    revertida_en: Mapped[datetime | None] = mapped_column(FechaHoraUTC())
+    revertida_por_id: Mapped[int | None] = mapped_column(ForeignKey("usuario.id"))
+
+    cadena: Mapped[Cadena] = relationship(back_populates="modificaciones")
+    usuario: Mapped[Usuario | None] = relationship(foreign_keys=[usuario_id], lazy="joined")
+    revertida_por: Mapped[Usuario | None] = relationship(foreign_keys=[revertida_por_id], lazy="joined")
 
 
 class Evento(Base):

@@ -1,4 +1,4 @@
-import { CheckCircle2, Lock, Package, Plus, Save, Trash2, UserPlus, Users } from 'lucide-react'
+import { CheckCircle2, Lock, Package, Plus, Save, Trash2, UserPlus, Users, X } from 'lucide-react'
 import { useEffect, useState, type BaseSyntheticEvent } from 'react'
 import {
   Controller,
@@ -24,7 +24,7 @@ import {
 } from '@/components/ui'
 import { Dialogo } from '@/components/ui/Dialogo'
 import { ApiError } from '@/lib/api'
-import { useCerrarCadena, useGuardarBorrador } from '@/lib/consultas'
+import { useCerrarCadena, useGuardarBorrador, useModificarCadena } from '@/lib/consultas'
 import {
   etiquetaRol,
   etiquetaRolPersona,
@@ -106,10 +106,20 @@ function aplicarErrores(errores: ErrorCampo[], setError: UseFormSetError<Formula
   }
 }
 
-export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
+interface CadenaEditorProps {
+  cadena: CadenaDetalle
+  /** Si viene, se edita un registro ya cerrado: cada guardado queda como modificación con motivo. */
+  modificacion?: { onCancelar: () => void; onGuardada: () => void }
+}
+
+export function CadenaEditor({ cadena, modificacion }: CadenaEditorProps) {
   const guardar = useGuardarBorrador(cadena.nro_referencia)
   const cerrar = useCerrarCadena(cadena.nro_referencia)
+  const modificar = useModificarCadena(cadena.nro_referencia)
   const [confirmarCierre, setConfirmarCierre] = useState(false)
+  const [pedirMotivo, setPedirMotivo] = useState(false)
+  const [motivo, setMotivo] = useState('')
+  const [errorMotivo, setErrorMotivo] = useState<string | null>(null)
   const [erroresServidor, setErroresServidor] = useState<{
     titulo: string
     errores: ErrorCampo[]
@@ -135,7 +145,7 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
   )
   const custodio = preservacion.find((p) => p.nombre || p.ci || p.firma) ?? preservacion[0]
 
-  const ocupado = guardar.isPending || cerrar.isPending
+  const ocupado = guardar.isPending || cerrar.isPending || modificar.isPending
 
   // Avisa antes de salir con cambios sin guardar (navegación interna y cierre de pestaña).
   const bloqueo = useBlocker(isDirty && !ocupado)
@@ -203,6 +213,25 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
     () => setConfirmarCierre(false),
   )
 
+  const guardarModificacion = handleSubmit(
+    async (valores) => {
+      if (!motivo.trim()) {
+        setErrorMotivo('Indicá el motivo de la modificación')
+        return
+      }
+      setErroresServidor(null)
+      try {
+        await modificar.mutateAsync({ ...aBorrador(valores), motivo })
+        reset(valores)
+        modificacion?.onGuardada()
+      } catch (error) {
+        setPedirMotivo(false)
+        manejarError('No se pudo guardar la modificación', error)
+      }
+    },
+    () => setPedirMotivo(false),
+  )
+
   // Una persona más para la tarea: se inserta después de la última fila de ese rol.
   const agregarParticipante = (rol: RolEscena) => {
     const ultimo = participantes.fields.findLastIndex((p) => p.rol === rol)
@@ -216,17 +245,33 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
 
   return (
     <form
-      onSubmit={enviarConErroresLimpios(handleSubmit(guardarBorrador))}
+      onSubmit={
+        modificacion
+          ? (e) => {
+              e.preventDefault()
+              setErrorMotivo(null)
+              setPedirMotivo(true)
+            }
+          : enviarConErroresLimpios(handleSubmit(guardarBorrador))
+      }
       noValidate
       className="space-y-6 pb-24"
     >
       <EncabezadoCadena cadena={cadena} />
 
-      <Alerta tipo="info" titulo="Registro en borrador">
-        Podés guardar y volver más tarde. Al <strong>cerrar el registro</strong>, los datos de la
-        escena quedan bloqueados y se habilita la continuidad (traspasos). Los campos con{' '}
-        <span className="text-red-500">*</span> son obligatorios para cerrar.
-      </Alerta>
+      {modificacion ? (
+        <Alerta tipo="aviso" titulo="Modificando un registro cerrado">
+          Al guardar se te pide el motivo, y queda registrado quién hizo el cambio, qué cambió y por
+          qué. Desde el historial de modificaciones se puede revertir. Los campos con{' '}
+          <span className="text-red-500">*</span> siguen siendo obligatorios.
+        </Alerta>
+      ) : (
+        <Alerta tipo="info" titulo="Registro en borrador">
+          Podés guardar y volver más tarde. Al <strong>cerrar el registro</strong>, los datos de la
+          escena quedan bloqueados y se habilita la continuidad (traspasos). Los campos con{' '}
+          <span className="text-red-500">*</span> son obligatorios para cerrar.
+        </Alerta>
+      )}
 
       {erroresServidor && (
         <Alerta tipo="error" titulo={erroresServidor.titulo}>
@@ -568,7 +613,13 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <p className="text-sm text-slate-500" aria-live="polite">
-            {guardadoOk ? (
+            {modificacion ? (
+              isDirty ? (
+                <span className="font-medium text-amber-700">Cambios sin guardar</span>
+              ) : (
+                'Sin cambios todavía'
+              )
+            ) : guardadoOk ? (
               <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
                 <CheckCircle2 className="size-4" aria-hidden /> Borrador guardado
               </span>
@@ -578,28 +629,78 @@ export function CadenaEditor({ cadena }: { cadena: CadenaDetalle }) {
               'Sin cambios pendientes'
             )}
           </p>
-          <div className="flex gap-2">
-            <Boton
-              type="submit"
-              variante="secundario"
-              icono={<Save className="size-4" aria-hidden />}
-              cargando={guardar.isPending && !confirmarCierre}
-              disabled={ocupado}
-            >
-              <span className="hidden sm:inline">Guardar borrador</span>
-              <span className="sm:hidden">Guardar</span>
-            </Boton>
-            <Boton
-              variante="exito"
-              icono={<Lock className="size-4" aria-hidden />}
-              onClick={() => setConfirmarCierre(true)}
-              disabled={ocupado}
-            >
-              Cerrar registro
-            </Boton>
-          </div>
+          {modificacion ? (
+            <div className="flex gap-2">
+              <Boton
+                variante="secundario"
+                icono={<X className="size-4" aria-hidden />}
+                onClick={modificacion.onCancelar}
+                disabled={ocupado}
+              >
+                Cancelar
+              </Boton>
+              <Boton
+                type="submit"
+                icono={<Save className="size-4" aria-hidden />}
+                disabled={ocupado || !isDirty}
+              >
+                <span className="hidden sm:inline">Guardar modificación</span>
+                <span className="sm:hidden">Guardar</span>
+              </Boton>
+            </div>
+          ) : (
+            <div className="flex gap-2">
+              <Boton
+                type="submit"
+                variante="secundario"
+                icono={<Save className="size-4" aria-hidden />}
+                cargando={guardar.isPending && !confirmarCierre}
+                disabled={ocupado}
+              >
+                <span className="hidden sm:inline">Guardar borrador</span>
+                <span className="sm:hidden">Guardar</span>
+              </Boton>
+              <Boton
+                variante="exito"
+                icono={<Lock className="size-4" aria-hidden />}
+                onClick={() => setConfirmarCierre(true)}
+                disabled={ocupado}
+              >
+                Cerrar registro
+              </Boton>
+            </div>
+          )}
         </div>
       </div>
+
+      <Dialogo
+        abierto={pedirMotivo}
+        titulo="¿Por qué se modifica el registro?"
+        textoConfirmar="Guardar modificación"
+        cargando={modificar.isPending}
+        onConfirmar={() => void enviarConErroresLimpios(guardarModificacion)()}
+        onCerrar={() => setPedirMotivo(false)}
+      >
+        <p className="mb-3">
+          Queda registrado con tu nombre, junto con los cambios. Se puede revertir desde el
+          historial.
+        </p>
+        <Campo etiqueta="Motivo" obligatorio error={errorMotivo ?? undefined}>
+          {(a) => (
+            <Textarea
+              {...a}
+              rows={3}
+              value={motivo}
+              maxLength={2000}
+              placeholder="Ej.: se corrige la cédula del fotógrafo, estaba mal transcripta."
+              onChange={(e) => {
+                setMotivo(e.target.value)
+                setErrorMotivo(null)
+              }}
+            />
+          )}
+        </Campo>
+      </Dialogo>
 
       <Dialogo
         abierto={confirmarCierre}

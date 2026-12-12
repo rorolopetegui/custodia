@@ -289,21 +289,43 @@ def test_rol_de_persona_invalido(client: TestClient, departamento_id: Callable[[
 def test_recepcion_en_laboratorio(client: TestClient, departamento_id: Callable[[str], int]) -> None:
     ref = crear_cerrada(client, departamento_id("Maldonado"))
 
-    sin_laboratorio = client.post(f"/api/cadenas/{ref}/traspasos", json=traspaso(tipo="laboratorio"))
+    indicios = [
+        {"cantidad": 1, "descripcion": "Arma blanca tipo cuchillo", "estudio": "Perfil genético"},
+        {"cantidad": 2, "descripcion": "Hisopados de manchas pardo rojizas", "estudio": ""},
+    ]
+    sin_laboratorio = client.post(
+        f"/api/cadenas/{ref}/traspasos", json=traspaso(tipo="laboratorio", indicios=indicios)
+    )
     assert sin_laboratorio.status_code == 422
 
-    cadena = client.post(
+    sin_indicios = client.post(
+        f"/api/cadenas/{ref}/traspasos",
+        json=traspaso(tipo="laboratorio", laboratorio="Laboratorio Biológico"),
+    )
+    assert sin_indicios.status_code == 422
+    assert "indicios" in sin_indicios.json()["errores"][0]["mensaje"]
+
+    respuesta = client.post(
         f"/api/cadenas/{ref}/traspasos",
         json=traspaso(
             tipo="laboratorio",
             laboratorio="Laboratorio Biológico",
             recibe_dependencia="Laboratorio Biológico",
             recibe_nombre="Ana Rodríguez",
+            indicios=indicios,
         ),
-    ).json()
+    )
+    assert respuesta.status_code == 201, respuesta.text
+    cadena = respuesta.json()
     recepcion = cadena["traspasos"][0]
     assert (recepcion["tipo"], recepcion["laboratorio"]) == ("laboratorio", "Laboratorio Biológico")
+    assert recepcion["indicios"] == [
+        {"cantidad": 1, "descripcion": "Arma blanca tipo cuchillo", "estudio": "Perfil genético"},
+        {"cantidad": 2, "descripcion": "Hisopados de manchas pardo rojizas", "estudio": None},
+    ]
     assert cadena["custodio_actual"] == "Ana Rodríguez"
+    evento = client.get("/api/admin/eventos", params={"nro_referencia": ref, "tipo": "traspaso_aceptado"})
+    assert "3 indicio(s) derivado(s)" in evento.json()["items"][0]["detalle"]
 
 
 def test_traspaso_entre_funcionarios_ignora_laboratorio(
@@ -311,6 +333,8 @@ def test_traspaso_entre_funcionarios_ignora_laboratorio(
 ) -> None:
     ref = crear_cerrada(client, departamento_id("Maldonado"))
     cadena = client.post(
-        f"/api/cadenas/{ref}/traspasos", json=traspaso(laboratorio="Laboratorio Químico")
+        f"/api/cadenas/{ref}/traspasos",
+        json=traspaso(laboratorio="Laboratorio Químico", indicios=[{"cantidad": 1, "descripcion": "X"}]),
     ).json()
     assert (cadena["traspasos"][0]["tipo"], cadena["traspasos"][0]["laboratorio"]) == ("funcionarios", None)
+    assert cadena["traspasos"][0]["indicios"] == []

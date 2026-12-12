@@ -45,15 +45,14 @@ export const describirPersona = (p: {
   ci: string | null
 }) => `${etiquetaRolPersona(p.rol)}: ${p.nombre ?? ''}${p.ci ? ` · CI ${p.ci}` : ''}`
 
-/** Laboratorios de Policía Científica que reciben evidencias. */
+/** Laboratorios y departamentos de Policía Científica que reciben evidencias. */
 export const LABORATORIOS = [
   'Laboratorio Biológico',
   'Laboratorio Químico',
-  'Laboratorio de Balística',
-  'Laboratorio de Informática Forense',
-  'Laboratorio de Dactiloscopía',
-  'Laboratorio de Documentología',
-  'Laboratorio de Toxicología',
+  'Departamento Informático de Identificación Criminal (DIIC)',
+  'Departamento de Balística Forense',
+  'Departamento de Accidentología Vial y Laboral',
+  'Departamento de Informática Forense',
 ]
 
 export const GRADOS = [
@@ -80,6 +79,8 @@ export const EVENTOS: Record<TipoEvento, string> = {
   cadena_cerrada: 'Registro de escena cerrado',
   traspaso_aceptado: 'Traspaso aceptado',
   traspaso_rechazado: 'Traspaso rechazado',
+  cadena_modificada: 'Registro cerrado modificado',
+  modificacion_revertida: 'Modificación revertida',
 }
 
 /** "2026-11-27" -> "27/11/2026" (sin pasar por Date, para no correr el día por zona horaria). */

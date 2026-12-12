@@ -1,6 +1,7 @@
 import type {
   CadenaBorrador,
   CadenaDetalle,
+  CadenaModificacion,
   CadenaResumen,
   Departamento,
   ErrorCampo,
@@ -118,6 +119,16 @@ export const api = {
     }),
   cerrarCadena: (ref: string) =>
     request<CadenaDetalle>(`/api/cadenas/${encodeURIComponent(ref)}/cerrar`, { method: 'POST' }),
+  modificarCadena: (ref: string, datos: CadenaModificacion) =>
+    request<CadenaDetalle>(`/api/cadenas/${encodeURIComponent(ref)}/modificaciones`, {
+      method: 'POST',
+      body: datos,
+    }),
+  revertirModificacion: (ref: string, id: number) =>
+    request<CadenaDetalle>(
+      `/api/cadenas/${encodeURIComponent(ref)}/modificaciones/${id}/revertir`,
+      { method: 'POST' },
+    ),
   registrarTraspaso: (ref: string, datos: TraspasoEntrada) =>
     request<CadenaDetalle>(`/api/cadenas/${encodeURIComponent(ref)}/traspasos`, {
       method: 'POST',

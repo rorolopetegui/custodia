@@ -7,7 +7,14 @@ import {
   type FiltrosEventos,
   type FiltrosUsuarios,
 } from './api'
-import type { CadenaBorrador, CadenaDetalle, TraspasoEntrada, Usuario, UsuarioDatos } from './types'
+import type {
+  CadenaBorrador,
+  CadenaDetalle,
+  CadenaModificacion,
+  TraspasoEntrada,
+  Usuario,
+  UsuarioDatos,
+} from './types'
 
 export const claves = {
   yo: ['yo'] as const,
@@ -110,6 +117,20 @@ export function useGuardarBorrador(ref: string) {
 
 export function useCerrarCadena(ref: string) {
   return useMutation({ mutationFn: () => api.cerrarCadena(ref), onSuccess: useAlCambiarCadena() })
+}
+
+export function useModificarCadena(ref: string) {
+  return useMutation({
+    mutationFn: (datos: CadenaModificacion) => api.modificarCadena(ref, datos),
+    onSuccess: useAlCambiarCadena(),
+  })
+}
+
+export function useRevertirModificacion(ref: string) {
+  return useMutation({
+    mutationFn: (id: number) => api.revertirModificacion(ref, id),
+    onSuccess: useAlCambiarCadena(),
+  })
 }
 
 export function useRegistrarTraspaso(ref: string) {

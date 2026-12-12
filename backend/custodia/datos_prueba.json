@@ -123,7 +123,8 @@
      "recibe_aclaracion": "A. Pintos",
      "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADSUlEQVR42u3dQVLrMBBF0eyAfbAU9r8fmDJIhViWxOvWOVWM/iDGlm/a/sR5PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAavn4/Pp+9mPPAC2C1i3OIg20Clq3OIs00CpoVX+XV//uyANlg1Yt0u9ur0gD5afNajG7sq0iDbQIWoWYXd1G96OBFtNmhUiPbJtAA9GB7hCzO9sm0kCLoKXG7O42iTRQftpMjNmM7XE/GhDowOlZpIEWcU6L9Ozt8GlDoPy0mRDpVa/vY+FAq2mzU6BfRVqsgZLT5s5t2RVLoQZaTZsjoUv/e2yRBsrF+d34XvmpdGtFpIHYOI9GeuT2QVoURRooFZDRyXj2lN3tDRBoGubKD9uvcN9XpIHhuPldRBoInDrtHYEGTJqOhf0PCHP+cbEnQJyF2RQN0wY861acTdEQGmdr14TmGHmDJjTM1pU4m6JNPYReebdeU7ued2G5nfVmauphJLizPtXrpBRoU/TgiXj1BBT4s25TVHpi5PadJ85Opl3Pvd75NEF6x1mkg26dkDtFX11HIn3uLY1Vx9GtDtOzKXrycR+Nr0ifdWWe/tptLm/ptRZSTkhHrt/AZ01M/MWcLOetg4SJxboT5+Nudey8xKXmiZZ0OWntZa2b9J6VXS93A22JnhHp5K/zcuQcg2drtM1/Lt+5B2mZ9jzhfh/b9K/zcuTs/3cj3f7dUJzPirSv8qLivm/3p5nHfw6ePyNtijtv/7p6KRJpcbYWTHIuwV25hC8gBwXT3Lpzq9LvYeUFLiR7BxPd/O2sdJ5pQWik7RVEY92biHv+gEAHT/gCDYh0aKCTI+1qGmgV6E6PUhBnoNWE1+lh9AINtIlIp6dFijPQJiSz4urpgYBIC3SJSR4Q6KigpXxBgpUFlA7aqtf2FWOASE96zZWBvvLEyVnfO2pFAWUDveNj2u8+bGnWs3RMz0BUpK+Gbvcza2ZEusNHzoGDIr0rfDtCffe2h4ekAf8SslVhrvw8anEG4sI04/K/YsS6vOEAB0Xa/hBnIPgS3z4RZwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACm+gFE6EUO4qirAAAAAABJRU5ErkJggg==",
      "aceptado": true,
-     "observaciones": null
+     "observaciones": null,
+     "indicios": []
     }
    },
    {
@@ -144,7 +145,24 @@
      "recibe_aclaracion": "S. Arrospide",
      "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADLElEQVR42u3d21EkMQxAUTIgD0Ih/3wgAJhHt21Zls6p2q+t2oW2fNvNY+bjAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJb4/Pr+efXHVQJIFmbBBjgozoINEBjmmTF3lQEmxHn16dtVB7gR1tWncqEGuBjR6FO6SANsjvM7sbYaAA8i2fVjABBnkQa4FkU3DABxFmmA0+Is0oBAHxA/gQbE2ccKkCt6bigAYifQ/FlLv6RE+gEVOpEWZ5HmgOEUOZHuHmdrTOrBFDeB7vrUKNKkiPO7fy9sIt0lztF7AoM5/I4kovb88zFlteLsNE3qwVwxlBUH3KbtsU4iTbrBnDmUlQfbhu1zEz1mjg1ln8EcjXT1k4dTVa8b6FGBNpQ91mfWl0pEAJ0K/sQNZo+1Gf1moxDgxinShjLox+Qe/T9dv6FiL1gPkWb7UPotLEGwFiI95TRnKOOvf+e1MIfWoX2kndxyDaVr///1UAVxTh3pyK+Berw2lB3Xwvy7QaaI9LsD2HFIxblfJBxUBDpNpO/8e91+/tZQ9rlp3nm5zG4/SWMCA+IxOmgdBlSce63Nlf3Q+WnS9C0+Tc8aLr9iTJX1cVCxH8Ii/egirng88ypqnL5OXg/F6XlLpKO+blb1heINZO1Ir3pFwWpzYz9sCLUFNIwVZ35HnKvPjv0QGGphE+fukfY0aU+03igGkYyRjjqwVHyiNGHutsc9JnPOk+Oup0lPlFhUm4mLkTZXTs8CLc4ki7T5cnq2QZIvrhe+QaSdng1mwgUWZ0Ta6dlQJlxkcUaknZ5JttDCjEg7PZNwscUZkRZnEi66OCPSAk2yRRdmTov07hm1VwzjtveRswKcEundT5pWpfkwijO8jvSuQ40VMYgh7yPnilMt1Kv3jlUwhFvfRw6qhNq7IZE+0OKMYOd4swJE+umQubKI9fM9keWbkhSPtAGD++9Fau+wJLAGDNacrmEo0oYMxoPtyjBtiJwAADyaATASaVcKIFGsXREAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAHX4BEg00eJtXYswAAAAASUVORK5CYII=",
      "aceptado": true,
-     "observaciones": null
+     "observaciones": null,
+     "indicios": [
+      {
+       "cantidad": 1,
+       "descripcion": "Bidón plástico de 5 litros parcialmente derretido, con olor a combustible",
+       "estudio": "Análisis químico: identificación de sustancias"
+      },
+      {
+       "cantidad": 3,
+       "descripcion": "Muestras de restos carbonizados del habitáculo, en latas metálicas selladas",
+       "estudio": "Análisis químico: identificación de sustancias"
+      },
+      {
+       "cantidad": 2,
+       "descripcion": "Muestras de tierra del suelo bajo el vehículo, para detección de acelerantes",
+       "estudio": "Análisis químico: identificación de sustancias"
+      }
+     ]
     }
    }
   ]
@@ -286,7 +304,8 @@
      "recibe_aclaracion": "G. Ferreira",
      "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADVklEQVR42u3dy5HcMAwFwMnAeTgU55/P+urDulYSKfIR6K7yzT8R0CPEmZ35fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACABL9+//n67peVAbYGkTX5PpytDxARRFWua2YwC2kgYko8MYSeXtPV3yukgeVBViGE7ky/I5uTgAa2hPOpIf2/gJ0ZzEIaWBpmT0LvxA3nypT99N/VUcDScB4J6ZXBvnMDMUUDr4TK6PHBv3/Hznc+7A5JAU3HTCBw4nv7xbcTJ1hTNJ0zgbCd8kkIvxHSSY2lwTk9nPVvsZ1y9J0PMzcKUwjo2/bTc0pTJDaWRkc4U6IYs87CrTEYKBQjKNCSg1DTY2CjXEBX+ek9TY88oEwxRn4AxnqD6VlAhzTMKY2l+dGflNot73zEpzUHvWm33BzSJ38+tZsAfUmp3bLSlweYVBDQlCxGtW920YnoR0xwagACWjFQBwwLKIZagEFBIODmQA8ioNUEhLMgQG2u/7/0joBGOLevT+JHvgppuYAJSK1C6lTph4Jstqbn+FBWiPNrt6qOd747UsWu1c/0zMfE0yuk36jrlb9bX9W4/1rVb2dRBLOQXv1orseurUfqOrWqXdLjqBumd3ivvGn127UQTn4B2KTz4kIIZmb1QMXvf0wI58SQblOznTunYGZWSO8K92prf8I9K5wXFEU4M6svZk/fnfrxyTW/cRzldYPBC525KMKZxN7s1pcj1zrrz149Vm1zFDpyobteyEFIr+qlTiG941jo7jt72r2BYPRCnfWR0KteG9kbznfX6WrQtv/pz51ndcKZtx6Hk540T1rXFZvZ07V0FLow5C02b4X0zs2h6/Q8cmyho8OKrECcOtFWC51Vx0KC+aBiKxKOWvKuYeUa6aDAgisSHUO72/TMgY+ewhmDinDmkMc/q0Sn+8Dmgcc9ENLuRzxKQWr/e3sbQFhIC2aAsJAWzACBAS2MAUJDWjADTA7U5KkcwBQtnAFqTdGONQBCp2jhDBA4RQtngMApWjgDBIa0c2eAAwLaygGEhLRwBggMaeEMEBLQPuwI4LCQtkIAgSFtZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+MFfEONVpDgxmEEAAAAASUVORK5CYII=",
      "aceptado": true,
-     "observaciones": null
+     "observaciones": null,
+     "indicios": []
     }
    },
    {
@@ -307,7 +326,24 @@
      "recibe_aclaracion": "N. Bentancor",
      "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADV0lEQVR42u3dS1IjMRAEUG7APTgK978PrNgQfNUld6rqvQh2zIRbysqWjTFPTwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwGmeX17fvvuyOgCB5aykAYLLWUkD3FzOq98DwIPL+avvtXIAIeWspAGCy/nzv7WKsDh0VoO/FPNKVuQMLg6dAWJHOTtFQ1E5GyJ+yohna3DDiUhJs6uYnaJhYfhWv4c5z6SqMyBbcLF4lbRi3rnvcsXWEHcuZycd5fzIx2BHODLEd5azQZqT6bsfj51hy9O/EwJW8ViVdM9MJz0mO0RZcHaFvfpmUP3eVYPUp6DTHpcdorSMdr4/tOLkXj2QSrp/phU07YJc+euvq1+//V+GSaaT902u2Brm1UK8eir2/lVOfFlDQfPw8qko2uqTt2GS6dN+kO3uyLbi+a0kd3+2gfevcuo+tcmUD7jJDnOnt+g5Rcuzx7xh+EX03mB03yNZsz9u/P94OqukM8PceV/kTDnL1D8vQEk7CVo7+3LynrTPlJIWBuvnpilTSlqYraE1vDCXu37uIVMu1OkP63ihmP0qvkwpaetiLQ8oZx9mNThTBsipT8YyX9KoKOmuaz/ypQ4DpEysad7crRZ159kee4qePkTWwEAlztvdHycrU0rahltfc1ZQ0pNm2evRTs/IV9QhqPtnuThYumDlYZ2PvnblPDhTk+/CKtR6n3LNynnos99JG+61d2vuhkSbovZ2HZS06yS8pDv9yqjBUV6uj5Ylffpf/TA4edlyTTD4ZQ/Do9DMBopaOdO4pL3VDYPllDY6TyeWsmyh/JSzklbMsBZi5UyXLClkDNbAp8vkZ0kpY7CUM4FZkiEMlcEicC9lCCVtsAjMkgwxarCUMyeVtAxhqJQzgTd8GUJJK2cCsyRDGCqDReheyxGGylARuN9yhMEyVATuuxxhqDb/TTYr7IYvR2CoaHTDlyMwVITmSY6geCAUNBU5kCMwVATmSY7AUBGaJ1kCBU1gnuQIDBWBeZIjMFQE5slntsDiQBkqqvP0kRd/tgo2lLShoqKk5QgMFQfkyeqAoSIsU1YDNpS0VQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ5B5gmeFJloLaIAAAAAElFTkSuQmCC",
      "aceptado": true,
-     "observaciones": null
+     "observaciones": null,
+     "indicios": [
+      {
+       "cantidad": 1,
+       "descripcion": "Arma blanca tipo cuchillo de cocina, mango de madera, hoja de 20 cm con manchas pardo rojizas",
+       "estudio": "Búsqueda de material biológico y perfil genético (ADN)"
+      },
+      {
+       "cantidad": 3,
+       "descripcion": "Hisopos con muestra de sustancia pardo rojiza levantada del piso del living",
+       "estudio": "Búsqueda de material biológico y perfil genético (ADN)"
+      },
+      {
+       "cantidad": 1,
+       "descripcion": "Remera de algodón color blanco con manchas pardo rojizas y orificio en zona abdominal",
+       "estudio": "Búsqueda de material biológico y perfil genético (ADN)"
+      }
+     ]
     }
    },
    {
@@ -328,7 +364,8 @@
      "recibe_aclaracion": "I. Larrañaga",
      "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAACtElEQVR42u3dy1EdSxBF0esBfmAK/vsDU4IB0J+qPpm5VoSGL9TUZ3eC9K5eLwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOCSt/ePz++/rMHstQCCozQpTn+tgUgDkWHqHihrAJQI07Rv9f/zNYo08GiYrgSs+xqINBAZpq6BsgZAfJxWR61LnK+uHcDywFSP9B3PL9JAXJyrB+rOl4tIA5GBrhiouyd/gQYi41wtUqt+LCPSwK0xWRm+xFCtfj6BBmInveRI73guUzQQPeUlRnrn8wg0ED/hJfzv4U/8/qZooMR0d+SDh3b86rrOgOm5dKQnrDVgei4V68nrDZieseaAac66AyY5rD1girP+gAkOewCY3rAPgMnNXgCmNuwHYGKzJ4AQYG8AEcDegAAIgD0CXHzsFTxxcSb/K9XYr9/uhLNGzAE8eyB3fSymCzM30is+frXax7oizrGfYeySzIt06pl1BtkS57TL0OlHMRw/h8nRFWmivr1M+XGIC+E7uTN7v+o8OY9E/ewv6bLa0XmRrvA12FHaxfnIpbWbzqlI49AD7hne7OCu4cAA7hwOCrh77h4OCbh7OCCAO8hNh8NKgHs45k1Y4e/nenODu1g+qF0/NMWBAFO0MAdG2hsbTNHj4nz29/e2Bkbfy9QJdvezeFODKVqYQ59LnMEULc4nn9EbGgS6/R31ObGmZzBFF4izN6fpGUzR4hy5MeIMIh0V5opf2KrnF2gQ6C0P3DXOqyItziDSj0zIXf89uhWBdtyhbgtaBNrb0/QMOhAYaZsjzmCK5rEX0ur/DhBoFkZanAECIy3OAAGR/hlgcQYIi/SUPzAFKB9pKwQQGGqrAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATXwBs9Pf+bXKWyMAAAAASUVORK5CYII=",
      "aceptado": true,
-     "observaciones": null
+     "observaciones": null,
+     "indicios": []
     }
    }
   ]
@@ -458,7 +495,8 @@
      "recibe_aclaracion": "A. Pintos",
      "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADk0lEQVR42u3d200rUQwF0HRAH5RC//1ABSBg7DnbnrUkvu7HlfzYcRJIXi8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACvL1/fH73ozoAYcEsqAEGhLOgBjgYzn8NcVUEaA7oK9e2SgIcDGdBTcqzPDOHcBbUHAxe74lgOQoG28JwKpTNHML5wvKpNhXBbOYQzk3LqOqZIZkQzmYObg5oCzPnej3xf5s5OBjOFmbWSwub+m/eGL+sT3hazc/Xa3dfTvbdvOF6tjDje7759WDzhutZSI9/QK4O05RnTOaN1qegG4fV0mQ+IFfNYNrLWWaN0nDu/v3kKVcd99e5Yv7S+mveaAnnyqGyNK7nO0I6ta9mjbIl6AhpS+N67g7p5AddBwHlw9/xmqClcT13z2lqP80a5ZfJ1cG3NK7nznmd9BkYZo2W5XlCQFuc3CDa9ClyZo2YoJ2yOJYm/wFvy8d7mjXahuO/L408NVTMWF+fpvbMrNE2GHe/ueiyEdBqhKG4eMVMD2eXjeBRJ9aEz9av/bE46qdWrBiGjd/J5ooWOmrFqtDZ9l1sFkfd1Cs8yDYVzyCol7qp2bpw3nQNGgKLY87M2apg9nqquVAJ9VK30Jc0tvxGggFQO0GjdqvCeXpIC5gZi7OhT+ZM/VrDeeMSaXp2ePrdcRxThQXxuRKum+5g9kzNnKnE6/rX8Gi2B/PKcP7u3wSLTGLZteCiyV2ebe95mDUhrYiavCKINr7nYdbU09Xgohm/PFvf8zBrc/Z3419IjxpM4ZxZ3yuLMeEYMBnZdd3419EjF0dA5y1P5Zftph4EpiK3rls/vmLcgArnvDpXLYRjQEhXhbNltSz63nD5pvXYvGXX99HBnDSoGpFX866epPTYvGXXWCaEDKtG5IT0Ha/zJfTavGUffzIh5LLRiPyQ3hiQZi631jIhZGg1Ij+kN/bezOVmi0wIuaI1ghP9N3MZB4BMCB5gjeBEYJq73JDWm5ArWiNwFOj1o//wJHVhNIK750IAzApp1TlwRWsEd4a0AJgZ0qpy4IrWCDpn5be/x23ucEULZxqf/v73R1VxRTc+ZUVIC2UoCmnLwp1BrVJYkps/mhKAopB22QAEPd386WmoigEcDmnhDDAgpFUHICyoVQMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOJ8AdFflnp+vBE7AAAAAElFTkSuQmCC",
      "aceptado": false,
-     "observaciones": "Precinto de la caja de vidrios dañado. Se devuelve para reembalaje."
+     "observaciones": "Precinto de la caja de vidrios dañado. Se devuelve para reembalaje.",
+     "indicios": []
     }
    },
    {
@@ -479,7 +517,8 @@
      "recibe_aclaracion": "A. Pintos",
      "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADn0lEQVR42u3dS04kQQwFQG7APTgK978PrJBYIAHd6Sr7OUJiNcxA2+mXWf2peXkBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKCb17f3j5++VAagYTgLaYDG4SykARoE9G/hrVoADcL5P9/D7CsmVYGB4Syk88NZX2F4QH//fpXLC2e9hcHh7BSdFc5//TPgxoG96u/RM5yFNAScnp2ic8NZbyHg9OwUnb8ZC2kYeno2xDt6rbcw9PRsiPM3YhswhAS0Ic68UtJbGBrOhjg7nG3AEBTQhjgrnG3AMHhwDXH/HgtoWHx6NsQ7NmH9zdisXe0uPD0bYldIzApn/Vx0ejbE+Ruwoc4KZv1cdno2xL2G0gY8P1Ar/x0hvez0bIizw1lv+550Hz0dC+nFAa3hWeEspO8L5ke+zKtwNsTNhlxvc57OqA5mIS2gNfzGARfQWZtq9Qt9+tpgUSRvCsJZbyf1Tk5w6zBpeF4wC+hrT8366vSs4Qbc5iuc9XVjsTU8d8D1NSuc9XVpOGr4mQE3yPcF6zPvLZ5WI4eqZUXW8LxwTg3pO9+PrK8LB9yGIZwNsnAW0E7PAnpZOCcN8rNPYSR+ZNq8LgtCIZ0VzkmDbG0KaAvNIMSFc8IgW5PqoqABQWQY/O5O0cQvNCGdFxICWkATFHhCOisgvN9XSBMWdNtDOu3xe3FTQBM24JtD2tuy1F5fhbPHIiA8JqGjXoZBSG8/vbljm4BWrNAF1imkqz4llr4RuX+IzFGo4EJ1u0Wq//stKwAFjY3N0wCDh6jyZjiewhEyAlo4G/LCGp+4P7BhtnHoq3D2mAt/3l+DOvVOZxPDULiooXAe+Ngf/Tmb7g+cMMzCxVWIggx7/Kdf+BPMPdeuUFFL4TysDqdDVDj3XcN6oZbCeVg91Pjavt1VZ30W0hbVsEFX3z1rWZ/VVDgPqov67lnTeq2uR3cVC6q+Pmq8Z6j1WW2PLUAvLtXXWX179O2KHui1U3RJcFhQNbVS310hrddO0cdCQHjUhrQNcFdI67VT9LFf2mKqDWnhnHUl5PQspAXH4NPYVy19aGTnaVq/BfTTC0941Ie0+u4Maf2+r4eRwWEx1ddahXaEtJ4jOFxycdG86DsjL+PArJwJdgCKQlo4AzQI6e8B7KoUoGlQC2eAASGtQgDNglpFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACDQJ9RAtiSsdmXlAAAAAElFTkSuQmCC",
      "aceptado": true,
-     "observaciones": "Reembalado y precintado nuevamente (precinto Nº 004512)."
+     "observaciones": "Reembalado y precintado nuevamente (precinto Nº 004512).",
+     "indicios": []
     }
    }
   ]
@@ -635,7 +674,8 @@
      "recibe_aclaracion": "M. Correa",
      "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAAClUlEQVR42u3dwVXDMBBAQXdAH5RC//3AnUMSS1prdzXzHseE2JJ+hAHnugAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKCsr++f3/9fzgpAoii/+nLGABLGeTTYIg+wIMyrA25XDjAR5yd33EINsDjOs8H+9DFGCTg+zl3fNABKB9obCIA4izRA9TiLNHBsnCvFTqABu2evHUDgRBqgUdgEGmgb5w5hE2nA7rnAMRldQJwdF9A1IjvuNdE9YgINhIU5MtQn/HOHXTQQHubVMT3pP+9EGhgO8+hjxVmggU1hjgj1qfesEGk47DLE6GOjXp84f3b8Zjg0DnPGX/C9+j5ubm8XDeK84eOYfIafXTQcF+eVO9jsl2XsooESce76k4CRtosGccYuGhBn7KJBnLGLhpnImHAWJ+YBicMs1BYl5gLJw2ziWZCYEyS8lCHSFiPmBRvjPPJY59K5wNxgMpaRdz9z/i1AzBFuRDf6OrJIW3ycO0/8nio40E/v4C06rNP688UfExR7Rzs90GYeo+vTZhC7ScdL4UhnCOHI9xNp0bJ7pv0lgt271pnnFunEE88bEdQN9arnEmnxsnumdaRXPFfk5QyRFmnHBgvDHxF3kRYyxwQPXUaJfj1GSMwcE9Zj4g8jNjqC5ljgTbCtJ5EufxxGFLTBIDgG0AcMggkE+9eXNSZ0Ag0iTYdBMGlAHwyCOIM+iLRBMFFAH7gxCJkGwgQBa9AgJLyxt4kBNnG8ifSO2yyaDFCzD85U8VDfvYOXEYE6bXCWGobaYEOPNjg7h8TeWQNIFG1nBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA6w8fMsNTB7ltlQAAAABJRU5ErkJggg==",
      "aceptado": true,
-     "observaciones": null
+     "observaciones": null,
+     "indicios": []
     }
    },
    {
@@ -656,7 +696,8 @@
      "recibe_aclaracion": "J. Rocha",
      "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADRklEQVR42u3awW3kMAwF0HSQPlJK+u8nuQcDTDxjSeTne8DeNoHNL1KSdz8+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA7fH59/zz6ozIABYezQT0nb1WBhoNZE9uIychcNcJOURrYRoyNmOJXXOHmNauN2EasYg1CXP1z2Ig5O5if/R0VbD6cH/28auYMZkM6+4Z05/qg6HA2pPOHsyGdPZhlHD6c//4+lc0bzjZiOdN4OAtVzmQMZzkXC7TD76XGcJbznJxlXCDULoOfOsNZznLG6ZyiTStnOeOEToOGknP2cDagDWgaN5PmzR7Ocjakad5Ecs4eznI2oAloXFnnZixnJzqaNq7NeEbGcnaKRuNSNGOHLqdomjauIT0jYzk7RdN085PzjAOOnA1oGjeurPPrKWdDGo0r46K1lLMBzZPGrTygZZ2bsZydCGjauDbjOb0iZ6doNK6MPSsaVzPIWsZytggFqnGRMwLNatqOjSvr/HrJ2UJUL40rYzkjUI0rZzckhy6LUqADaiRnOSNQpyo5G85yRqAa121JXfS0Ia1x5SxnOSNQTStnOXsvBDq0HnKeseblLFCNK2c5yxkLVg28oxoY0ob02ECT/kudnA1nA1qgGte72oTlfKnm0zJoP6QrhDdxwZx432fNuvKZpg6GU+/736wN6aKBXglw5fM4Te5576t53/1ccq5x6DKgiwf6SqOuep7pC2XHe7+T913PNn0YnN6Iq53uDemLzXri04dd/MxmfOcakXGtDUq9Gwf6TtPdPaQtpPWnmHcze3dQu0rvPa2qddMhveo09OrvspD2b8YrPo/sOIHLWU9Fh7qiUV5tQE2753S143OUf4Cqc4pW76YDemWzXGlKjXvutrTjs4nhfO4Urd5NQz3xX+Q0bq3b0q5nle+ZU7SaF23eq9//Tjyfxj17W1LN7FO0vIsP6MqfEQzmzNsSNmNu/JygYtnNK/N5A1reAYNahdyWyBvS8g5qYtyWyL0tqRw0GNKqNO+2pGrgtkTB25JqAbgtAeC2BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAT7/joYjoHVaPPwAAAABJRU5ErkJggg==",
      "aceptado": true,
-     "observaciones": null
+     "observaciones": null,
+     "indicios": []
     }
    },
    {
@@ -677,7 +718,24 @@
      "recibe_aclaracion": "N. Bentancor",
      "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADX0lEQVR42u3dQW7bQAwF0Nyg98hRev/7pKtsgqCw5JnRJ/kekE3bhSWSXxzHcD8+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGvnz+ffr+8fdAAgL5p8/7g5AYDgLaXDSJSic//fnzOwPd8JJl8AnsUbQF2pf45SrPkOPSRpBGKh95sNSfYaHs5AWBmqff4pRm+EBLajnBcLVv2dvOO+aaYIbwBGYK+Gr1jlb8+q5ZuBRWLP0O1Gp77lZOnUyZnhQu1M9wllI58+MunBkG+BszQRBj2VGXbjdlO5I/e1ZGKwP55SHLppT0zTYnoX0e+FcpbbY1CheEw/gzN5XD4S0Wgjp0J5XDzSNOjx+lNfrtmgEtBoI6bIBbd7QNMXu/4n6Tq110nWbNTSN4BDUof1tIULTuOdCOri3zRqapkhoPP2Jgu51T7w+CxECWjiXei3T+tq8oWmE8+iQTr4mWzQCOjSYk4/cneqffj3mDU/1B8K34te9dqt9hesxb3iqC+eRgVHlOswbnuoB4SzYXId5w5A+EM4e0PpXSKPBhbP6Nw9oc4eQNkitN7qKr11II6AdRdvXv8ODRVAjjNyPltfb5e2ZLr90RrMLK/Vv1bMdPx2EYDoyLALa67VNo+k9pNRfr14KbmkloEZtvJpfQDvdofEPHAmF84zaT16ghLQt+qtCk74b1Jq+Xvg56ehXQxr8xee/NeidoBbOAtomvedUqm4Dn9CvNM2rDSaca5+g1Glt/+7+BIlZaz6o77514aNLPUJQzdbP6O5ZMW+H3054tbAJjSicBbSQvj/jV/6dcA4I6dNfXL/jCa5Zagahuq0L6avzcGd+zFvzkFZgYSig18/Jqk88+QV8gaDetbUqsDBcdZQX0vtPpGa3UbAbSCFtez4f0jvfevQ24pCQVmABLaBrBKdwHhbUCiyghXO94BTOA5/wiiykBfT6OXNncDQS0Ft6RTUg6C0PsmpkewawRdueAVKDUjgDBG7R3vYCCNxohTNA4BYtnAEe3qJ9Bh4gZIs++fW0ALbom19rKZwBDoX0nf9pRxADHApogQxQMKTdKYCwoHZnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6OIfKmhsQnTgCPEAAAAASUVORK5CYII=",
      "aceptado": true,
-     "observaciones": null
+     "observaciones": null,
+     "indicios": [
+      {
+       "cantidad": 1,
+       "descripcion": "Casco de motociclista color rojo con fisura en zona frontal",
+       "estudio": "Búsqueda de material biológico y perfil genético (ADN)"
+      },
+      {
+       "cantidad": 14,
+       "descripcion": "Fragmentos de óptica delantera de automóvil (plástico transparente)",
+       "estudio": "Búsqueda de material biológico y perfil genético (ADN)"
+      },
+      {
+       "cantidad": 9,
+       "descripcion": "Fragmentos de carenado de motocicleta color rojo",
+       "estudio": "Búsqueda de material biológico y perfil genético (ADN)"
+      }
+     ]
     }
    },
    {
@@ -698,7 +756,8 @@
      "recibe_aclaracion": "M. Correa",
      "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADuElEQVR42u3dwW3jMBQEUHeQPlJK+u8nuQbYPdAxJXPmvwfscQGHwz+iZMd5PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoNfH59f3739WZFDYQp+ZuVUxr4SELfiZeVsh+RFUzsKfl7eVynqsIb8BgT8zzFau75GGjDPLeWWWKStnRT1ruJV0x7zKblg5K+o55WzIO+ZVfkMLWlF3PdIw5J2zKrui0HcXgE1xZjG/ciG2orl3u1YPRX14Dn/NQo4dd7pWkf8WhBXJv0jKMvdOV3Yo6fK7Fzlmnp53/H9sLjaXsxydnl1gMdgDytmQ58+POcTmeHM5J5zkeN/cyA8lXVrOhlxBY7NxcDkb8vx5kR82R/HFTobZ+coPG6T8TkSGuXdH7mQx3MXlLMPccpYfruAKmheL+eq1lR82SPmFTYb7S/nONZUfTtHFAyW/vaXs45IoHOslv+HF7JCEAR+yVjI8/1GG/LBBFDSL5Xzq6zNXWKCyIZLfejmbQXOloK0RyllRFeWjgAyP/IYP/6QMlbPNMWpt5Jd/Ip1SWMrZgI8bGvl1FF17jsrZ5hi7JvLLP4U2l5dyNuCjh2V6fi0F0JijcrYxxq+Hgu4ogLYiU86G3JAE5rfzt/uaS62lmPWKgh6/Dimve+V7MVZ/jsYCSD8gKGfFZDhCX/tqOa/8HM0l0JSlZh1c0rs3hjeZ3ls8K1lOKYGE7w9RzAb8pY0y5fSckN8z67vrlN1S0Kf9kQilbMBvH+CWTdbyrW1OaWcdGhSyAd92snjleab8ziqa6cVw0l+RV8wGfNtGWR1sH9Oa9XpkKkOb4ZCr+M5PDbjIdt6Rpc3k3WupnA345Rt02vPMU34uw529lvJT0LedHqa92XTSs0sTlZmpglbSb7m1m/bdu07P5lJ+NkJEOTtxOT3LVH42wmPtN8OUc19Jyy57feVXvhGe/fSE307quRORXU9BW+myjbCzmG2Q60r6yrWVX3ZJy690I6yWrHI+p6SvevNVfvdm6vRsIzxduDZFVknvWH85Zp+iXWBLB1uwitoeyD9Fy6+8pK1ST67Ked4pWoaGmcJs7YX8U7T8ILSolXP/KVqGUHSadhfVc4qWIxQVtcdcXadoGUJxSVul3JKWI5QWtVXJLmhZAhxa0goa4MCSVs4ABxa0cgY4pKR/F7H3EQAOLGnlDBBQ0FYH4MCitiIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD86wd97bYkIJ3XLgAAAABJRU5ErkJggg==",
      "aceptado": true,
-     "observaciones": null
+     "observaciones": null,
+     "indicios": []
     }
    }
   ]
@@ -806,7 +865,7 @@
     "creado_en": "2026-12-01T03:08:46.967618+00:00",
     "entrada": {
      "tipo": "laboratorio",
-     "laboratorio": "Laboratorio de Balística",
+     "laboratorio": "Departamento de Balística Forense",
      "fecha": "2026-11-27",
      "hora": "10:00:00",
      "entrega_grado": "Cabo",
@@ -816,11 +875,28 @@
      "entrega_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADLklEQVR42u3dS1bcMBAF0N5B9sFSsv/9JEMm0BjLJdXn3nMyCifQ0qtn2TTh9QIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA2f58/P238scKAiQrZmUNUKCYFTVAUDlHlL3VBlgo00r/PsCIcu7yuaDqLFoJjhWmkob3c2E1OFqUShq+ngXzQIortlBiBpUziW+nhBPFLP9pN+TEpmQLhICimElZzrs3KGswhBXlTMpyPvUOisxrJTl0KUPFXCQkp0+02cMhvOw4FJ3+WuxQscLZsYFVAiLIdLljVc6NiiZ6IyuFxGmHiDvWXfsrR00LJmpTqwUlwzdPDVivct5VnrLTvGCe3tiqQTl9K2rQ+pVz9GFIZoYUy1MbXD0sO772d2tk4Gbdsd7dXzkpGJZORd+1oO/eFkt5n4yslqtyHlooq5veJTC7nhVOWU8Homsl+9t3XsnGoNPzakl3C0z0s8Kp6yoX10rX9yeEJeSkp6Dj7kwkvt+B6G5J24mhYXkXmjsfM72kn/6GkNT3OxD9pqjtgoK+fWU3lHF3Fga0/7whLGElPeHUdPfZcZZ32GD9aXo1n3zLleWZvIJwesbVnIXS3fUjvXbEvOFqzg93EVf+zt6bN1zNOVTSOx/92H8FjbCwUNIyYN5weiZZUcuBgkZYhAVZcCHEUKI8rLGVQFiQCRdADCNKBPOGQUSRWFeEBdnAmuL0jEKxniAsyIgDEcKCnHgtLnYoZxTLdzk//f+NmzmEBXl53f9lqS5yGDacog8W808fp6CHl2KGZ2CCQpfsrJ6Kd8ymmWt2y6WgUdKxxbyzqM1cs4KOCIpypnKGdsyKueNIYQsJFUv6xB1nVOFLzsDyPnnbhoxGPq/N8q6Llc9j7hT25V8yKiRkLehM71d+6iRt7gxHmvd4oqSjspxp1pQzpU8dKOknspt9ziJP3gwpbCtC9vKqkterX68ZBEreyVW/w/NIERhT0p1fq0QAyivh65QCoEyJeZ0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACf/gNMxjX6v4EH3gAAAABJRU5ErkJggg==",
      "recibe_grado": "Oficial Principal",
      "recibe_nombre": "Rosana Methol",
-     "recibe_dependencia": "Laboratorio de Balística",
+     "recibe_dependencia": "Departamento de Balística Forense",
      "recibe_aclaracion": "R. Methol",
      "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAAD4UlEQVR42u3cUW4bSQwEUN8g9/BRcv/72L9GIMFKa7qHRb4H5Gc3m0VYzVKPZPvjAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApvrz+ffr5y8TAShYzooami65SfQpZ3lC0wU3mbzsfvvnQKPbl+XOK+dnv8fEoFk5W+zcclbQ0GTJVwuAuuWspKFhOVvuHtk9+m9MDxotuILOL2c5OjSCb7zklju7nO1pkdBOLpIPlmbewEywxp7fUfCElKRP/+c97cg1u5y90BYr511BvPr/dRA8IlOrnGVYJLRdJbnytZcORI9ydovOL2clXWjZdr3yrnz670D0KGjLfd/T8Y4/36RvXrSrQl79c5R0r3J2iz5fzDvfpjTxjSGeeky6+tNjB+Psi5pH5MxSPvVBvwQK3ISuugGffIvEol6zrLs/i5BcnawVdNjt+Z2l2nFglPT6wr77AmvBZ9+Y5Vf09rzyZ5z4gMIBee09x9VF3j1j+V1XzIkXPjYN864v0VPSvy/su2V+er4WfE/WCnrg7XnlcXriob1rae9+O8SCzzvn8is6yCrfATi1pK/+qpgKP4/FlmY+Kcqv8BJUeE9sWkmfehqy4MpZfgY47kD7O7pFd8pZdg6/kh7yd7OxmTnLz+DcMhu/2LpFZ+csO4MbW2hT3l+fvuTJOStoQxt3K/Ph55ysOuSspA1szNJP//LB9Kwm/txzfTPo9jj54Ez+BpzUD8eu+mXPlJIXK8Xs7G7I693ilp1CMpPi340lu4zze8XPQPHlkm7PBCy9cs7Oy3bpHrfnprOx7NkFLSklbThN56Ocs19QJaSDHJ6mM1LOmcsuLzMymOZzUs6Zlw6Z4fAMK2hp5D31SAQL33TZZJX5xCE3HJ7mBS2n3NnJDUvffG6yyp2f3LDwjZdOVvkvrKaPpW9e0KauoHFQKbR8ssqdp+xwaIYUtGnn7YDsWD6YDk79RZdVbkHLDuXc/BYtq/wXV5NGOTcsaHlll7TssOyNS1peuXshO5Rz44KWWfZ+yA6LPqCgTTYvPzvHfx8UhyVnyWWWfZGRHcp5QEGbaF5J2zmUc/NbmNzyC9o0Uc4Nb9Fyyy1pe4dyVtAULWnZWXSv4I1LWn65BS07S+6ADCloE8wradk5IMrZDYyCOcrOAfl65fc4IJm3aPnV379n2cjOAXl4AP79dw6IJyD27+DPjOwfDw+Icu75BGRiuTtoSg6Iw9GsoGXYYwdNB29pNMnN43HPPAFPQAB4PAbweAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPT0DRAj2NLQ5D/pAAAAAElFTkSuQmCC",
      "aceptado": true,
-     "observaciones": null
+     "observaciones": null,
+     "indicios": [
+      {
+       "cantidad": 1,
+       "descripcion": "Revólver calibre .38, numeración limada, cargado con 5 cartuchos",
+       "estudio": "Pericia balística: identificación de arma y cotejo de vainas"
+      },
+      {
+       "cantidad": 23,
+       "descripcion": "Cartuchos calibre .38 sin percutir, en caja de cartón",
+       "estudio": "Pericia balística: identificación de arma y cotejo de vainas"
+      },
+      {
+       "cantidad": 1,
+       "descripcion": "Balanza digital de precisión con restos de sustancia blanca",
+       "estudio": "Pericia balística: identificación de arma y cotejo de vainas"
+      }
+     ]
     }
    }
   ]
@@ -946,7 +1022,8 @@
      "recibe_aclaracion": "M. Varela",
      "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADOklEQVR42u3dS04rQQwF0OyAfbAU9r8fmDFAIuqurs911TkSwyjvle3b7iSQ1wsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBfH59f339/nAop/ehEMAj//DglUvrRCWEYDAWhvagfOXYY3GKSFMx6ka0buyWY3z3GqTN7UdCLbH07+PR20fbCrJ68+zxOnW3DufU5VYAVwawXKTcQLQMz6nnRj6PDWS9SZiBOe27ywzlpUQHbO3ph8bKgF8EWTcjmLKTBUFCkB/QiGApCL9AWBhDQBNdeP4KhUPPQbdUWDQJazYNrrh/B1qLm4QGtH8HWotZCGmzRCGj9CLZoNgg+IQ0GwkVYT4IBRtg9+TfrSwyxYXDxLRrSvvsQg4y6BoT0zL9ZDbZohHPBkHYhwECjnhdD+upjZlwsdB22aNSyMVRnbPK6D1sX6jgppK+EsJDG5oUaTg7pO48T0hhwbM+TQrolcIU08beECOgqvX3l5Yq7Z2l2ENII544h3ftNP7OjNyO2DQzBziHd6zmcuN6c2shOJrtWTmN9f6uHs1i+bTgdA4C62J5t0wgC4aQ3EdQGAPVxgdowqJ2K4Ued9KeQdvbOXa1sz7hSGnjUTCYoCO5YhLTtGSF9PQBX/X/8aUshLQcoWZjRv1iwMhD93WF3QrZnSob0iOBK+Y47wSykd6izXj20SCNCtPUrlGYNq046O6Sr9YHePbRQ75q2pbFbBmHU0AhmdglpPXxgSD8J0b+P671x9x5MXUPVOyp9fGBI9/hWi9GvWQtnZoa1cCaicKPf/Kt24cEcJfaLXj4wpEe+lJB28dEhVAxC750cGtK7v+6moan6UoKPfx5+9a9W9CffFK0rqBLSPpsvpF87fPZzp4sP+T0nmJla8KqFv/s5bZ1A+hYtlDXXtr/iauugckjrW821ZXgJZ6oHtJ7luAuQE6FCSOtbgAEhLZwBNtyihTNAaEgLZ4DAgBbOAIEhLZwBAkPa684AgQEtnAECQ1o4A4SE9Luve3NSAIsDWjgDFAlppwMQFtROAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgix9Xrj8GlGlvqQAAAABJRU5ErkJggg==",
      "aceptado": true,
-     "observaciones": null
+     "observaciones": null,
+     "indicios": []
     }
    }
   ]

@@ -8,9 +8,10 @@ Prototipo funcional (MVP) que digitaliza el **Registro de Cadena de Custodia de 
 
 - **Registro de escena** llenable en tablet, PC o celular: datos del hecho, personas vinculadas (víctima, indagado, testigo del evento, denunciante), participantes de las siete tareas obligatorias con firma manuscrita, evidencias, observaciones y funcionario de custodia (el mismo participante que hizo la preservación).
 - **Nº de Referencia** autogenerado, único a nivel país: letra del departamento + 8 dígitos de un correlativo nacional (`B00000042`).
-- **Cierre del registro** con validaciones (Nº SGSP obligatorio, al menos una evidencia, firmas). Una vez cerrado, el registro no se puede modificar.
-- **Continuidad:** cada traspaso es entre funcionarios o una recepción en laboratorio, y registra quién entrega, quién recibe, las dos firmas y si la evidencia se aceptó o se rechazó (con motivo). Los traspasos solo se agregan; nunca se editan ni se borran.
-- **PDF imprimible** (A4) con el diseño del formulario oficial y sus hojas de continuidad.
+- **Cierre del registro** con validaciones (Nº SGSP obligatorio, al menos una evidencia, firmas).
+- **Modificaciones al registro cerrado:** se puede corregir el registro de escena de una cadena cerrada, siempre con un motivo. Queda registrado quién lo hizo, cuándo, qué cambió (antes y después) y por qué, y aparece en el registro de eventos. La última modificación vigente se puede revertir (también queda registrado).
+- **Continuidad:** cada traspaso es entre funcionarios o una recepción en laboratorio, y registra quién entrega, quién recibe, las dos firmas y si la evidencia se aceptó o se rechazó (con motivo). En la recepción en laboratorio se elige el laboratorio o departamento de Policía Científica y se indican los indicios derivados (cantidad, descripción y estudio solicitado). Los traspasos solo se agregan; nunca se editan ni se borran.
+- **PDF imprimible** (A4) con el diseño del formulario oficial, el logo del Ministerio y de Científica, el Nº de Referencia arriba a la derecha, sus hojas de continuidad y una hoja de derivación por cada recepción en laboratorio.
 - **Ingreso con cédula y contraseña.** Los usuarios nuevos entran con `cambiame123` y tienen que cambiarla en el primer ingreso.
 - **Dos tipos de usuario:** oficial (registra cadenas y traspasos) y administrador (además ve el panel y gestiona usuarios: alta, edición, baja lógica y reseteo de contraseña).
 - **Datos de prueba:** desde Administración se puede vaciar el sistema o cargar 8 casos de ejemplo (`backend/custodia/datos_prueba.json`).
@@ -37,8 +38,8 @@ Prototipo funcional (MVP) que digitaliza el **Registro de Cadena de Custodia de 
 ### Decisiones de diseño
 
 - **Correlativo nacional atómico:** una fila contador que se incrementa con `UPDATE … RETURNING` dentro de la misma transacción que crea la cadena. Postgres bloquea la fila hasta el commit, así que no hay números repetidos, y si la transacción falla no quedan huecos. Probado con 100 altas concurrentes.
-- **Inmutabilidad:** la API rechaza (409) cualquier modificación a una cadena cerrada. Los traspasos no tienen endpoints de edición ni de borrado.
-- **Auditoría:** cada acción (alta, guardado, cierre, traspaso aceptado o rechazado) inserta una fila en `evento` con el usuario que la hizo. El panel de administración lee de ahí.
+- **Inmutabilidad con trazabilidad:** una cadena cerrada no se edita como borrador (409). Los cambios van por `modificaciones`, que guarda el registro anterior completo para poder revertir y exige que el registro siga cumpliendo lo necesario para estar cerrado. Solo se revierte la última modificación vigente, así nunca se pisan cambios posteriores. Los traspasos no tienen endpoints de edición ni de borrado.
+- **Auditoría:** cada acción (alta, guardado, cierre, modificación, reversión, traspaso aceptado o rechazado) inserta una fila en `evento` con el usuario que la hizo. El panel de administración lee de ahí.
 - **Sesiones:** contraseñas con scrypt (biblioteca estándar de Python). La sesión es un token firmado con HMAC (`SECRET_KEY`) en una cookie `httpOnly`, `SameSite=Lax` y `Secure` en Vercel; dura 12 horas. Cambiar o resetear la contraseña, desactivar al usuario o salir invalida los tokens anteriores.
 - **Errores uniformes y en español:** `{"detail": "...", "errores": [{"campo": "nro_sgsp", "mensaje": "..."}]}`. El frontend marca cada campo con su error.
 - **Fechas:** se guardan en UTC y se muestran en hora de Uruguay (`America/Montevideo`).
@@ -107,7 +108,9 @@ La integración continua (`.github/workflows/ci.yml`) corre lint, formato, tests
 | `GET` | `/api/cadenas/{nro_referencia}` | Detalle completo |
 | `PUT` | `/api/cadenas/{nro_referencia}` | Guarda el borrador (solo en estado borrador) |
 | `POST` | `/api/cadenas/{nro_referencia}/cerrar` | Cierra el registro de escena (valida lo obligatorio) |
-| `POST` | `/api/cadenas/{nro_referencia}/traspasos` | Registra un traspaso (solo con la cadena cerrada) |
+| `POST` | `/api/cadenas/{nro_referencia}/traspasos` | Registra un traspaso (solo con la cadena cerrada); en laboratorio, con los indicios derivados |
+| `POST` | `/api/cadenas/{nro_referencia}/modificaciones` | Modifica el registro de escena de una cadena cerrada (con motivo) |
+| `POST` | `/api/cadenas/{nro_referencia}/modificaciones/{id}/revertir` | Revierte la última modificación vigente |
 | `GET` | `/api/admin/resumen` | Métricas (admin) |
 | `GET` | `/api/admin/eventos?tipo=&departamento_id=&nro_referencia=` | Registro de eventos (admin) |
 | `GET` `POST` | `/api/admin/usuarios` | Listado y alta de usuarios (admin) |
