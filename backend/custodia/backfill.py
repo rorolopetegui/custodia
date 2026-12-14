@@ -24,8 +24,8 @@ LABORATORIOS = {
     "Laboratorio Biológico - Policía Científica": "Laboratorio Biológico",
     "Laboratorio Químico - Policía Científica": "Laboratorio Químico",
     "Laboratorio Biológico": "Laboratorio Biológico",
-    "Sección Balística": "Laboratorio de Balística",
-    "Balística": "Laboratorio de Balística",
+    "Sección Balística": "Laboratorio de Balística Forense",
+    "Balística": "Laboratorio de Balística Forense",
 }
 
 

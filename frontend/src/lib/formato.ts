@@ -45,15 +45,22 @@ export const describirPersona = (p: {
   ci: string | null
 }) => `${etiquetaRolPersona(p.rol)}: ${p.nombre ?? ''}${p.ci ? ` · CI ${p.ci}` : ''}`
 
-/** Laboratorios y departamentos de Policía Científica que reciben evidencias. */
+/** Destinos de derivación del formulario oficial de Policía Científica, en su orden. */
 export const LABORATORIOS = [
+  'Depósito de Inspección Pericial',
   'Laboratorio Biológico',
   'Laboratorio Químico',
-  'Departamento Informático de Identificación Criminal (DIIC)',
-  'Departamento de Balística Forense',
-  'Departamento de Accidentología Vial y Laboral',
-  'Departamento de Informática Forense',
+  'Laboratorio de Balística Forense',
+  'Departamento de Fotografía Forense',
+  'Departamento de Planimetría',
+  'Departamento Informático de Identificación Criminal (D.I.I.C.)',
+  'Laboratorio de Análisis de Documentos y Marcas Cuestionadas',
+  'Laboratorio de Accidentología Vial y Laboral',
+  'Laboratorio de Análisis Informático',
 ]
+
+/** Opción del formulario para un destino que no está en la lista; se especifica a mano. */
+export const LABORATORIO_OTRO = 'Otros (especifique)'
 
 export const GRADOS = [
   'Agente',

@@ -865,7 +865,7 @@
     "creado_en": "2026-12-01T03:08:46.967618+00:00",
     "entrada": {
      "tipo": "laboratorio",
-     "laboratorio": "Departamento de Balística Forense",
+     "laboratorio": "Laboratorio de Balística Forense",
      "fecha": "2026-11-27",
      "hora": "10:00:00",
      "entrega_grado": "Cabo",
@@ -875,7 +875,7 @@
      "entrega_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADLklEQVR42u3dS1bcMBAF0N5B9sFSsv/9JEMm0BjLJdXn3nMyCifQ0qtn2TTh9QIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA2f58/P238scKAiQrZmUNUKCYFTVAUDlHlL3VBlgo00r/PsCIcu7yuaDqLFoJjhWmkob3c2E1OFqUShq+ngXzQIortlBiBpUziW+nhBPFLP9pN+TEpmQLhICimElZzrs3KGswhBXlTMpyPvUOisxrJTl0KUPFXCQkp0+02cMhvOw4FJ3+WuxQscLZsYFVAiLIdLljVc6NiiZ6IyuFxGmHiDvWXfsrR00LJmpTqwUlwzdPDVivct5VnrLTvGCe3tiqQTl9K2rQ+pVz9GFIZoYUy1MbXD0sO772d2tk4Gbdsd7dXzkpGJZORd+1oO/eFkt5n4yslqtyHlooq5veJTC7nhVOWU8Homsl+9t3XsnGoNPzakl3C0z0s8Kp6yoX10rX9yeEJeSkp6Dj7kwkvt+B6G5J24mhYXkXmjsfM72kn/6GkNT3OxD9pqjtgoK+fWU3lHF3Fga0/7whLGElPeHUdPfZcZZ32GD9aXo1n3zLleWZvIJwesbVnIXS3fUjvXbEvOFqzg93EVf+zt6bN1zNOVTSOx/92H8FjbCwUNIyYN5weiZZUcuBgkZYhAVZcCHEUKI8rLGVQFiQCRdADCNKBPOGQUSRWFeEBdnAmuL0jEKxniAsyIgDEcKCnHgtLnYoZxTLdzk//f+NmzmEBXl53f9lqS5yGDacog8W808fp6CHl2KGZ2CCQpfsrJ6Kd8ymmWt2y6WgUdKxxbyzqM1cs4KOCIpypnKGdsyKueNIYQsJFUv6xB1nVOFLzsDyPnnbhoxGPq/N8q6Llc9j7hT25V8yKiRkLehM71d+6iRt7gxHmvd4oqSjspxp1pQzpU8dKOknspt9ziJP3gwpbCtC9vKqkterX68ZBEreyVW/w/NIERhT0p1fq0QAyivh65QCoEyJeZ0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACf/gNMxjX6v4EH3gAAAABJRU5ErkJggg==",
      "recibe_grado": "Oficial Principal",
      "recibe_nombre": "Rosana Methol",
-     "recibe_dependencia": "Departamento de Balística Forense",
+     "recibe_dependencia": "Laboratorio de Balística Forense",
      "recibe_aclaracion": "R. Methol",
      "recibe_firma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAAD4UlEQVR42u3cUW4bSQwEUN8g9/BRcv/72L9GIMFKa7qHRb4H5Gc3m0VYzVKPZPvjAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApvrz+ffr5y8TAShYzooami65SfQpZ3lC0wU3mbzsfvvnQKPbl+XOK+dnv8fEoFk5W+zcclbQ0GTJVwuAuuWspKFhOVvuHtk9+m9MDxotuILOL2c5OjSCb7zklju7nO1pkdBOLpIPlmbewEywxp7fUfCElKRP/+c97cg1u5y90BYr511BvPr/dRA8IlOrnGVYJLRdJbnytZcORI9ydovOL2clXWjZdr3yrnz670D0KGjLfd/T8Y4/36RvXrSrQl79c5R0r3J2iz5fzDvfpjTxjSGeeky6+tNjB+Psi5pH5MxSPvVBvwQK3ISuugGffIvEol6zrLs/i5BcnawVdNjt+Z2l2nFglPT6wr77AmvBZ9+Y5Vf09rzyZ5z4gMIBee09x9VF3j1j+V1XzIkXPjYN864v0VPSvy/su2V+er4WfE/WCnrg7XnlcXriob1rae9+O8SCzzvn8is6yCrfATi1pK/+qpgKP4/FlmY+Kcqv8BJUeE9sWkmfehqy4MpZfgY47kD7O7pFd8pZdg6/kh7yd7OxmTnLz+DcMhu/2LpFZ+csO4MbW2hT3l+fvuTJOStoQxt3K/Ph55ysOuSspA1szNJP//LB9Kwm/txzfTPo9jj54Ez+BpzUD8eu+mXPlJIXK8Xs7G7I693ilp1CMpPi340lu4zze8XPQPHlkm7PBCy9cs7Oy3bpHrfnprOx7NkFLSklbThN56Ocs19QJaSDHJ6mM1LOmcsuLzMymOZzUs6Zlw6Z4fAMK2hp5D31SAQL33TZZJX5xCE3HJ7mBS2n3NnJDUvffG6yyp2f3LDwjZdOVvkvrKaPpW9e0KauoHFQKbR8ssqdp+xwaIYUtGnn7YDsWD6YDk79RZdVbkHLDuXc/BYtq/wXV5NGOTcsaHlll7TssOyNS1peuXshO5Rz44KWWfZ+yA6LPqCgTTYvPzvHfx8UhyVnyWWWfZGRHcp5QEGbaF5J2zmUc/NbmNzyC9o0Uc4Nb9Fyyy1pe4dyVtAULWnZWXSv4I1LWn65BS07S+6ADCloE8wradk5IMrZDYyCOcrOAfl65fc4IJm3aPnV379n2cjOAXl4AP79dw6IJyD27+DPjOwfDw+Icu75BGRiuTtoSg6Iw9GsoGXYYwdNB29pNMnN43HPPAFPQAB4PAbweAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPT0DRAj2NLQ5D/pAAAAAElFTkSuQmCC",
      "aceptado": true,

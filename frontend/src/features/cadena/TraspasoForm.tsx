@@ -16,12 +16,14 @@ import { CampoFirma } from '@/components/CampoFirma'
 import { Alerta, Boton, Campo, Input, Select, Textarea, Vacio } from '@/components/ui'
 import { ApiError } from '@/lib/api'
 import { useRegistrarTraspaso } from '@/lib/consultas'
-import { ahoraEnUruguay, GRADOS, LABORATORIOS } from '@/lib/formato'
+import { ahoraEnUruguay, GRADOS, LABORATORIO_OTRO, LABORATORIOS } from '@/lib/formato'
 import type { CadenaDetalle, TipoTraspaso, TraspasoEntrada } from '@/lib/types'
 
 interface FormularioTraspaso {
   tipo: TipoTraspaso
   laboratorio: string
+  /** Destino escrito a mano cuando se elige "Otros (especifique)". */
+  laboratorio_otro: string
   fecha: string
   hora: string
   entrega_grado: string
@@ -47,6 +49,7 @@ function valoresIniciales(cadena: CadenaDetalle): FormularioTraspaso {
   return {
     tipo: 'funcionarios',
     laboratorio: '',
+    laboratorio_otro: '',
     fecha,
     hora,
     entrega_grado: (ultimo ? ultimo.recibe_grado : cadena.custodio_grado) ?? '',
@@ -89,6 +92,7 @@ export function TraspasoForm({ cadena, onRegistrado, onCancelar }: TraspasoFormP
   const indicios = useFieldArray({ control, name: 'indicios' })
   const aceptado = useWatch({ control, name: 'aceptado' })
   const tipo = useWatch({ control, name: 'tipo' })
+  const laboratorio = useWatch({ control, name: 'laboratorio' })
   const enLaboratorio = tipo === 'laboratorio'
 
   // Se revisa también cuando fallan otros campos, para mostrar todos los errores juntos.
@@ -98,15 +102,16 @@ export function TraspasoForm({ cadena, onRegistrado, onCancelar }: TraspasoFormP
     return falta
   }
 
-  const enviar = handleSubmit(async ({ aceptado, ...resto }) => {
+  const enviar = handleSubmit(async ({ aceptado, laboratorio_otro, ...resto }) => {
     setErrorGeneral(null)
     if (faltanIndicios()) return
+    const laboratorio =
+      resto.laboratorio === LABORATORIO_OTRO ? laboratorio_otro.trim() : resto.laboratorio
     // En una recepción en laboratorio, la dependencia del receptor es el laboratorio.
     const datos = {
       ...resto,
-      laboratorio: resto.tipo === 'laboratorio' ? resto.laboratorio : null,
-      recibe_dependencia:
-        resto.tipo === 'laboratorio' ? resto.laboratorio : resto.recibe_dependencia,
+      laboratorio: resto.tipo === 'laboratorio' ? laboratorio : null,
+      recibe_dependencia: resto.tipo === 'laboratorio' ? laboratorio : resto.recibe_dependencia,
       aceptado: aceptado === 'si',
       indicios:
         resto.tipo === 'laboratorio'
@@ -148,26 +153,51 @@ export function TraspasoForm({ cadena, onRegistrado, onCancelar }: TraspasoFormP
           {(a) => <Input {...a} {...register(`${lado}_nombre`, obligatorio)} autoComplete="off" />}
         </Campo>
         {lado === 'recibe' && enLaboratorio ? (
-          <Campo
-            etiqueta="Laboratorio o departamento"
-            obligatorio
-            error={errors.laboratorio?.message}
-          >
-            {(a) => (
-              <Select
-                {...a}
-                {...register('laboratorio', {
-                  validate: (v, valores) =>
-                    valores.tipo !== 'laboratorio' || v !== '' || 'Elegí el laboratorio',
-                })}
+          <>
+            <Campo
+              etiqueta="Laboratorio o departamento"
+              obligatorio
+              error={errors.laboratorio?.message}
+            >
+              {(a) => (
+                <Select
+                  {...a}
+                  {...register('laboratorio', {
+                    validate: (v, valores) =>
+                      valores.tipo !== 'laboratorio' || v !== '' || 'Elegí el laboratorio',
+                  })}
+                >
+                  <option value="">Elegir…</option>
+                  {LABORATORIOS.map((l) => (
+                    <option key={l}>{l}</option>
+                  ))}
+                  <option>{LABORATORIO_OTRO}</option>
+                </Select>
+              )}
+            </Campo>
+            {laboratorio === LABORATORIO_OTRO && (
+              <Campo
+                etiqueta="Especificá el destino"
+                obligatorio
+                error={errors.laboratorio_otro?.message}
               >
-                <option value="">Elegir…</option>
-                {LABORATORIOS.map((l) => (
-                  <option key={l}>{l}</option>
-                ))}
-              </Select>
+                {(a) => (
+                  <Input
+                    {...a}
+                    {...register('laboratorio_otro', {
+                      validate: (v, valores) =>
+                        valores.tipo !== 'laboratorio' ||
+                        valores.laboratorio !== LABORATORIO_OTRO ||
+                        v.trim() !== '' ||
+                        'Indicá a qué laboratorio o departamento se deriva',
+                    })}
+                    maxLength={120}
+                    autoComplete="off"
+                  />
+                )}
+              </Campo>
             )}
-          </Campo>
+          </>
         ) : (
           <Campo etiqueta="Dependencia" obligatorio error={errors[`${lado}_dependencia`]?.message}>
             {(a) => (

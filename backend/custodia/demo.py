@@ -76,7 +76,7 @@ EVIDENCIAS = [
 ]
 LABORATORIOS_DEMO = {
     "Laboratorio Biológico": "Búsqueda de material biológico y perfil genético (ADN)",
-    "Departamento de Balística Forense": "Pericia balística: identificación de arma y cotejo",
+    "Laboratorio de Balística Forense": "Pericia balística: identificación de arma y cotejo",
 }
 CALLES = ["Av. Roosevelt", "Calle 20", "Av. Italia", "Rambla Costanera", "Av. Artigas", "Calle Sarandí"]
 
